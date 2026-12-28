@@ -1,4 +1,4 @@
-const CACHE = 'eswar-portfolio-v3';
+const CACHE = 'eswar-portfolio-v4';
 const ASSETS = [
   './',
   'index.html',
