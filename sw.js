@@ -1,4 +1,4 @@
-const CACHE = 'eswar-portfolio-v4';
+const CACHE = 'eswar-portfolio-v5';
 const ASSETS = [
   './',
   'index.html',
@@ -23,8 +23,8 @@ self.addEventListener('install', e => {
   e.waitUntil(
     Promise.all(
       ASSETS.map(url =>
-        fetch(url).then(r => {
-          if (!r.ok) console.warn('SW: failed to fetch ' + url, r.status);
+        fetch(url, {cache: 'reload'}).then(r => {
+          if (!r.ok) throw new Error(String(r.status));
           return r;
         }).then(r =>
           caches.open(CACHE).then(c => c.put(url, r))
@@ -37,13 +37,28 @@ self.addEventListener('install', e => {
 self.addEventListener('activate', e => {
   e.waitUntil(
     caches.keys().then(keys =>
-      Promise.all(keys.filter(k => k !== CACHE).map(k => caches.delete(k)))
+      Promise.all(keys.filter(k => k.startsWith('eswar-portfolio-') && k !== CACHE).map(k => caches.delete(k)))
     ).then(() => clients.claim())
   );
 });
 
 self.addEventListener('fetch', e => {
-  e.respondWith(
-    caches.match(e.request).then(r => r || fetch(e.request).catch(() => new Response('Offline', { status: 503 })))
-  );
+  const req = e.request;
+  const url = new URL(req.url);
+  if (req.method !== 'GET' || url.origin !== self.location.origin) return;
+  if (req.mode === 'navigate' && ['/', '/index.html'].includes(url.pathname)) {
+    e.respondWith((async () => {
+      const cache = await caches.open(CACHE);
+      try {
+        const response = await fetch(req, {cache: 'no-cache'});
+        if (!response.ok) return (await cache.match('./')) || response;
+        await cache.put('./', response.clone()).catch(() => {});
+        return response;
+      } catch {
+        return (await cache.match('./')) || cache.match('index.html');
+      }
+    })());
+    return;
+  }
+  e.respondWith(caches.match(req).then(hit => hit || fetch(req)));
 });
