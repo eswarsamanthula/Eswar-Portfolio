@@ -1,0 +1,10 @@
+{
+  "name": "eswar-portfolio",
+  "private": true,
+  "repository": "https://github.com/eswarsamanthula/Eswar-Portfolio.git",
+  "scripts": {
+    "build": "node src/utils/build.mjs",
+    "lint": "node --check src/utils/build.mjs && node --check src/utils/main.js && node --check sw.js",
+    "test": "node src/utils/build.mjs --check"
+  }
+}

@@ -1,21 +1,22 @@
-const CACHE = 'eswar-portfolio-v5';
+const CACHE = 'eswar-portfolio-v6';
 const ASSETS = [
   './',
   'index.html',
-  'assets/favicon.svg',
-  'assets/Eswar_Atomberg_Portfolio.pdf',
-  'assets/transhumans/Astro.svg',
-  'assets/transhumans/Runner.svg',
-  'assets/transhumans/Coffee.svg',
-  'assets/transhumans/Roboto.svg',
-  'assets/transhumans/Puppy.svg',
-  'assets/transhumans/Waiting.svg',
-  'assets/transhumans/Mask.svg',
-  'assets/transhumans/Looking Ahead.svg',
-  'assets/transhumans/Pondering.svg',
-  'assets/transhumans/Feliz.svg',
-  'assets/transhumans/Jumping.svg',
-  'assets/transhumans/Gamestation.svg',
+  'public/icons/favicon.svg',
+  'resume.pdf',
+  'public/resume.pdf',
+  'public/images/astro.svg',
+  'public/projects/runner.svg',
+  'public/images/coffee.svg',
+  'public/projects/roboto.svg',
+  'public/images/puppy.svg',
+  'public/projects/waiting.svg',
+  'public/projects/mask.svg',
+  'public/projects/looking-ahead.svg',
+  'public/projects/pondering.svg',
+  'public/projects/feliz.svg',
+  'public/images/jumping.svg',
+  'public/images/gamestation.svg',
   'manifest.json'
 ];
 

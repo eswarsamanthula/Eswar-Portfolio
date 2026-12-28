@@ -464,7 +464,7 @@ Theme preference is persisted in `localStorage('theme')`. The toggle button swap
 
 ## Transhumans SVGs Used
 
-12 character SVGs in `assets/transhumans/`, all SVGO-optimized with theme-adapted fills (`black` → `currentColor`, `white` → `var(--card-bg)`):
+12 character SVGs in `public/images/` and `public/projects/`, all SVGO-optimized with theme-adapted fills (`black` → `currentColor`, `white` → `var(--card-bg)`):
 
 | SVG | Section | Context |
 |---|---|---|

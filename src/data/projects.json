@@ -1,0 +1,340 @@
+[
+  {
+    "title": "Krikbuzz Live",
+    "tags": [
+      "web",
+      "ai",
+      "software"
+    ],
+    "description": "Follow a simulated T20 chase ball by ball, predict the next over, or ask who’s leading the innings.",
+    "links": [
+      {
+        "url": "https://github.com/eswarsamanthula/krikbuzz-live",
+        "label": "GitHub ↗"
+      },
+      {
+        "url": "https://krikbuzz-live-b5gl.onrender.com",
+        "label": "Live demo →"
+      }
+    ],
+    "image": "runner.svg",
+    "tech": "TypeScript · React · Node.js · WebSockets · PostgreSQL · Qwen2.5",
+    "details": "The scorebook streams deliveries from a fictional league. Replay an innings to see where the chase changed, or switch to Real Cricket for separately sourced records.",
+    "alt": ""
+  },
+  {
+    "title": "VIDHYA — OVIT College Helpdesk",
+    "tags": [
+      "web",
+      "ai",
+      "software"
+    ],
+    "description": "Ask a campus question in everyday English and check the handbook passage behind the answer.",
+    "links": [
+      {
+        "url": "https://github.com/eswarsamanthula/vidhya-helpdesk",
+        "label": "GitHub ↗"
+      },
+      {
+        "url": "https://vidhya-ovit.streamlit.app/",
+        "label": "Live demo →"
+      }
+    ],
+    "image": "pondering.svg",
+    "tech": "Python · Streamlit · TF-IDF",
+    "details": "Word and character matching helps students find policies even when their wording differs from the handbook. Students can also turn a goal into a checklist. The demo uses a fictional college. If Streamlit says the app is asleep, use its wake-up button.",
+    "alt": ""
+  },
+  {
+    "title": "THFSA — Transformer-Based Hardware Fingerprint Identification",
+    "tags": [
+      "security",
+      "ai",
+      "software"
+    ],
+    "description": "Research prototype for secure scanner authentication. Fingerprint images are evaluated by CNN, Transformer and hybrid models; a Flask demo combines password, TOTP, user-template matching, scanner verification and HMAC session-key agreement.",
+    "links": [
+      {
+        "url": "https://github.com/eswarsamanthula/Transformer-Based-Hardware-Fingerprint-Identification-for-Secure-Fingerprint-Scanner-Authentication",
+        "label": "GitHub ↗"
+      }
+    ],
+    "image": "mask.svg",
+    "tech": "Python · PyTorch · TIMM · EfficientFormer-L1 · Computer Vision · Flask · SQLite · bcrypt · TOTP · HMAC-SHA256",
+    "details": "Problem: identify the scanner that captured an image. Features: 14 registered architectures; scanner identification and binary verification; MFA flow. Limitation: stored images were used; no physical R307 scanner was connected or tested.",
+    "alt": "Hand-drawn illustration accompanying Transformer-Based Hardware Fingerprint Identification"
+  },
+  {
+    "title": "Adaptive Traffic Signal Controller",
+    "tags": [
+      "iot",
+      "software"
+    ],
+    "description": "An IoT-based simulation that analyses vehicle demand and calculates adaptive signal timing. MQTT feeds Python decision logic; a simulated actuator acknowledges commands; Node-RED and SQLite support the control-room dashboard and history.",
+    "links": [
+      {
+        "url": "https://github.com/eswarsamanthula/Adaptive_Traffic_Signal_Controller",
+        "label": "GitHub ↗"
+      },
+      {
+        "url": "https://github.com/eswarsamanthula/Adaptive_Traffic_Signal_Controller_Docker",
+        "label": "Docker version ↗"
+      }
+    ],
+    "image": "looking-ahead.svg",
+    "tech": "Python · MQTT · Mosquitto · Node-RED · SQLite · JavaScript · Machine Learning · IoT",
+    "details": "Problem: fixed timing does not respond to changing demand. Features: traffic replay, congestion analysis, bounded green times, actuator acknowledgements, Testing Lab and fixed-time comparison. Limitation: software simulation only; no real traffic lights are controlled.",
+    "alt": "Hand-drawn illustration accompanying Adaptive Traffic Signal Controller"
+  },
+  {
+    "title": "PRNU Smartphone Authentication",
+    "tags": [
+      "security",
+      "ai"
+    ],
+    "description": "Research implementation inspired by the ABC smartphone authentication protocol. QR challenges lead to phone image capture, PRNU extraction and enrolled-device matching.",
+    "links": [
+      {
+        "url": "https://github.com/eswarsamanthula/PRNU-Smartphone-Authentication",
+        "label": "GitHub ↗"
+      }
+    ],
+    "image": "pondering.svg",
+    "tech": "Python · OpenCV · NumPy · Flask · QR Codes · Digital Image Forensics",
+    "details": "Problem: check whether a photo came from an enrolled phone camera. Features: PRNU training, challenge-response, mobile upload, forgery/removal checks, PCE evaluation and ROC/statistical visualisations.",
+    "alt": "Hand-drawn illustration accompanying PRNU Smartphone Authentication"
+  },
+  {
+    "title": "Liftly",
+    "tags": [
+      "web",
+      "software"
+    ],
+    "description": "Ride-sharing app connecting drivers and passengers on similar routes. The React/TypeScript client uses an Express API and MongoDB. Repository routes include account flows, ride search and booking, profiles, messaging and ratings.",
+    "links": [
+      {
+        "url": "https://github.com/eswarsamanthula/Liftly-RideShare-Carpooling-Web-App",
+        "label": "GitHub ↗"
+      }
+    ],
+    "image": "runner.svg",
+    "tech": "React · Vite · TypeScript · Node.js · Express · MongoDB · JWT",
+    "details": "Problem: help travellers publish, find and coordinate rides. Features listed reflect implemented screens and API routes in the repository.",
+    "alt": "Hand-drawn illustration accompanying Liftly"
+  },
+  {
+    "title": "StudyGenie AI",
+    "tags": [
+      "ai",
+      "web"
+    ],
+    "description": "AI study planner that creates personalised schedules from subjects, deadlines and learning preferences.",
+    "links": [
+      {
+        "url": "https://github.com/eswarsamanthula/StudyGenie-AI",
+        "label": "GitHub ↗"
+      },
+      {
+        "url": "https://studygenie-ai.netlify.app/",
+        "label": "Live demo →"
+      }
+    ],
+    "image": "waiting.svg",
+    "tech": "React · TypeScript · Vite · Gemini AI · Supabase · Tailwind CSS",
+    "details": "Problem: turn course priorities and due dates into a manageable plan. Features: AI plans, subject prioritisation, scheduling and deadline management.",
+    "alt": "Hand-drawn illustration accompanying StudyGenie AI"
+  },
+  {
+    "title": "Dormsy",
+    "tags": [
+      "web",
+      "software"
+    ],
+    "description": "Hostel management app for accommodation workflows and services, with role-based areas for administrators, wardens and students.",
+    "links": [
+      {
+        "url": "https://github.com/eswarsamanthula/Dormsy_Hostel_Management_System",
+        "label": "GitHub ↗"
+      },
+      {
+        "url": "https://dormsy-hostel-management-system.vercel.app/",
+        "label": "Live demo →"
+      }
+    ],
+    "image": "feliz.svg",
+    "tech": "React · TypeScript · Supabase · Stripe",
+    "details": "Problem: coordinate hostel tasks and records. Features documented in the repository include hostel/room records, attendance, complaints, leave, fees and payments. Backend features depend on configured services.",
+    "alt": "Hand-drawn illustration accompanying Dormsy"
+  },
+  {
+    "title": "Design Pattern Case Study",
+    "tags": [
+      "software"
+    ],
+    "description": "Academic study of design pattern identification and evolution in a NestJS parking management application.",
+    "links": [
+      {
+        "url": "https://github.com/eswarsamanthula/23CSE455_DP_CaseStudy",
+        "label": "GitHub ↗"
+      }
+    ],
+    "image": "roboto.svg",
+    "tech": "NestJS · Java · Python · JavaScript · C++ · UML · PlantUML",
+    "details": "Features: pattern identification and categorisation, UML/PlantUML diagrams, architecture analysis and cross-language examples where present. Implementations vary by language and pattern.",
+    "alt": "Hand-drawn illustration accompanying Design Pattern Case Study"
+  },
+  {
+    "title": "Secure Student Portal",
+    "tags": [
+      "web",
+      "software",
+      "security"
+    ],
+    "description": "A Flask student portal that demonstrates access controls across multiple organisations.",
+    "links": [
+      {
+        "url": "https://github.com/eswarsamanthula/secure-student-portal",
+        "label": "GitHub ↗"
+      },
+      {
+        "url": "https://secure-student-portal.onrender.com",
+        "label": "Live ↗"
+      }
+    ]
+  },
+  {
+    "title": "Limitless",
+    "tags": [
+      "web",
+      "software"
+    ],
+    "description": "Log AI usage limits, track reset times across accounts and sync reminders with Supabase.",
+    "links": [
+      {
+        "url": "https://github.com/eswarsamanthula/Limitless",
+        "label": "GitHub ↗"
+      },
+      {
+        "url": "https://applimitlessai.vercel.app",
+        "label": "Live ↗"
+      }
+    ]
+  },
+  {
+    "title": "Weather Insight",
+    "tags": [
+      "web"
+    ],
+    "description": "Look up local conditions and forecasts by location.",
+    "links": [
+      {
+        "url": "https://github.com/eswarsamanthula/Weather-Insight-Web",
+        "label": "GitHub ↗"
+      },
+      {
+        "url": "https://weather-insight-wed.netlify.app",
+        "label": "Live ↗"
+      }
+    ]
+  },
+  {
+    "title": "Ritual",
+    "tags": [
+      "web"
+    ],
+    "description": "Keep track of daily routines and mark habits as complete.",
+    "links": [
+      {
+        "url": "https://github.com/eswarsamanthula/Ritual",
+        "label": "GitHub ↗"
+      },
+      {
+        "url": "https://ritual-cyan.vercel.app",
+        "label": "Live ↗"
+      }
+    ]
+  },
+  {
+    "title": "Pixel Blaster DX",
+    "tags": [
+      "web",
+      "software"
+    ],
+    "description": "Fly solo or play with friends in a pixel-art arcade shooter built with JavaScript.",
+    "links": [
+      {
+        "url": "https://github.com/eswarsamanthula/pixel-blaster-dx",
+        "label": "GitHub ↗"
+      },
+      {
+        "url": "https://eswarsamanthula.github.io/pixel-blaster-dx",
+        "label": "Live ↗"
+      }
+    ]
+  },
+  {
+    "title": "Tab",
+    "tags": [
+      "web"
+    ],
+    "description": "Track subscription renewals on a calendar and export spending records as CSV.",
+    "links": [
+      {
+        "url": "https://github.com/eswarsamanthula/Tab",
+        "label": "GitHub ↗"
+      }
+    ]
+  },
+  {
+    "title": "To-Do List",
+    "tags": [
+      "web"
+    ],
+    "description": "Add tasks and check off completed work in a browser-based list.",
+    "links": [
+      {
+        "url": "https://github.com/eswarsamanthula/To-Do-List-App",
+        "label": "GitHub ↗"
+      }
+    ]
+  },
+  {
+    "title": "JavaScript Calculator",
+    "tags": [
+      "web"
+    ],
+    "description": "Perform everyday arithmetic with an on-screen keypad.",
+    "links": [
+      {
+        "url": "https://github.com/eswarsamanthula/js-calculator",
+        "label": "GitHub ↗"
+      }
+    ]
+  },
+  {
+    "title": "Restaurant Management",
+    "tags": [
+      "web"
+    ],
+    "description": "An HTML and CSS interface for a restaurant management project.",
+    "links": [
+      {
+        "url": "https://github.com/eswarsamanthula/restaurant-managment-project",
+        "label": "GitHub ↗"
+      }
+    ]
+  },
+  {
+    "title": "Doodle Portfolio",
+    "tags": [
+      "web"
+    ],
+    "description": "The site you’re reading, built with hand-drawn illustrations, project filters and keyboard shortcuts.",
+    "links": [
+      {
+        "url": "https://github.com/eswarsamanthula/Eswar-Portfolio",
+        "label": "GitHub ↗"
+      }
+    ]
+  }
+]

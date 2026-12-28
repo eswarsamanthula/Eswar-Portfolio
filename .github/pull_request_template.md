@@ -1,0 +1,3 @@
+- [ ] Rebuild with npm run build and include the generated page.
+- [ ] Run npm run lint and npm test.
+- [ ] Check the mobile layout and project filters.
