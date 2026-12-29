@@ -99,3 +99,40 @@ Local mobile TBT is inflated by uncached localhost serving and Lighthouse's thro
 - The LinkedIn URL cannot be verified from this network (DNS failure); the URL is unchanged from the prior site.
 - No automated CI is configured by design (GitHub Pages serves the committed generated files from `master`; no Actions workflow added).
 - The old production site copy in `Eswar-Portfolio-master-backup` is a static folder snapshot, not a git worktree (the worktree registration was removed so `master` could be checked out in the main repo).
+
+
+## 9. Content and usability refinement — 2026-12-29 (72a564f)
+
+Checkpoint before this work: branch checkpoint/pre-refinement-2026-12-29 at 8ab98a2. Live site updated from 72a564f.
+
+### What changed
+
+- **Project covers:** PRNU thumbnail replaced with the real ABC Protocol upload interface (new prnu/desktop.webp added, 1280×720, from approved original media; PRNU case-study hero now uses it). Dormsy thumbnail replaced with a frame from the approved walkthrough showing “Three Roles, One Platform”. Other featured covers were already real app screenshots and stayed. Manifest updated; 
+pm test validates all assets.
+- **Selected work:** now **8 featured projects** (added Secure Student Portal and Dormsy, both with sourced Problem/Approach/Result/Limitation copy). Category filter row under the section heading: All (8), AI / ML (4), Full Stack (3), Research (3), Applications (7). Buttons toggle ria-pressed and card hidden; works by click, Enter and Space.
+- **Project archive:** collapsed by default under a heading button with project count (10 projects) and rotating chevron, ria-expanded/ria-controls, native keyboard activation. Opens via heading, “Project archive ↓” link or #archive URL. Archive list = 10 non-featured public projects; 
+estaurant and portfolio are hidden from the public listing without deleting repos or media. Existing search/category logic retained; category select derives its options from archive data (All, Web, Systems).
+- **Education:** all three verified résumé entries in the existing heading/subheading style — Amrita Vishwa Vidyapeetham (B.Tech CSE, CGPA 7.72, Amritapuri, Aug 2023 – Expected 2027), Sasi Institute (Intermediate MPC 95.2%, Velivennu, Jun 2021 – Jun 2023), Bharathi Vidya Bhavan School (Class X 73.8%, Bhimavaram, 2020 – 2021).
+- **Technical skills:** project links removed from skill rows; plain text only (per user request during refinement).
+- **Case studies:** 8 pages live; Secure Student Portal and Dormsy pages added with grounded copy, figure captions and preview-video posters. PRNU captions/copy corrected.
+
+### Verification (measured)
+
+- Local: 
+pm run build, 
+pm run lint, 
+pm test pass. Playwright refinement suite **147/147** (
+efinement/refine-qa.json): covers load, 7 preview videos play and pause on leave, filters, archive behaviour and keyboard, education, light/dark, no horizontal overflow at 320/375/390/768/1024/1440, mobile menu/Escape, axe clean on home (closed/open archive) and all 8 case studies, images load on all 8 case studies, no console errors.
+- Production (https://eswarsamanthula.dpdns.org/, live check 24 s after push): **47/47** (
+efinement/prod-refine-qa.json) covering home, 8 covers, all filters, archive, education without links, 7 preview videos, themes, widths, 8 case-study pages and images, zero console errors. Live sitemap lists 8 case studies.
+- Local Lighthouse (no throttling artifacts are not assumed; see variance note): mobile **100/100/100/100**, desktop **100/100/100/100**. Production after deploy: mobile **96/100/100/100** (LCP 1.2 s, TBT 190 ms); desktop first run 84/100/100/100 (TBT 280 ms, likely host noise), immediate rerun **99/100/100/100** (LCP 0.6 s, TBT 0 ms). JSON reports in outputs/refinement/lh-*.json.
+
+### Screenshots (outputs/refinement/)
+
+fter-home-1440-light.png, fter-home-1440-dark.png, fter-work-prnu-dormsy-1440.png, fter-filters-1440.png, fter-filters-fullstack-1440.png, fter-archive-open-1440.png, fter-archive-list-1440.png, fter-education-1440.png, fter-home-320/375/390/768/1024.png, fter-mobile-top-390.png, fter-mobile-filters-390.png, fter-mobile-education-390.png, fter-case-<slug>-1440.png and fter-case-<slug>-390.png (dormsy, secure-student-portal, and 1440 for prnu/vidhya), plus production prod-home-1440-light/dark.png, prod-case-dormsy-1440.png, prod-case-secure-student-portal-1440.png.
+
+### Notes / limits
+
+- New covers were derived only from user-approved public media; no private data, no new inference, no unapproved assets.
+- Old service-worker cache retirement is unchanged (sw.js); no new worker registered. Static asset URLs use cache-busted ?v= hashes.
+- Lighthouse desktop run-to-run variance was observed on the same build (84 then 99); numbers above are reported as measured, not averaged.
