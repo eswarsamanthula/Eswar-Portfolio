@@ -15,7 +15,7 @@ The [homepage](https://eswarsamanthula.dpdns.org/#work) features eight case stud
 | Project | What the case study shows |
 | --- | --- |
 | [THFSA](https://eswarsamanthula.dpdns.org/work/thfsa/) | EfficientFormer-L1 scanner identification and verification on stored images |
-| [Krikbuzz Live](https://eswarsamanthula.dpdns.org/work/krikbuzz-live/) | A simulated T20 match centre with ball-by-ball updates |
+| [Krikbuzz Live](https://eswarsamanthula.dpdns.org/work/krikbuzz-live/) | A recorded simulated T20 match centre with ball-by-ball updates |
 | [VIDHYA College Helpdesk](https://eswarsamanthula.dpdns.org/work/vidhya/) | Answers grounded in a fictional college handbook |
 | [PaperLens](https://eswarsamanthula.dpdns.org/work/paperlens/) | Local manuscript review using a synthetic document |
 | [Adaptive Traffic Signal Controller](https://eswarsamanthula.dpdns.org/work/adaptive-traffic-controller/) | MQTT signal timing and a simulation dashboard |
@@ -25,7 +25,13 @@ The [homepage](https://eswarsamanthula.dpdns.org/#work) features eight case stud
 
 The [project archive](https://eswarsamanthula.dpdns.org/#archive) contains ten additional projects. Open the heading to search by name, technology or topic. Copy the resulting URL to share a filter, such as [calculator projects](https://eswarsamanthula.dpdns.org/?q=calc#archive).
 
-Seven recorded previews are available across the featured projects and archive. Hover or use keyboard focus on desktop, or tap **Play** on a touchscreen. The remaining covers show screenshots or diagrams.
+Ten recorded previews are available across the featured projects and archive. Hover or use keyboard focus on desktop, or tap **Play** on a touchscreen. The remaining covers show screenshots or diagrams.
+
+## Screenshots and engineering notes
+
+[Desktop](tests/baseline/light-1440.webp) · [Mobile](tests/baseline/light-390.webp) · [Dark theme](tests/baseline/dark-1440.webp) · [Case study](tests/baseline/case.webp)
+
+The [engineering notes](https://eswarsamanthula.dpdns.org/#writing) discuss how to interpret results and implementation trade-offs. Each case study includes a static sequence with an optional step animation. These diagrams explain the implementation. Recorded previews come from real applications.
 
 ## Highlights
 
@@ -103,6 +109,35 @@ Open <http://127.0.0.1:8000/> and try the project search, category filters, vide
 - **Media** lives in `public/media/projects/<slug>/` and must be listed in `public/media/manifest.json`. The build verifies every referenced asset and its SHA-256 hash; update the manifest when media changes.
 - After any source edit, run `npm run build`, `npm run lint` and `npm test`, then commit the generated `index.html`, `work/`, `sitemap.xml` and `robots.txt` together with the source.
 
+## Browser and performance checks
+
+The static build combines project JSON, partials and the page template. It checks media hashes and writes the nine pages. CSS and JavaScript URLs include a content hash. The browser loads a video source only on interaction. Use the range-capable server below to test seeking. The simple Python preview above may lack HTTP byte range support.
+
+~~~sh
+npm install --no-save --package-lock=false serve-handler@6.1.8 axe-core@4.14.1
+python -m pip install playwright pillow
+python -m playwright install firefox webkit
+node tests/server.cjs
+~~~
+
+In a second terminal, with Chrome installed, run these commands from the repository root. Set AXE to the absolute path of node_modules/axe-core/axe.min.js to include axe checks. Set BASE_URL to test a different deployment with a trailing slash. The controls test copies the public email to the browser clipboard.
+
+~~~sh
+python tests/browser.py
+python tests/controls.py
+python tests/visual.py
+npx --yes lighthouse@13.9.1 https://eswarsamanthula.dpdns.org/ --chrome-flags="--headless=new" --output-path=./brag-output/mobile.html
+npx --yes lighthouse@13.9.1 https://eswarsamanthula.dpdns.org/ --preset=desktop --chrome-flags="--headless=new" --output-path=./brag-output/desktop.html
+~~~
+
+The browser suite checks layout at nine widths and enforces a 40 KB homepage HTML budget, videos below 2 MB and no initial video requests. Compare captures in brag-output against tests/baseline before accepting intentional visual changes. The reference images use Chrome on Windows.
+
+Production lab results on 29 December 2026 were 96, 97 and 85 for mobile performance and 100 for desktop. Accessibility, best practices and SEO scored 100. Field INP was unavailable. See the [release report](PORTFOLIO_UPGRADE_FINAL_REPORT.md) for measured timings, caveats and rollback steps.
+
+## Adding a case study
+
+Set a unique slug, status, tech, description and category. For featured entries include categories, problem, approach, result, limit, flow, note and two paragraphs. Add contribution only when attribution is supported. Adjust the eight-study guard in the generator intentionally when changing the featured count. Include thumbnail.webp, compact.webp and desktop.webp for new media sets. Register dimensions, byte counts, clearance, revision and hashes. Add both preview formats and recordingDate only for approved recordings. Update figure captions and project-specific exceptions in the build script.
+
 ## Deployment
 
 GitHub Pages serves the repository root of `master` at **https://eswarsamanthula.dpdns.org/**. Keep `CNAME` in place. There are no deployment workflows: pushing to `master` publishes the committed generated files.
@@ -122,7 +157,7 @@ git push origin master
 
 - Generated static HTML with no blocking runtime dependencies; fonts are local WOFF2 files.
 - Video previews load lazily and never autoplay when `prefers-reduced-motion` is set; they pause when scrolled out of view.
-- Chromium browsers try MP4 first. Other browsers try WebM first. Playback retries with the alternate format on error. If neither format can play, the preview hides the play button and shows a clear "Preview unavailable" state.
+- Chromium and WebKit browsers try MP4 first. Other browsers try WebM first. Playback retries with the alternate format on error. If neither format can play, the preview hides the play button and shows a clear "Preview unavailable" state.
 - Keyboard users can play previews with the focusable play button; the mobile menu closes on Escape and restores focus to its trigger.
 
 ## Credits
