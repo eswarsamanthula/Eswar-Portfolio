@@ -68,6 +68,12 @@ h3{font-size:clamp(21px,1.9vw,28px);letter-spacing:-.035em}
 .play,.preview [role=status]:not(:empty){position:absolute;bottom:10px;right:10px;background:#121821eb;color:white;border:1px solid #ffffff70;font-size:13px;font-weight:700;border-radius:24px;z-index:1}
 .play:hover{background:#2455e6;color:white}
 .play:focus-visible{outline:3px solid white;box-shadow:0 0 0 7px #204ed9}
+.work-filters{display:flex;flex-wrap:wrap;gap:8px;margin:-8px 0 30px}
+.work-filters button{padding:9px 15px;font-size:14px;font-weight:700;border-radius:24px;min-height:42px}
+.work-filters button[aria-pressed=true],.work-filters button[aria-pressed=true]:hover{background:#214edb;border-color:transparent;color:white}
+.archive-toggle{display:flex;align-items:center;gap:14px;width:100%;border:0;background:none;padding:0;min-height:0;text-align:left}
+.archive-toggle:hover{color:inherit;text-decoration:none}
+.archive-meta{display:flex;align-items:center;gap:10px;margin-left:auto;font:500 15px/1.4 Manrope,sans-serif;letter-spacing:0;color:var(--muted)}
 .filters label{font-size:14px;font-weight:700}
 .filters label:first-child{flex:1}
 input,select{display:block;width:100%;margin-top:6px;font-weight:500;font-size:16px}
@@ -141,6 +147,9 @@ figcaption{font-size:14px}
  html{scroll-behavior:smooth}
  .art{animation:enter .85s ease-out}
  a,button,.preview img{transition:color .18s,background .18s,transform .3s}
+ #archive-panel:not([hidden]){animation:enter .28s ease-out}
+ .archive-toggle svg{transition:transform .2s}
+ .archive-toggle[aria-expanded=true] svg{transform:rotate(180deg)}
  .grid article:hover img{transform:scale(1.035)}
  @keyframes enter{from{opacity:0;transform:translateY(10px)}}
 }

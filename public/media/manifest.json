@@ -452,8 +452,8 @@
         },
         {
           "path": "projects/dormsy/thumbnail.webp",
-          "bytes": 14818,
-          "sha256": "547b2d1f0057d402f286b99a25dc1792737c858f9ee17f99aade00cc9b95bc1e",
+          "bytes": 18196,
+          "sha256": "dfaace7606feab1ab2c407f0f1cb54717420b4604683045fa37ca782ad077bb1",
           "dimensions": [
             720,
             405
@@ -651,8 +651,8 @@
       "revision": "bba1ff4861fc8250a4674b0030e49b1ef9250689",
       "recordingDate": null,
       "clicks": 0,
-      "features": "Aggregate similarity, forgery ROC and timing plots",
-      "limitations": "Aggregate similarity, forgery ROC and timing plots. No device images or new inference.",
+      "features": "PRNU dataset upload interface, aggregate similarity, forgery ROC and timing plots",
+      "limitations": "Upload interface and aggregate plots only. No device images, biometric samples or new inference.",
       "clearance": "public",
       "assets": [
         {
@@ -662,6 +662,15 @@
           "dimensions": [
             "1100",
             "460"
+          ]
+        },
+        {
+          "path": "projects/prnu/desktop.webp",
+          "bytes": 29980,
+          "sha256": "5b0ebc70baa9375090c3116b59022c7c07d0d44a95c8468843917b729dff53c8",
+          "dimensions": [
+            1280,
+            720
           ]
         },
         {
@@ -693,11 +702,11 @@
         },
         {
           "path": "projects/prnu/thumbnail.webp",
-          "bytes": 14276,
-          "sha256": "6382881f8e7d4c9a0b8eaf85afb8752cc4c9396bdf5822186f320b522c195dec",
+          "bytes": 12036,
+          "sha256": "356c5b07e0fed524ddbed0e095266136f87d1a3be400ef7909a624872074b45c",
           "dimensions": [
             720,
-            239
+            405
           ]
         }
       ]

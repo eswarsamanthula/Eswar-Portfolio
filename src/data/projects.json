@@ -9,7 +9,11 @@
     "problem": "A fingerprint can identify a person. A separate question is whether the image came from the expected scanner.",
     "approach": "EfficientFormer-L1 learns scanner signatures from RGB images. Identification selects a scanner class. Verification scores a pair against a threshold fixed on validation data. The Flask prototype also checks a password, a one-time code and a stored user template.",
     "result": "On test_dataset2, identification accuracy was 88%. Across 19,900 verification pairs, ROC AUC was 0.98644, false acceptance was 10.26% and false rejection was 3%.",
-    "limit": "Stored images only. This experiment does not establish performance on physical scanners in the field."
+    "limit": "Stored images only. This experiment does not establish performance on physical scanners in the field.",
+    "categories": [
+      "AI / ML",
+      "Research"
+    ]
   },
   {
     "slug": "krikbuzz-live",
@@ -21,31 +25,11 @@
     "problem": "A final score hides the deliveries that changed the chase.",
     "approach": "The match centre combines ball-by-ball commentary, over predictions and scorecards. A match engine writes deliveries to PostgreSQL. A WebSocket stream keeps the React scoreboard in step with the innings.",
     "result": "The captured match centre shows results from a fictional T20 league. Real match records have a separate view.",
-    "limit": "The hosted service was unavailable during verification. The images document an earlier session."
-  },
-  {
-    "slug": "paperlens",
-    "title": "PaperLens",
-    "category": "AI",
-    "description": "Compare manuscript passages with selected sources on a local machine.",
-    "tech": "Python · Flask · SQLite · TF-IDF",
-    "repo": null,
-    "problem": "An overlap percentage alone cannot explain why two passages match.",
-    "approach": "A local Flask app extracts text from PDF or Word files. TF-IDF helps find related passages. Reviewers can exclude references and quotations, inspect alignments and export a report.",
-    "result": "The walkthrough imports a synthetic rain-garden manuscript and opens the comparison settings.",
-    "limit": "The source is private. Similarity does not establish plagiarism or AI authorship."
-  },
-  {
-    "slug": "adaptive-traffic-controller",
-    "title": "Adaptive Traffic Signal Controller",
-    "category": "Systems",
-    "description": "Adjust signal timing as demand changes at a simulated junction.",
-    "tech": "Python · MQTT · Mosquitto · Node-RED · SQLite · JavaScript · Machine Learning · IoT",
-    "repo": "https://github.com/eswarsamanthula/Adaptive_Traffic_Signal_Controller",
-    "problem": "Fixed phases leave some lanes waiting while other approaches are empty.",
-    "approach": "A simulator publishes demand over MQTT. Python calculates the next phase. A simulated actuator acknowledges the command, while Node-RED shows the run and SQLite stores its history.",
-    "result": "The dashboard records simulated traffic. The comparison plot contrasts fixed and adaptive runs. The confusion matrices evaluate classification separately.",
-    "limit": "Software simulation only. No roadside hardware or on-road performance is claimed."
+    "limit": "The hosted service was unavailable during verification. The images document an earlier session.",
+    "categories": [
+      "Full Stack",
+      "Applications"
+    ]
   },
   {
     "slug": "vidhya",
@@ -57,7 +41,60 @@
     "problem": "Students often phrase questions differently from the handbook. They need a way to check each answer.",
     "approach": "The router normalizes questions and combines word and character TF-IDF with cosine similarity. It returns a ranked passage or requests clarification.",
     "result": "In the walkthrough, a question about applying for admission retrieves the relevant handbook entry and shows the matching question.",
-    "limit": "OVIT is fictional. Its handbook is a test corpus and cannot provide official admissions advice."
+    "limit": "OVIT is fictional. Its handbook is a test corpus and cannot provide official admissions advice.",
+    "categories": [
+      "AI / ML",
+      "Applications"
+    ]
+  },
+  {
+    "slug": "paperlens",
+    "title": "PaperLens",
+    "category": "AI",
+    "description": "Compare manuscript passages with selected sources on a local machine.",
+    "tech": "Python · Flask · SQLite · TF-IDF",
+    "repo": null,
+    "problem": "An overlap percentage alone cannot explain why two passages match.",
+    "approach": "A local Flask app extracts text from PDF or Word files. TF-IDF helps find related passages. Reviewers can exclude references and quotations, inspect alignments and export a report.",
+    "result": "The walkthrough imports a synthetic rain-garden manuscript and opens the comparison settings.",
+    "limit": "The source is private. Similarity does not establish plagiarism or AI authorship.",
+    "categories": [
+      "AI / ML",
+      "Applications"
+    ]
+  },
+  {
+    "slug": "adaptive-traffic-controller",
+    "title": "Adaptive Traffic Signal Controller",
+    "category": "Systems",
+    "description": "Adjust signal timing as demand changes at a simulated junction.",
+    "tech": "Python · MQTT · Mosquitto · Node-RED · SQLite · JavaScript · Machine Learning · IoT",
+    "repo": "https://github.com/eswarsamanthula/Adaptive_Traffic_Signal_Controller",
+    "problem": "Fixed phases leave some lanes waiting while other approaches are empty.",
+    "approach": "A simulator publishes demand over MQTT. Python calculates the next phase. A simulated actuator acknowledges the command, while Node-RED shows the run and SQLite stores its history.",
+    "result": "The dashboard records simulated traffic. The comparison plot contrasts fixed and adaptive runs. The confusion matrices evaluate classification separately.",
+    "limit": "Software simulation only. No roadside hardware or on-road performance is claimed.",
+    "categories": [
+      "AI / ML",
+      "Research",
+      "Applications"
+    ]
+  },
+  {
+    "slug": "secure-student-portal",
+    "title": "Secure Student Portal",
+    "category": "Security",
+    "description": "A multi-organisation Flask student portal with isolated organisations and defences against common web attacks.",
+    "tech": "Flask · Python · SQLite · bcrypt · Flask-WTF · Flask-Limiter · Bootstrap · Chart.js",
+    "repo": "https://github.com/eswarsamanthula/secure-student-portal",
+    "categories": [
+      "Full Stack",
+      "Applications"
+    ],
+    "problem": "A shared student portal must keep each organisation’s records separate while resisting common web attacks.",
+    "approach": "Flask routes use parameterised queries, bcrypt password hashing, CSRF tokens, Flask-Limiter lockouts and bleach sanitisation. Each admin creates an isolated organisation and students join with that admin’s secret code; role checks guard student and admin views, and response headers block framing and MIME sniffing.",
+    "result": "The captured walkthrough registers a disposable admin, publishes a synthetic announcement in an isolated organisation and shows the notice in the student view.",
+    "limit": "A coursework prototype on SQLite. Email delivery and production deployment need SMTP credentials and configuration; public media contain only synthetic records."
   },
   {
     "slug": "prnu",
@@ -69,7 +106,28 @@
     "problem": "A submitted image may originate from a different device than the one a user enrolled.",
     "approach": "Reference photos provide an estimate of photo-response non-uniformity (PRNU). The prototype presents two QR challenges, extracts noise residuals from captures and checks similarity and probe consistency.",
     "result": "The project reports similarity distributions, a forgery ROC curve and processing time. These are aggregate results from the recorded experiment.",
-    "limit": "No device or biometric samples are shared. These figures do not establish reliability across all phones."
+    "limit": "No device or biometric samples are shared. These figures do not establish reliability across all phones.",
+    "categories": [
+      "Research",
+      "Applications"
+    ]
+  },
+  {
+    "slug": "dormsy",
+    "title": "Dormsy",
+    "category": "Web",
+    "description": "Hostel management platform with separate administrator, warden and student portals.",
+    "tech": "React · TypeScript · Vite · Supabase · PostgreSQL · Tailwind CSS · Stripe",
+    "repo": "https://github.com/eswarsamanthula/Dormsy_Hostel_Management_System",
+    "demo": "https://dormsy.vercel.app/",
+    "categories": [
+      "Full Stack",
+      "Applications"
+    ],
+    "problem": "Hostel operations span room allocation, attendance, fees, complaints and leave requests, usually across separate registers and spreadsheets.",
+    "approach": "A React and TypeScript client uses Supabase for authentication, PostgreSQL data and storage, with TanStack Query and Zod-validated forms. Role-scoped areas serve administrators, wardens and students for rooms, attendance, complaints, leave, fees, mess menus and QR-based mess attendance, with Stripe for fee payments.",
+    "result": "The repository implements the three role dashboards and the documented hostel workflows. The captured walkthrough shows the public features and role pages of the hosted site.",
+    "limit": "The hosted demo requires accounts, so public media show the landing and role pages only, not authenticated hostel operations. Local setup needs Supabase and Stripe credentials."
   },
   {
     "slug": "studygenie",
@@ -87,23 +145,6 @@
     "description": "Ride-sharing app connecting drivers and passengers on similar routes. The React/TypeScript client uses an Express API and MongoDB. Repository routes include account flows, ride search and booking, profiles, messaging and ratings.",
     "tech": "React · Vite · TypeScript · Node.js · Express · MongoDB · JWT",
     "repo": "https://github.com/eswarsamanthula/Liftly-RideShare-Carpooling-Web-App"
-  },
-  {
-    "slug": "dormsy",
-    "title": "Dormsy",
-    "category": "Web",
-    "description": "Hostel management app for accommodation workflows and services, with role-based areas for administrators, wardens and students.",
-    "tech": "React · TypeScript · Supabase · Stripe",
-    "repo": "https://github.com/eswarsamanthula/Dormsy_Hostel_Management_System",
-    "demo": "https://dormsy.vercel.app/"
-  },
-  {
-    "slug": "secure-student-portal",
-    "title": "Secure Student Portal",
-    "category": "Security",
-    "description": "A Flask student portal that demonstrates access controls across multiple organisations.",
-    "tech": "Flask · Python",
-    "repo": "https://github.com/eswarsamanthula/secure-student-portal"
   },
   {
     "slug": "limitless",
@@ -165,14 +206,6 @@
     "repo": "https://github.com/eswarsamanthula/js-calculator"
   },
   {
-    "slug": "restaurant",
-    "title": "Restaurant Management",
-    "category": "Web",
-    "description": "An HTML and CSS interface for a restaurant management project.",
-    "tech": "Web",
-    "repo": "https://github.com/eswarsamanthula/restaurant-managment-project"
-  },
-  {
     "slug": "design-patterns",
     "title": "Design Pattern Case Study",
     "category": "Systems",
@@ -181,11 +214,21 @@
     "repo": "https://github.com/eswarsamanthula/23CSE455_DP_CaseStudy"
   },
   {
+    "slug": "restaurant",
+    "title": "Restaurant Management",
+    "category": "Web",
+    "description": "An HTML and CSS interface for a restaurant management project.",
+    "tech": "Web",
+    "repo": "https://github.com/eswarsamanthula/restaurant-managment-project",
+    "hidden": true
+  },
+  {
     "slug": "portfolio",
     "title": "Eswar Portfolio",
     "category": "Web",
     "description": "A static portfolio with project case studies and motion-aware previews.",
     "tech": "HTML · CSS · JavaScript · Node.js",
-    "repo": "https://github.com/eswarsamanthula/Eswar-Portfolio"
+    "repo": "https://github.com/eswarsamanthula/Eswar-Portfolio",
+    "hidden": true
   }
 ]

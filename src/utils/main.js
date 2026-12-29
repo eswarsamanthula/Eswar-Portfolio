@@ -33,6 +33,29 @@ function current(){
 current()
 addEventListener('hashchange',current)
 
+const workFilter = $('.work-filters')
+if (workFilter) {
+  const cards = [...document.querySelectorAll('#work .grid article')]
+  workFilter.addEventListener('click', e => {
+    const button = e.target.closest('button[data-filter]')
+    if (!button) return
+    for (const option of workFilter.querySelectorAll('button[data-filter]')) option.setAttribute('aria-pressed', option === button)
+    for (const card of cards) card.hidden = button.dataset.filter !== 'All' && !card.dataset.categories.split('|').includes(button.dataset.filter)
+  })
+}
+
+const archiveToggle = $('#archive-toggle')
+if (archiveToggle) {
+  const panel = $('#archive-panel')
+  const setArchive = open => {
+    archiveToggle.setAttribute('aria-expanded', open)
+    panel.hidden = !open
+  }
+  archiveToggle.onclick = () => setArchive(archiveToggle.getAttribute('aria-expanded') !== 'true')
+  for (const link of document.querySelectorAll('a[href="#archive"]')) link.addEventListener('click', () => setArchive(true))
+  if (location.hash === '#archive') setArchive(true)
+}
+
 const search = $('#search')
 if(search){
   const category = $('#category')
