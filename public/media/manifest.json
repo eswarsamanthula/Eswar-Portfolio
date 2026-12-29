@@ -750,6 +750,63 @@
           ]
         }
       ]
+    },
+    {
+      "name": "PaperLens",
+      "slug": "paperlens",
+      "source": null,
+      "revision": null,
+      "recordingDate": "2026-12-29",
+      "clicks": 1,
+      "features": "Private synthetic manuscript import and preview only",
+      "limitations": "Synthetic garden manuscript preview. No authorship inference.",
+      "clearance": "public synthetic import only",
+      "assets": [
+        {
+          "path": "projects/paperlens/preview.mp4",
+          "bytes": 174307,
+          "sha256": "faaf4d89c2bc1b84e180ea49ac3f88c0f9915d914102849233f6b466a52e9899",
+          "dimensions": [
+            1280,
+            720
+          ],
+          "seconds": 10.033333,
+          "fps": 30,
+          "codec": "h264",
+          "audio": false
+        },
+        {
+          "path": "projects/paperlens/preview.webm",
+          "bytes": 392746,
+          "sha256": "1e615e257fca060c94b02ef9b010578a2509942e01986639f6c38acd0f3515aa",
+          "dimensions": [
+            1280,
+            720
+          ],
+          "seconds": 10.033,
+          "fps": 30,
+          "codec": "vp9",
+          "audio": false
+        },
+        {
+          "path": "projects/paperlens/screenshots/outcome.webp",
+          "bytes": 60980,
+          "sha256": "b7c54fc1823ad6f3a42227cecbba581f1b6817aae88166ba53cfc91133184670",
+          "dimensions": [
+            1280,
+            720
+          ]
+        },
+        {
+          "path": "projects/paperlens/thumbnail.webp",
+          "bytes": 28388,
+          "dimensions": [
+            720,
+            405
+          ],
+          "sha256": "b60ae5f227e7d418032df2289e3ae414fe6bf8e4380600b5f092d1aa4f37f856"
+        }
+      ]
     }
   ]
 }

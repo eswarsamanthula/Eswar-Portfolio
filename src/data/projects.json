@@ -1,340 +1,191 @@
 [
   {
-    "title": "Krikbuzz Live",
-    "tags": [
-      "web",
-      "ai",
-      "software"
-    ],
-    "description": "Follow a simulated T20 chase ball by ball, predict the next over, or ask who’s leading the innings.",
-    "links": [
-      {
-        "url": "https://github.com/eswarsamanthula/krikbuzz-live",
-        "label": "GitHub ↗"
-      },
-      {
-        "url": "https://krikbuzz-live-b5gl.onrender.com",
-        "label": "Live demo →"
-      }
-    ],
-    "image": "runner.svg",
-    "tech": "TypeScript · React · Node.js · WebSockets · PostgreSQL · Qwen2.5",
-    "details": "The scorebook streams deliveries from a fictional league. Replay an innings to see where the chase changed, or switch to Real Cricket for separately sourced records.",
-    "alt": ""
-  },
-  {
-    "title": "VIDHYA — OVIT College Helpdesk",
-    "tags": [
-      "web",
-      "ai",
-      "software"
-    ],
-    "description": "Ask a campus question in everyday English and check the handbook passage behind the answer.",
-    "links": [
-      {
-        "url": "https://github.com/eswarsamanthula/vidhya-helpdesk",
-        "label": "GitHub ↗"
-      },
-      {
-        "url": "https://vidhya-ovit.streamlit.app/",
-        "label": "Live demo →"
-      }
-    ],
-    "image": "pondering.svg",
-    "tech": "Python · Streamlit · TF-IDF",
-    "details": "Word and character matching helps students find policies even when their wording differs from the handbook. Students can also turn a goal into a checklist. The demo uses a fictional college. If Streamlit says the app is asleep, use its wake-up button.",
-    "alt": ""
-  },
-  {
-    "title": "THFSA — Transformer-Based Hardware Fingerprint Identification",
-    "tags": [
-      "security",
-      "ai",
-      "software"
-    ],
-    "description": "Research prototype for secure scanner authentication. Fingerprint images are evaluated by CNN, Transformer and hybrid models; a Flask demo combines password, TOTP, user-template matching, scanner verification and HMAC session-key agreement.",
-    "links": [
-      {
-        "url": "https://github.com/eswarsamanthula/Transformer-Based-Hardware-Fingerprint-Identification-for-Secure-Fingerprint-Scanner-Authentication",
-        "label": "GitHub ↗"
-      }
-    ],
-    "image": "mask.svg",
+    "slug": "thfsa",
+    "title": "THFSA",
+    "category": "Security",
+    "description": "Which scanner produced a fingerprint image?",
     "tech": "Python · PyTorch · TIMM · EfficientFormer-L1 · Computer Vision · Flask · SQLite · bcrypt · TOTP · HMAC-SHA256",
-    "details": "Problem: identify the scanner that captured an image. Features: 14 registered architectures; scanner identification and binary verification; MFA flow. Limitation: stored images were used; no physical R307 scanner was connected or tested.",
-    "alt": "Hand-drawn illustration accompanying Transformer-Based Hardware Fingerprint Identification"
+    "repo": "https://github.com/eswarsamanthula/Transformer-Based-Hardware-Fingerprint-Identification-for-Secure-Fingerprint-Scanner-Authentication",
+    "problem": "A fingerprint can identify a person. A separate question is whether the image came from the expected scanner.",
+    "approach": "EfficientFormer-L1 learns scanner signatures from RGB images. Identification selects a scanner class. Verification scores a pair against a threshold fixed on validation data. The Flask prototype also checks a password, a one-time code and a stored user template.",
+    "result": "On test_dataset2, identification accuracy was 88%. Across 19,900 verification pairs, ROC AUC was 0.98644, false acceptance was 10.26% and false rejection was 3%.",
+    "limit": "Stored images only. This experiment does not establish performance on physical scanners in the field."
   },
   {
+    "slug": "krikbuzz-live",
+    "title": "Krikbuzz Live",
+    "category": "Web",
+    "description": "Follow a simulated T20 chase from the first delivery to the scorecard.",
+    "tech": "TypeScript · React · Node.js · WebSockets · PostgreSQL · Qwen2.5",
+    "repo": "https://github.com/eswarsamanthula/krikbuzz-live",
+    "problem": "A final score hides the deliveries that changed the chase.",
+    "approach": "The match centre combines ball-by-ball commentary, over predictions and scorecards. A match engine writes deliveries to PostgreSQL. A WebSocket stream keeps the React scoreboard in step with the innings.",
+    "result": "The captured match centre shows results from a fictional T20 league. Real match records have a separate view.",
+    "limit": "The hosted service was unavailable during verification. The images document an earlier session."
+  },
+  {
+    "slug": "paperlens",
+    "title": "PaperLens",
+    "category": "AI",
+    "description": "Compare manuscript passages with selected sources on a local machine.",
+    "tech": "Python · Flask · SQLite · TF-IDF",
+    "repo": null,
+    "problem": "An overlap percentage alone cannot explain why two passages match.",
+    "approach": "A local Flask app extracts text from PDF or Word files. TF-IDF helps find related passages. Reviewers can exclude references and quotations, inspect alignments and export a report.",
+    "result": "The walkthrough imports a synthetic rain-garden manuscript and opens the comparison settings.",
+    "limit": "The source is private. Similarity does not establish plagiarism or AI authorship."
+  },
+  {
+    "slug": "adaptive-traffic-controller",
     "title": "Adaptive Traffic Signal Controller",
-    "tags": [
-      "iot",
-      "software"
-    ],
-    "description": "An IoT-based simulation that analyses vehicle demand and calculates adaptive signal timing. MQTT feeds Python decision logic; a simulated actuator acknowledges commands; Node-RED and SQLite support the control-room dashboard and history.",
-    "links": [
-      {
-        "url": "https://github.com/eswarsamanthula/Adaptive_Traffic_Signal_Controller",
-        "label": "GitHub ↗"
-      },
-      {
-        "url": "https://github.com/eswarsamanthula/Adaptive_Traffic_Signal_Controller_Docker",
-        "label": "Docker version ↗"
-      }
-    ],
-    "image": "looking-ahead.svg",
+    "category": "Systems",
+    "description": "Adjust signal timing as demand changes at a simulated junction.",
     "tech": "Python · MQTT · Mosquitto · Node-RED · SQLite · JavaScript · Machine Learning · IoT",
-    "details": "Problem: fixed timing does not respond to changing demand. Features: traffic replay, congestion analysis, bounded green times, actuator acknowledgements, Testing Lab and fixed-time comparison. Limitation: software simulation only; no real traffic lights are controlled.",
-    "alt": "Hand-drawn illustration accompanying Adaptive Traffic Signal Controller"
+    "repo": "https://github.com/eswarsamanthula/Adaptive_Traffic_Signal_Controller",
+    "problem": "Fixed phases leave some lanes waiting while other approaches are empty.",
+    "approach": "A simulator publishes demand over MQTT. Python calculates the next phase. A simulated actuator acknowledges the command, while Node-RED shows the run and SQLite stores its history.",
+    "result": "The dashboard records simulated traffic. The comparison plot contrasts fixed and adaptive runs. The confusion matrices evaluate classification separately.",
+    "limit": "Software simulation only. No roadside hardware or on-road performance is claimed."
   },
   {
+    "slug": "vidhya",
+    "title": "VIDHYA College Helpdesk",
+    "category": "AI",
+    "description": "Answer campus questions with a traceable handbook passage.",
+    "tech": "Python · Streamlit · TF-IDF",
+    "repo": "https://github.com/eswarsamanthula/vidhya-helpdesk",
+    "problem": "Students often phrase questions differently from the handbook. They need a way to check each answer.",
+    "approach": "The router normalizes questions and combines word and character TF-IDF with cosine similarity. It returns a ranked passage or requests clarification.",
+    "result": "In the walkthrough, a question about applying for admission retrieves the relevant handbook entry and shows the matching question.",
+    "limit": "OVIT is fictional. Its handbook is a test corpus and cannot provide official admissions advice."
+  },
+  {
+    "slug": "prnu",
     "title": "PRNU Smartphone Authentication",
-    "tags": [
-      "security",
-      "ai"
-    ],
-    "description": "Research implementation inspired by the ABC smartphone authentication protocol. QR challenges lead to phone image capture, PRNU extraction and enrolled-device matching.",
-    "links": [
-      {
-        "url": "https://github.com/eswarsamanthula/PRNU-Smartphone-Authentication",
-        "label": "GitHub ↗"
-      }
-    ],
-    "image": "pondering.svg",
+    "category": "Security",
+    "description": "Test whether a phone camera matches an enrolled sensor.",
     "tech": "Python · OpenCV · NumPy · Flask · QR Codes · Digital Image Forensics",
-    "details": "Problem: check whether a photo came from an enrolled phone camera. Features: PRNU training, challenge-response, mobile upload, forgery/removal checks, PCE evaluation and ROC/statistical visualisations.",
-    "alt": "Hand-drawn illustration accompanying PRNU Smartphone Authentication"
+    "repo": "https://github.com/eswarsamanthula/PRNU-Smartphone-Authentication",
+    "problem": "A submitted image may originate from a different device than the one a user enrolled.",
+    "approach": "Reference photos provide an estimate of photo-response non-uniformity (PRNU). The prototype presents two QR challenges, extracts noise residuals from captures and checks similarity and probe consistency.",
+    "result": "The project reports similarity distributions, a forgery ROC curve and processing time. These are aggregate results from the recorded experiment.",
+    "limit": "No device or biometric samples are shared. These figures do not establish reliability across all phones."
   },
   {
-    "title": "Liftly",
-    "tags": [
-      "web",
-      "software"
-    ],
-    "description": "Ride-sharing app connecting drivers and passengers on similar routes. The React/TypeScript client uses an Express API and MongoDB. Repository routes include account flows, ride search and booking, profiles, messaging and ratings.",
-    "links": [
-      {
-        "url": "https://github.com/eswarsamanthula/Liftly-RideShare-Carpooling-Web-App",
-        "label": "GitHub ↗"
-      }
-    ],
-    "image": "runner.svg",
-    "tech": "React · Vite · TypeScript · Node.js · Express · MongoDB · JWT",
-    "details": "Problem: help travellers publish, find and coordinate rides. Features listed reflect implemented screens and API routes in the repository.",
-    "alt": "Hand-drawn illustration accompanying Liftly"
-  },
-  {
+    "slug": "studygenie",
     "title": "StudyGenie AI",
-    "tags": [
-      "ai",
-      "web"
-    ],
+    "category": "Web",
     "description": "AI study planner that creates personalised schedules from subjects, deadlines and learning preferences.",
-    "links": [
-      {
-        "url": "https://github.com/eswarsamanthula/StudyGenie-AI",
-        "label": "GitHub ↗"
-      },
-      {
-        "url": "https://studygenie-ai.netlify.app/",
-        "label": "Live demo →"
-      }
-    ],
-    "image": "waiting.svg",
     "tech": "React · TypeScript · Vite · Gemini AI · Supabase · Tailwind CSS",
-    "details": "Problem: turn course priorities and due dates into a manageable plan. Features: AI plans, subject prioritisation, scheduling and deadline management.",
-    "alt": "Hand-drawn illustration accompanying StudyGenie AI"
+    "repo": "https://github.com/eswarsamanthula/StudyGenie-AI",
+    "demo": "https://studygenie-ai.netlify.app/"
   },
   {
+    "slug": "liftly",
+    "title": "Liftly",
+    "category": "Web",
+    "description": "Ride-sharing app connecting drivers and passengers on similar routes. The React/TypeScript client uses an Express API and MongoDB. Repository routes include account flows, ride search and booking, profiles, messaging and ratings.",
+    "tech": "React · Vite · TypeScript · Node.js · Express · MongoDB · JWT",
+    "repo": "https://github.com/eswarsamanthula/Liftly-RideShare-Carpooling-Web-App"
+  },
+  {
+    "slug": "dormsy",
     "title": "Dormsy",
-    "tags": [
-      "web",
-      "software"
-    ],
+    "category": "Web",
     "description": "Hostel management app for accommodation workflows and services, with role-based areas for administrators, wardens and students.",
-    "links": [
-      {
-        "url": "https://github.com/eswarsamanthula/Dormsy_Hostel_Management_System",
-        "label": "GitHub ↗"
-      },
-      {
-        "url": "https://dormsy-hostel-management-system.vercel.app/",
-        "label": "Live demo →"
-      }
-    ],
-    "image": "feliz.svg",
     "tech": "React · TypeScript · Supabase · Stripe",
-    "details": "Problem: coordinate hostel tasks and records. Features documented in the repository include hostel/room records, attendance, complaints, leave, fees and payments. Backend features depend on configured services.",
-    "alt": "Hand-drawn illustration accompanying Dormsy"
+    "repo": "https://github.com/eswarsamanthula/Dormsy_Hostel_Management_System",
+    "demo": "https://dormsy.vercel.app/"
   },
   {
-    "title": "Design Pattern Case Study",
-    "tags": [
-      "software"
-    ],
-    "description": "Academic study of design pattern identification and evolution in a NestJS parking management application.",
-    "links": [
-      {
-        "url": "https://github.com/eswarsamanthula/23CSE455_DP_CaseStudy",
-        "label": "GitHub ↗"
-      }
-    ],
-    "image": "roboto.svg",
-    "tech": "NestJS · Java · Python · JavaScript · C++ · UML · PlantUML",
-    "details": "Features: pattern identification and categorisation, UML/PlantUML diagrams, architecture analysis and cross-language examples where present. Implementations vary by language and pattern.",
-    "alt": "Hand-drawn illustration accompanying Design Pattern Case Study"
-  },
-  {
+    "slug": "secure-student-portal",
     "title": "Secure Student Portal",
-    "tags": [
-      "web",
-      "software",
-      "security"
-    ],
+    "category": "Security",
     "description": "A Flask student portal that demonstrates access controls across multiple organisations.",
-    "links": [
-      {
-        "url": "https://github.com/eswarsamanthula/secure-student-portal",
-        "label": "GitHub ↗"
-      },
-      {
-        "url": "https://secure-student-portal.onrender.com",
-        "label": "Live ↗"
-      }
-    ]
+    "tech": "Flask · Python",
+    "repo": "https://github.com/eswarsamanthula/secure-student-portal"
   },
   {
+    "slug": "limitless",
     "title": "Limitless",
-    "tags": [
-      "web",
-      "software"
-    ],
+    "category": "Web",
     "description": "Log AI usage limits, track reset times across accounts and sync reminders with Supabase.",
-    "links": [
-      {
-        "url": "https://github.com/eswarsamanthula/Limitless",
-        "label": "GitHub ↗"
-      },
-      {
-        "url": "https://applimitlessai.vercel.app",
-        "label": "Live ↗"
-      }
-    ]
+    "tech": "Web",
+    "repo": "https://github.com/eswarsamanthula/Limitless",
+    "demo": "https://applimitlessai.vercel.app"
   },
   {
+    "slug": "weather",
     "title": "Weather Insight",
-    "tags": [
-      "web"
-    ],
+    "category": "Web",
     "description": "Look up local conditions and forecasts by location.",
-    "links": [
-      {
-        "url": "https://github.com/eswarsamanthula/Weather-Insight-Web",
-        "label": "GitHub ↗"
-      },
-      {
-        "url": "https://weather-insight-wed.netlify.app",
-        "label": "Live ↗"
-      }
-    ]
+    "tech": "Web",
+    "repo": "https://github.com/eswarsamanthula/Weather-Insight-Web"
   },
   {
+    "slug": "ritual",
     "title": "Ritual",
-    "tags": [
-      "web"
-    ],
+    "category": "Web",
     "description": "Keep track of daily routines and mark habits as complete.",
-    "links": [
-      {
-        "url": "https://github.com/eswarsamanthula/Ritual",
-        "label": "GitHub ↗"
-      },
-      {
-        "url": "https://ritual-cyan.vercel.app",
-        "label": "Live ↗"
-      }
-    ]
+    "tech": "Web",
+    "repo": "https://github.com/eswarsamanthula/Ritual",
+    "demo": "https://appritual.vercel.app/"
   },
   {
+    "slug": "pixel-blaster-dx",
     "title": "Pixel Blaster DX",
-    "tags": [
-      "web",
-      "software"
-    ],
+    "category": "Web",
     "description": "Fly solo or play with friends in a pixel-art arcade shooter built with JavaScript.",
-    "links": [
-      {
-        "url": "https://github.com/eswarsamanthula/pixel-blaster-dx",
-        "label": "GitHub ↗"
-      },
-      {
-        "url": "https://eswarsamanthula.github.io/pixel-blaster-dx",
-        "label": "Live ↗"
-      }
-    ]
+    "tech": "Web",
+    "repo": "https://github.com/eswarsamanthula/pixel-blaster-dx",
+    "demo": "https://eswarsamanthula.github.io/pixel-blaster-dx"
   },
   {
+    "slug": "tab",
     "title": "Tab",
-    "tags": [
-      "web"
-    ],
+    "category": "Web",
     "description": "Track subscription renewals on a calendar and export spending records as CSV.",
-    "links": [
-      {
-        "url": "https://github.com/eswarsamanthula/Tab",
-        "label": "GitHub ↗"
-      }
-    ]
+    "tech": "Web",
+    "repo": "https://github.com/eswarsamanthula/Tab"
   },
   {
+    "slug": "todo",
     "title": "To-Do List",
-    "tags": [
-      "web"
-    ],
+    "category": "Web",
     "description": "Add tasks and check off completed work in a browser-based list.",
-    "links": [
-      {
-        "url": "https://github.com/eswarsamanthula/To-Do-List-App",
-        "label": "GitHub ↗"
-      }
-    ]
+    "tech": "Web",
+    "repo": "https://github.com/eswarsamanthula/To-Do-List-App"
   },
   {
+    "slug": "calculator",
     "title": "JavaScript Calculator",
-    "tags": [
-      "web"
-    ],
+    "category": "Web",
     "description": "Perform everyday arithmetic with an on-screen keypad.",
-    "links": [
-      {
-        "url": "https://github.com/eswarsamanthula/js-calculator",
-        "label": "GitHub ↗"
-      }
-    ]
+    "tech": "Web",
+    "repo": "https://github.com/eswarsamanthula/js-calculator"
   },
   {
+    "slug": "restaurant",
     "title": "Restaurant Management",
-    "tags": [
-      "web"
-    ],
+    "category": "Web",
     "description": "An HTML and CSS interface for a restaurant management project.",
-    "links": [
-      {
-        "url": "https://github.com/eswarsamanthula/restaurant-managment-project",
-        "label": "GitHub ↗"
-      }
-    ]
+    "tech": "Web",
+    "repo": "https://github.com/eswarsamanthula/restaurant-managment-project"
   },
   {
-    "title": "Doodle Portfolio",
-    "tags": [
-      "web"
-    ],
-    "description": "The site you’re reading, built with hand-drawn illustrations, project filters and keyboard shortcuts.",
-    "links": [
-      {
-        "url": "https://github.com/eswarsamanthula/Eswar-Portfolio",
-        "label": "GitHub ↗"
-      }
-    ]
+    "slug": "design-patterns",
+    "title": "Design Pattern Case Study",
+    "category": "Systems",
+    "description": "Academic study of design pattern identification and evolution in a NestJS parking management application.",
+    "tech": "NestJS · Java · Python · JavaScript · C++ · UML · PlantUML",
+    "repo": "https://github.com/eswarsamanthula/23CSE455_DP_CaseStudy"
+  },
+  {
+    "slug": "portfolio",
+    "title": "Eswar Portfolio",
+    "category": "Web",
+    "description": "A static portfolio with project case studies and motion-aware previews.",
+    "tech": "HTML · CSS · JavaScript · Node.js",
+    "repo": "https://github.com/eswarsamanthula/Eswar-Portfolio"
   }
 ]

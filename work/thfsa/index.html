@@ -1,0 +1,43 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>THFSA — Eswar Samanthula</title>
+<meta name="description" content="Which scanner produced a fingerprint image?">
+<link rel="canonical" href="https://eswarsamanthula.dpdns.org/work/thfsa/">
+<meta property="og:title" content="THFSA — Eswar Samanthula">
+<meta property="og:type" content="website">
+<meta property="og:description" content="Which scanner produced a fingerprint image?">
+<meta property="og:url" content="https://eswarsamanthula.dpdns.org/work/thfsa/">
+<meta property="og:image" content="https://eswarsamanthula.dpdns.org/public/cover.png">
+<meta property="og:image:alt" content="Eswar Samanthula — Software Developer">
+<link rel="icon" href="/public/icons/favicon.svg">
+<link rel="manifest" href="/manifest.json">
+<script>try{document.documentElement.dataset.theme=localStorage.theme||''}catch{}</script>
+<link rel="preload" href="/public/fonts/manrope.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/src/styles/main.css?v=2c98280f09">
+<script defer src="/src/utils/main.js?v=2c98280f09"></script>
+</head>
+<body id="home">
+<a class="skip" href="#main">Skip to content</a>
+<header><div class="wrap bar">
+<a class="brand" href="/#home" aria-label="Eswar Samanthula home"><img src="/public/icons/favicon.svg" width="36" height="36" alt="">Eswar Samanthula</a>
+<button class="menu" aria-controls="links" aria-expanded="false">Menu</button>
+<nav id="links" aria-label="Main"><a href="/#home">Home</a><a href="/#work">Work</a><a href="/#about">About</a><a href="/#skills">Skills</a><a href="/#education">Education</a><a href="/#contact">Contact</a><a href="/resume.pdf">Resume ↗</a></nav>
+<button class="theme" aria-label="Toggle dark theme" aria-pressed="false"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M21 14a9 9 0 1 1-11-11 9 9 0 0 0 11 11Z"/></svg></button>
+</div></header>
+<main id="main"><article class="wrap case"><a href="/#work">← Selected work</a>
+ <h1>THFSA</h1><p>Which scanner produced a fingerprint image?</p><div class="links"><a href="https://github.com/eswarsamanthula/Transformer-Based-Hardware-Fingerprint-Identification-for-Secure-Fingerprint-Scanner-Authentication">GitHub ↗</a></div><div class="preview thfsa"><img loading="lazy" src="/public/media/projects/thfsa/desktop.webp" alt="THFSA stored-image authentication interface">
+  </div>
+ <div class="split"><div><h2>Overview</h2><p>Python · PyTorch · TIMM · EfficientFormer-L1 · Computer Vision · Flask · SQLite · bcrypt · TOTP · HMAC-SHA256</p></div><div>
+ <h3>Problem</h3><p>A fingerprint can identify a person. A separate question is whether the image came from the expected scanner.</p><h3>Technical approach</h3><p>EfficientFormer-L1 learns scanner signatures from RGB images. Identification selects a scanner class. Verification scores a pair against a threshold fixed on validation data. The Flask prototype also checks a password, a one-time code and a stored user template.</p>
+ <h3>Results</h3><p>On test_dataset2, identification accuracy was 88%. Across 19,900 verification pairs, ROC AUC was 0.98644, false acceptance was 10.26% and false rejection was 3%.</p><h3>Limitations</h3><p>Stored images only. This experiment does not establish performance on physical scanners in the field.</p></div></div>
+ <div class="figures"><figure><a href="/public/media/projects/thfsa/architecture.svg"><img loading="lazy" src="/public/media/projects/thfsa/architecture.svg" alt="THFSA — System architecture"></a><figcaption>System architecture · Open full size ↗</figcaption></figure><figure><a href="/public/media/projects/thfsa/mobile.webp"><img loading="lazy" src="/public/media/projects/thfsa/mobile.webp" alt="THFSA — Mobile interface"></a><figcaption>Mobile interface · Open full size ↗</figcaption></figure><figure><a href="/public/media/projects/thfsa/screenshots/transformer-results.svg"><img loading="lazy" src="/public/media/projects/thfsa/screenshots/transformer-results.svg" alt="THFSA — EfficientFormer-L1 test results"></a><figcaption>EfficientFormer-L1 test results · Open full size ↗</figcaption></figure></div><a class="btn" href="/work/krikbuzz-live/">Next · Krikbuzz Live →</a></article></main>
+<footer id="contact"><div class="wrap">
+<span class="eyebrow">Contact</span><h2>Get in <em>touch.</em></h2>
+<a class="email" href="mailto:eswarsamanthulas@gmail.com">eswarsamanthulas@gmail.com ↗</a>
+<div class="end"><a href="https://github.com/eswarsamanthula"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M9 21v-3c-4 1-4-2-6-2m12 5v-4c0-1-.3-1.5-1-2 3-.4 6-1.5 6-6 0-1.3-.5-2.5-1.4-3.4.2-.9.3-2-.2-3.1-1.7 0-3.2.9-4 1.4a12 12 0 0 0-5 0C8 3 6.5 2.5 5.4 2.5 5 4 5 5 5.3 6A5 5 0 0 0 4 9c0 4.5 3 5.6 6 6-.7.5-1 1.3-1 2"/></svg> GitHub ↗</a><a href="https://www.linkedin.com/in/eswar-samanthula-4bb50a1a6/"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M3 3h18v18H3zM7 10v7m0-10v.1M11 17v-7m0 3c0-4 6-4 6 0v4"/></svg> LinkedIn ↗</a><a href="https://hub.docker.com/u/eswarsamanthula">Docker Hub ↗</a><a href="#home">Back to top ↑</a></div>
+</div></footer>
+</body>
+</html>

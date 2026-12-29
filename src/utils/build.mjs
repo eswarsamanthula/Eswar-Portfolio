@@ -1,64 +1,109 @@
-import { readFileSync, writeFileSync, copyFileSync, existsSync } from 'node:fs';
-import assert from 'node:assert/strict';
+import {readFileSync, writeFileSync, mkdirSync, existsSync} from 'node:fs'
+import {createHash} from 'node:crypto'
+import {dirname} from 'node:path'
 
-const read = file => readFileSync(file, 'utf8').replaceAll('\r\n', '\n').trimEnd();
-const projects = JSON.parse(read('src/data/projects.json'));
-const escape = value => value.replaceAll('&', '&amp;').replaceAll('<', '&lt;')
-  .replaceAll('>', '&gt;').replaceAll('"', '&quot;');
-const render = (template, fields) => template.replace(/{{(\w+)}}/g, (_, key) => {
-  assert(Object.hasOwn(fields, key), 'Missing field ' + key);
-  return fields[key];
-});
-
-function project(item, index) {
-  const featured = Boolean(item.image);
-  const tags = escape(item.tags.join(' '));
-  const links = item.links.map(({url, label}) => {
-    assert.equal(new URL(url).protocol, 'https:');
-    const style = featured ? ' class="doodle-button px-5 py-2 text-sm font-bold"' : '';
-    return `<a href="${escape(url)}" target="_blank" rel="noopener noreferrer"${style}>${escape(label)}</a>`;
-  }).join(featured ? '' : ' · ');
-  const title = escape(item.title);
-  const description = escape(item.description);
-  if (!featured) return `<div class="doodle-border p-4" data-tags="${tags}"><b>${title}</b><p class="text-sm mt-1">${description}</p>${links}</div>`;
-
-  const art = `<div class="flex justify-center"><img src="public/projects/${escape(item.image)}" alt="${escape(item.alt)}" width="260" height="260"></div>`;
-  const body = `<div><div class="project-number project-number-anim">${String(index+1).padStart(2,'0')}</div>
-<h3 class="text-3xl md:text-4xl font-bold handwritten mt-2">${title}</h3>
-<p class="text-base md:text-lg mt-4" style="color:var(--fg-muted)">${description}</p>
-<p class="text-sm mt-4 font-medium" style="color:var(--fg-muted)">Tech: ${escape(item.tech)}</p>
-<details class="mt-3"><summary class="handwritten cursor-pointer">Problem, approach &amp; features</summary><p class="text-sm mt-2" style="color:var(--fg-muted)">${escape(item.details)}</p></details>
-<button type="button" class="filter-btn project-modal-trigger mt-3">More details</button>
-<div class="flex flex-wrap gap-3 mt-5">${links}</div></div>`;
-  const alternate = index % 2;
-  return `<div class="project-row${alternate ? ' project-row-alt' : ''} mb-16 reveal" data-tags="${tags}">${alternate ? art + body : body + art}</div>`;
+const read = path => readFileSync(path,'utf8').replaceAll('\r\n','\n').trim()
+const hash = data => createHash('sha256').update(data).digest('hex')
+const check = process.argv.includes('--check')
+const projects = JSON.parse(read('src/data/projects.json'))
+const media = JSON.parse(read('public/media/manifest.json')).projects
+const featured = projects.filter(p=>p.problem)
+const host = 'https://' + read('CNAME')
+const version = hash(read('src/styles/main.css')+read('src/utils/main.js')).slice(0,10)
+const route = p => '/work/'+p.slug+'/'
+const home = 'Eswar Samanthula — Software Developer'
+const description = 'Software projects and research by Eswar Samanthula, spanning machine learning, computer vision, security and web development.'
+const esc = s=>s.replaceAll('&','&amp;').replaceAll('"','&quot;').replaceAll('<','&lt;')
+function emit(path,source){
+  if(check){
+    if(read(path)!==source.trim()) throw Error('Rebuild '+path)
+  }else{
+    mkdirSync(dirname(path),{recursive:true})
+    writeFileSync(path,source.trim()+'\n')
+  }
 }
-
-const component = name => read('src/components/' + name + '.html');
-const page = render(read('src/pages/index.html'), {
-  styles: read('src/styles/main.css'),
-  script: read('src/utils/main.js'),
-  nav: component('nav'),
-  footer: component('footer'),
-  projects: render(component('projects'), {
-    count: projects.length,
-    featured: projects.filter(p => p.image).map(project).join('\n'),
-    cards: projects.filter(p => !p.image).map(project).join('\n')
-  })
-}) + '\n';
-
-assert.equal(page.match(/data-tags="/g).length, projects.length);
-assert.equal(new Set(projects.map(p => p.title)).size, projects.length);
-for (const [, file] of page.matchAll(/(?:src|href)="([^"]+)"/g)) {
-  if (file.startsWith('#')) assert(page.includes('id="' + file.slice(1) + '"'), file);
-  else if (!file.includes(':')) assert(existsSync(file), file);
+function template(path,values){
+  return read('src/'+path+'.html').replace(/{{(\w+)}}/g,(_,key)=>values[key]??(()=>{throw Error(key)})())
 }
-for (const icon of JSON.parse(read('manifest.json')).icons) assert(existsSync(icon.src));
-if (process.argv.includes('--check')) {
-  assert(read('index.html') === page.trimEnd(), 'Rebuild index.html');
-  assert(readFileSync('resume.pdf').equals(readFileSync('public/resume.pdf')));
-} else {
-  writeFileSync('index.html', page);
-  copyFileSync('public/resume.pdf', 'resume.pdf');
+for(const m of media) for(const asset of m.assets){
+  if(hash(readFileSync('public/media/'+asset.path))!==asset.sha256) throw Error(asset.path)
 }
-console.log('Validated', projects.length, 'projects and local page links.');
+if(new Set(projects.map(p=>p.slug)).size!==projects.length || featured.length!==6) throw Error('Project inventory')
+const icon = path=>'<svg aria-hidden="true" viewBox="0 0 24 24"><path d="'+path+'"/></svg>'
+const download = icon('M12 3v12m-5-5 5 5 5-5M4 16v5h16v-5')
+const social = '<a href="https://github.com/eswarsamanthula">'+icon('M9 21v-3c-4 1-4-2-6-2m12 5v-4c0-1-.3-1.5-1-2 3-.4 6-1.5 6-6 0-1.3-.5-2.5-1.4-3.4.2-.9.3-2-.2-3.1-1.7 0-3.2.9-4 1.4a12 12 0 0 0-5 0C8 3 6.5 2.5 5.4 2.5 5 4 5 5 5.3 6A5 5 0 0 0 4 9c0 4.5 3 5.6 6 6-.7.5-1 1.3-1 2')+' GitHub ↗</a><a href="https://www.linkedin.com/in/eswar-samanthula-4bb50a1a6/">'+icon('M3 3h18v18H3zM7 10v7m0-10v.1M11 17v-7m0 3c0-4 6-4 6 0v4')+' LinkedIn ↗</a>'
+// A family of offset ellipses, independent of the project imagery.
+const art = '<svg viewBox="0 0 480 420" fill="none" stroke="currentColor" stroke-width="1.15">'+
+ Array.from({length:86},(_,i)=>{
+  const t=i/85, x=145+190*t, y=266-112*t+22*Math.sin(2*Math.PI*t)
+  return '<ellipse cx="'+x.toFixed(1)+'" cy="'+y.toFixed(1)+'" rx="89" ry="144" transform="rotate('+(-48+192*t).toFixed(1)+' '+x.toFixed(1)+' '+y.toFixed(1)+')"/>'
+ }).join('')+'</svg>'
+const find = p=>media.find(m=>m.slug===p.slug)
+const path = (p,file)=>'/public/media/projects/'+p.slug+'/'+file
+const captions = {
+ 'thfsa':'THFSA stored-image authentication interface',
+ 'krikbuzz-live':'Simulated T20 match centre and scorecards',
+ paperlens:'Comparison settings for a synthetic rain-garden manuscript',
+ 'adaptive-traffic-controller':'Traffic simulator control dashboard',
+ vidhya:'OVIT handbook assistant and answer sources',
+ prnu:'PRNU similarity distributions for camera comparisons'
+}
+function preview(p,detail=false){
+  const item=find(p)
+  if(!item)return ''
+  const img=path(p,'thumbnail.webp')
+  const clip=item.recordingDate
+  const src=detail?path(p,p.slug==='paperlens'?'screenshots/outcome.webp':p.slug==='prnu'?'screenshots/similarity.webp':'desktop.webp'):img
+  const alt=captions[p.slug]||p.title+' interface'
+  return `<div class="preview ${p.slug}"><img loading="lazy" src="${src}" alt="${alt}">
+  ${clip?`<video muted loop playsinline preload="none" data-src="${path(p,'preview')}" aria-label="${esc(p.title)} walkthrough"></video>
+  <button class="play" aria-label="Play ${esc(p.title)} preview">▶ Play</button><span role="status"></span>`:''}</div>`
+}
+function card(p){
+  return `<article>${preview(p)}<h3><a href="${route(p)}">${p.title} <span>↗</span></a></h3><p>${p.description}</p></article>`
+}
+function links(p){
+  return (p.repo?'<a href="'+p.repo+'">GitHub ↗</a>':'')+(p.demo?'<a href="'+p.demo+'">Demo ↗</a>':'')
+}
+function row(p){
+  return `<article data-category="${p.category}" data-tech="${esc(p.tech)}">${p.problem?'':preview(p)}
+  <div><small>${p.category}</small><h3><a href="${p.problem?route(p):p.repo}">${p.title}${p.problem?' →':' ↗'}</a></h3><p>${p.description}</p></div>
+  <div class="links">${p.problem?links(p):p.demo?'<a href="'+p.demo+'">Demo ↗</a>':''}</div></article>`
+}
+const skills=[
+ ['Programming languages','Python, JavaScript, TypeScript',1],['Frontend','React, HTML, CSS',1],
+ ['Backend','Node.js, WebSockets',1],['Databases','SQLite',3],
+ ['AI and machine learning','PyTorch, EfficientFormer-L1',0],['Computer vision','OpenCV, NumPy',5],
+ ['Security','bcrypt, TOTP, scanner verification',0],['Developer tools','Mosquitto, Node-RED',3],
+ ['Cloud and deployment','GitHub Pages, Git',19]
+].map(([name,tools,i])=>{
+ const p=i===19?projects.find(x=>x.slug==='portfolio'):featured[i]
+ return '<dt>'+name+'</dt><dd>'+tools+' · <a href="'+(p.problem?route(p):p.repo)+'">'+p.title+' ↗</a></dd>'
+}).join('')
+function page(url,title,summary,body){
+ const html=template('pages/index',{title:esc(title),description:esc(summary),url:host+url,version,
+ nav:read('src/components/nav.html'),footer:template('components/footer',{social}),body})
+ for(const [,ref] of html.matchAll(/(?:href|src)="(\/[^"#]*)/g)){
+  const file=ref.split('?')[0].slice(1)
+  if(file&&!file.endsWith('/')&&!existsSync(file)&&!file.endsWith('/preview'))throw Error(file)
+ }
+ emit(url.slice(1)+'index.html',html)
+}
+page('/',home,description,template('components/projects',{art,social,download,skills,cards:featured.map(card).join(''),rows:projects.map(row).join('')}))
+const labels={'transformer-results':'EfficientFormer-L1 test results','outcome':'Retrieved admissions answer','mobile':'Mobile interface','testing-lab':'Simulation test controls','docker-topology':'Docker service topology','simulation-comparison':'Fixed and adaptive signal timing','confusion-matrices':'Classification confusion matrices','forgery-roc':'Forgery detection ROC curve','timing':'Processing time by stage','architecture':'System architecture'}
+featured.forEach((p,i)=>{
+ const next=featured[(i+1)%featured.length]
+ const figures=find(p).assets.map(a=>a.path).filter(f=>labels[f.split('/').pop().split('.')[0]]&&!(p.slug==='paperlens'&&f.includes('outcome'))).map(f=>{
+ const label=labels[f.split('/').pop().split('.')[0]]
+ return `<figure><a href="/public/media/${f}"><img loading="lazy" src="/public/media/${f}" alt="${esc(p.title)} — ${label}"></a><figcaption>${label} · Open full size ↗</figcaption></figure>`
+ }).join('')
+ page(route(p),p.title+' — Eswar Samanthula',p.description,`<article class="wrap case"><a href="/#work">← Selected work</a>
+ <h1>${p.title}</h1><p>${p.description}</p><div class="links">${links(p)}</div>${preview(p,true)}
+ <div class="split"><div><h2>Overview</h2><p>${p.tech}</p></div><div>
+ <h3>Problem</h3><p>${p.problem}</p><h3>Technical approach</h3><p>${p.approach}</p>
+ <h3>Results</h3><p>${p.result}</p><h3>Limitations</h3><p>${p.limit}</p></div></div>
+ <div class="figures">${figures}</div><a class="btn" href="${route(next)}">Next · ${next.title} →</a></article>`)
+})
+emit('sitemap.xml','<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">'+['/',...featured.map(route)].map(r=>'<url><loc>'+host+r+'</loc></url>').join('')+'</urlset>')
+emit('robots.txt','User-agent: *\nAllow: /\nSitemap: '+host+'/sitemap.xml')
+console.log(check?'Verified pages and media':'Built homepage and six case studies')

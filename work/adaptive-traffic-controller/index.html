@@ -1,0 +1,43 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Adaptive Traffic Signal Controller — Eswar Samanthula</title>
+<meta name="description" content="Adjust signal timing as demand changes at a simulated junction.">
+<link rel="canonical" href="https://eswarsamanthula.dpdns.org/work/adaptive-traffic-controller/">
+<meta property="og:title" content="Adaptive Traffic Signal Controller — Eswar Samanthula">
+<meta property="og:type" content="website">
+<meta property="og:description" content="Adjust signal timing as demand changes at a simulated junction.">
+<meta property="og:url" content="https://eswarsamanthula.dpdns.org/work/adaptive-traffic-controller/">
+<meta property="og:image" content="https://eswarsamanthula.dpdns.org/public/cover.png">
+<meta property="og:image:alt" content="Eswar Samanthula — Software Developer">
+<link rel="icon" href="/public/icons/favicon.svg">
+<link rel="manifest" href="/manifest.json">
+<script>try{document.documentElement.dataset.theme=localStorage.theme||''}catch{}</script>
+<link rel="preload" href="/public/fonts/manrope.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/src/styles/main.css?v=2c98280f09">
+<script defer src="/src/utils/main.js?v=2c98280f09"></script>
+</head>
+<body id="home">
+<a class="skip" href="#main">Skip to content</a>
+<header><div class="wrap bar">
+<a class="brand" href="/#home" aria-label="Eswar Samanthula home"><img src="/public/icons/favicon.svg" width="36" height="36" alt="">Eswar Samanthula</a>
+<button class="menu" aria-controls="links" aria-expanded="false">Menu</button>
+<nav id="links" aria-label="Main"><a href="/#home">Home</a><a href="/#work">Work</a><a href="/#about">About</a><a href="/#skills">Skills</a><a href="/#education">Education</a><a href="/#contact">Contact</a><a href="/resume.pdf">Resume ↗</a></nav>
+<button class="theme" aria-label="Toggle dark theme" aria-pressed="false"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M21 14a9 9 0 1 1-11-11 9 9 0 0 0 11 11Z"/></svg></button>
+</div></header>
+<main id="main"><article class="wrap case"><a href="/#work">← Selected work</a>
+ <h1>Adaptive Traffic Signal Controller</h1><p>Adjust signal timing as demand changes at a simulated junction.</p><div class="links"><a href="https://github.com/eswarsamanthula/Adaptive_Traffic_Signal_Controller">GitHub ↗</a></div><div class="preview adaptive-traffic-controller"><img loading="lazy" src="/public/media/projects/adaptive-traffic-controller/desktop.webp" alt="Traffic simulator control dashboard">
+  </div>
+ <div class="split"><div><h2>Overview</h2><p>Python · MQTT · Mosquitto · Node-RED · SQLite · JavaScript · Machine Learning · IoT</p></div><div>
+ <h3>Problem</h3><p>Fixed phases leave some lanes waiting while other approaches are empty.</p><h3>Technical approach</h3><p>A simulator publishes demand over MQTT. Python calculates the next phase. A simulated actuator acknowledges the command, while Node-RED shows the run and SQLite stores its history.</p>
+ <h3>Results</h3><p>The dashboard records simulated traffic. The comparison plot contrasts fixed and adaptive runs. The confusion matrices evaluate classification separately.</p><h3>Limitations</h3><p>Software simulation only. No roadside hardware or on-road performance is claimed.</p></div></div>
+ <div class="figures"><figure><a href="/public/media/projects/adaptive-traffic-controller/architecture.svg"><img loading="lazy" src="/public/media/projects/adaptive-traffic-controller/architecture.svg" alt="Adaptive Traffic Signal Controller — System architecture"></a><figcaption>System architecture · Open full size ↗</figcaption></figure><figure><a href="/public/media/projects/adaptive-traffic-controller/screenshots/confusion-matrices.webp"><img loading="lazy" src="/public/media/projects/adaptive-traffic-controller/screenshots/confusion-matrices.webp" alt="Adaptive Traffic Signal Controller — Classification confusion matrices"></a><figcaption>Classification confusion matrices · Open full size ↗</figcaption></figure><figure><a href="/public/media/projects/adaptive-traffic-controller/screenshots/docker-topology.webp"><img loading="lazy" src="/public/media/projects/adaptive-traffic-controller/screenshots/docker-topology.webp" alt="Adaptive Traffic Signal Controller — Docker service topology"></a><figcaption>Docker service topology · Open full size ↗</figcaption></figure><figure><a href="/public/media/projects/adaptive-traffic-controller/screenshots/simulation-comparison.webp"><img loading="lazy" src="/public/media/projects/adaptive-traffic-controller/screenshots/simulation-comparison.webp" alt="Adaptive Traffic Signal Controller — Fixed and adaptive signal timing"></a><figcaption>Fixed and adaptive signal timing · Open full size ↗</figcaption></figure><figure><a href="/public/media/projects/adaptive-traffic-controller/screenshots/testing-lab.webp"><img loading="lazy" src="/public/media/projects/adaptive-traffic-controller/screenshots/testing-lab.webp" alt="Adaptive Traffic Signal Controller — Simulation test controls"></a><figcaption>Simulation test controls · Open full size ↗</figcaption></figure></div><a class="btn" href="/work/vidhya/">Next · VIDHYA College Helpdesk →</a></article></main>
+<footer id="contact"><div class="wrap">
+<span class="eyebrow">Contact</span><h2>Get in <em>touch.</em></h2>
+<a class="email" href="mailto:eswarsamanthulas@gmail.com">eswarsamanthulas@gmail.com ↗</a>
+<div class="end"><a href="https://github.com/eswarsamanthula"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M9 21v-3c-4 1-4-2-6-2m12 5v-4c0-1-.3-1.5-1-2 3-.4 6-1.5 6-6 0-1.3-.5-2.5-1.4-3.4.2-.9.3-2-.2-3.1-1.7 0-3.2.9-4 1.4a12 12 0 0 0-5 0C8 3 6.5 2.5 5.4 2.5 5 4 5 5 5.3 6A5 5 0 0 0 4 9c0 4.5 3 5.6 6 6-.7.5-1 1.3-1 2"/></svg> GitHub ↗</a><a href="https://www.linkedin.com/in/eswar-samanthula-4bb50a1a6/"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M3 3h18v18H3zM7 10v7m0-10v.1M11 17v-7m0 3c0-4 6-4 6 0v4"/></svg> LinkedIn ↗</a><a href="https://hub.docker.com/u/eswarsamanthula">Docker Hub ↗</a><a href="#home">Back to top ↑</a></div>
+</div></footer>
+</body>
+</html>

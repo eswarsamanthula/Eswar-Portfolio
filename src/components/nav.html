@@ -1,39 +1,6 @@
-<nav id="navbar" class="fixed top-3 left-4 right-4 z-50 px-5 py-3 rounded-2xl transition-transform duration-300">
-        <div class="max-w-6xl mx-auto flex items-center">
-            <div class="flex-1 flex justify-start">
-                <a href="#top" id="logo-text" class="font-bold text-2xl handwritten" style="color:var(--fg)">Eswar<span class="cursor">_</span></a>
-            </div>
-
-            <div class="desktop-nav-links hidden md:flex items-center flex-1 justify-center">
-                <a href="#about"    class="nav-link" data-section="about">About</a>
-                <a href="#projects" class="nav-link" data-section="projects">Projects</a>
-                <a href="#currently" class="nav-link" data-section="currently">Now</a>
-
-                <a href="#skills"   class="nav-link" data-section="skills">Skills</a>
-                <a href="#contact"  class="nav-link" data-section="contact">Contact</a>
-            </div>
-
-            <div class="flex-1 flex items-center justify-end gap-3">
-                <button id="themeToggle" class="theme-btn" aria-label="Toggle theme">
-                    <svg id="sunIcon"  class="w-5 h-5" fill="none" viewBox="0 0 24 24" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M12 3v1m0 16v1m9-9h-1M4 12H3m15.364 6.364l-.707-.707M6.343 6.343l-.707-.707m12.728 0l-.707.707M6.343 17.657l-.707.707M16 12a4 4 0 11-8 0 4 4 0 018 0z"/></svg>
-                    <svg id="moonIcon" class="w-5 h-5 hidden" fill="none" viewBox="0 0 24 24" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M20.354 15.354A9 9 0 018.646 3.646 9.003 9.003 0 0012 21a9.003 9.003 0 008.354-5.646z"/></svg>
-                </button>
-                <a href="public/resume.pdf" download class="resume-btn">Resume ↗</a>
-                <button id="mobile-menu-button" class="md:hidden p-1" aria-label="Open navigation menu" aria-expanded="false" aria-controls="mobile-menu">
-                    <svg class="w-6 h-6" fill="none" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor">
-                        <path id="menu-open"   stroke-linecap="round" stroke-linejoin="round" d="M4 6h16M4 12h16M4 18h16"/>
-                        <path id="menu-close"  stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12" class="hidden"/>
-                    </svg>
-                </button>
-            </div>
-        </div>
-
-        <div id="mobile-menu" class="hidden md:hidden relative mt-1">
-            <a href="#about"    class="nav-link py-1">About</a>
-            <a href="#projects" class="nav-link py-1">Projects</a>
-            <a href="#currently" class="nav-link py-1">Now</a>
-
-            <a href="#skills"   class="nav-link py-1">Skills</a>
-            <a href="#contact"  class="nav-link py-1">Contact</a>
-        </div>
-    </nav>
+<header><div class="wrap bar">
+<a class="brand" href="/#home" aria-label="Eswar Samanthula home"><img src="/public/icons/favicon.svg" width="36" height="36" alt="">Eswar Samanthula</a>
+<button class="menu" aria-controls="links" aria-expanded="false">Menu</button>
+<nav id="links" aria-label="Main"><a href="/#home">Home</a><a href="/#work">Work</a><a href="/#about">About</a><a href="/#skills">Skills</a><a href="/#education">Education</a><a href="/#contact">Contact</a><a href="/resume.pdf">Resume ↗</a></nav>
+<button class="theme" aria-label="Toggle dark theme" aria-pressed="false"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M21 14a9 9 0 1 1-11-11 9 9 0 0 0 11 11Z"/></svg></button>
+</div></header>

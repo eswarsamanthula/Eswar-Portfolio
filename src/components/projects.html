@@ -1,17 +1,20 @@
-<section class="py-14" id="projects" style="background:var(--bg)">
-        <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
-            <div class="flex items-center justify-center gap-4 mb-10 relative">
-                <span class="doodle-star absolute -left-4 top-0">✧</span>
-                <h2 class="text-4xl md:text-5xl font-bold handwritten reveal">Things I've Built</h2>
-                <img src="public/images/astro.svg" alt="" class="reveal shrink-0" width="100" height="100" >
-                <span class="doodle-star absolute -right-4 bottom-0" style="animation-delay:3s">✦</span>
-            </div>
-
-<div class="flex flex-wrap gap-2 justify-center mb-10 reveal" id="filter-bar" role="group" aria-label="Filter projects by category">
-<button class="filter-btn active" data-filter="all" aria-pressed="true">All</button><button class="filter-btn" data-filter="web" aria-pressed="false">Web Development</button><button class="filter-btn" data-filter="ai" aria-pressed="false">AI / Machine Learning</button><button class="filter-btn" data-filter="security" aria-pressed="false">Security</button><button class="filter-btn" data-filter="iot" aria-pressed="false">IoT</button><button class="filter-btn" data-filter="software" aria-pressed="false">Software Engineering</button></div>
-<p id="filter-status" class="text-sm text-center mb-6" aria-live="polite">Showing all {{count}} projects</p>
-{{featured}}
-<div class="secondary-projects"><h3 class="handwritten text-3xl font-bold">More things I’ve made</h3><div class="mt-4 grid md:grid-cols-2 gap-4">
-{{cards}}
-</div></div>        </div>
-    </section>
+<div class="wrap">
+<section class="hero">
+<div><span class="eyebrow">Software developer</span>
+<h1>Eswar <em>Samanthula</em></h1>
+<p>I build software that connects machine learning, computer vision and security, from scanner verification to searchable college handbooks.</p>
+<div class="study">B.Tech in Computer Science and Engineering<br>Amrita Vishwa Vidyapeetham · Expected 2027</div>
+<div class="actions"><a class="btn primary" href="#work">View my work ↓</a><a class="btn" href="/resume.pdf" download>Download resume {{download}}</a></div>
+<div class="social">{{social}}</div></div>
+<div class="art" aria-hidden="true">{{art}}</div>
+</section>
+<section id="work"><div class="head"><h2>Selected <em>work</em></h2><a href="#archive">Project archive ↓</a></div>
+<div class="grid">{{cards}}</div></section>
+<section id="archive"><div class="head"><h2>Project <em>archive</em></h2><span role="status" id="count">20 projects</span></div>
+<div class="filters"><label>Search projects<input id="search" type="search" placeholder="Name, technology or topic"></label>
+<label>Category<select id="category"><option>All</option><option>AI</option><option>Security</option><option>Systems</option><option>Web</option></select></label></div>
+<div id="results">{{rows}}</div><p id="empty" hidden>No matching projects. Try another term or select All.</p></section>
+<section id="about" class="split"><h2>About <em>me</em></h2><div><p>I’m a computer science student at Amrita Vishwa Vidyapeetham. I’m interested in how software explains its decisions. In VIDHYA, that means showing the handbook passage behind an answer. In THFSA, it means measuring how often the system accepts the wrong scanner.</p><a href="/resume.pdf">Read my résumé (PDF) ↗</a></div></section>
+<section id="skills" class="split"><h2>Technical <em>skills</em></h2><dl>{{skills}}</dl></section>
+<section id="education" class="split"><h2>Education</h2><div><h3>Amrita Vishwa Vidyapeetham</h3><p>B.Tech in Computer Science and Engineering<br>Expected graduation in 2027</p></div></section>
+</div>
