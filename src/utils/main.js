@@ -117,27 +117,11 @@ for(const video of videos){
   const area=box.closest('.grid article')||box
   const button=box.querySelector('button')
   const label=button.getAttribute('aria-label').slice(5)
-  const tools=$('#media-tools').content.firstElementChild.cloneNode(true)
-  box.append(tools)
-  const progress=tools.querySelector('input')
-  const status=box.querySelector('[role=status]')
-  let loading, stalled
-  const clearLoading=()=>{clearTimeout(loading);clearTimeout(stalled);status.textContent=''}
-  const waiting=()=>{clearTimeout(loading);loading=setTimeout(()=>{if(wanted)status.textContent='Loading preview…'},650)}
-  video.onwaiting=waiting
-  video.ontimeupdate=()=>{if(video.duration)progress.value=100*video.currentTime/video.duration}
-  progress.oninput=()=>{if(video.duration)video.currentTime=progress.value*video.duration/100}
-  tools.querySelector('.restart').onclick=()=>{video.currentTime=0;play()}
-  tools.querySelector('.full').onclick=async()=>{
-    try{
-      if(document.fullscreenElement)await document.exitFullscreen()
-      else if(box.requestFullscreen)await box.requestFullscreen()
-      else if(video.webkitEnterFullscreen)video.webkitEnterFullscreen()
-      else throw Error()
-    }catch{status.textContent='Fullscreen unavailable'}
-  }
+  let tools,progress,status,loading,stalled
+  let index=0,wanted=false,trying=false
   const formats=/AppleWebKit|Chrome|Chromium|Edg|CriOS/.test(navigator.userAgent) ? ['mp4','webm'] : ['webm','mp4']
-  let index=0, wanted=false, trying=false
+  const clearLoading=()=>{if(!status)return;clearTimeout(loading);clearTimeout(stalled);status.textContent=''}
+  const waiting=()=>{if(!status)return;clearTimeout(loading);loading=setTimeout(()=>{if(wanted)status.textContent='Loading preview…'},650)}
   const pause=()=>{
     if(!wanted && !trying && video.paused)return
     clearLoading()
@@ -164,39 +148,58 @@ for(const video of videos){
       if(error.name==='NotAllowedError'&&trying)pause()
     })
   }
-  video.addEventListener('stoppreview',pause)
-  video.onplaying=()=>{
-    clearLoading()
-    if(wanted){box.classList.add('playing');tools.hidden=false}
-  }
-  video.onerror=()=>{
-    if(!trying)return
-    trying=false
-    wanted=false
-    if(++index===formats.length){
-      wanted=true
-      pause()
-      button.hidden=true;tools.hidden=true
-      box.querySelector('[role=status]').textContent='Preview unavailable'
-    }else{
-      video.removeAttribute('src')
-      play()
+  const ensure=()=>{
+    if(tools)return
+    tools=$('#media-tools').content.firstElementChild.cloneNode(true)
+    box.append(tools)
+    progress=tools.querySelector('input')
+    status=box.querySelector('[role=status]')
+    video.onwaiting=waiting
+    video.ontimeupdate=()=>{if(video.duration)progress.value=100*video.currentTime/video.duration}
+    progress.oninput=()=>{if(video.duration)video.currentTime=progress.value*video.duration/100}
+    tools.querySelector('.restart').onclick=()=>{video.currentTime=0;play()}
+    tools.querySelector('.full').onclick=async()=>{
+      try{
+        if(document.fullscreenElement)await document.exitFullscreen()
+        else if(box.requestFullscreen)await box.requestFullscreen()
+        else if(video.webkitEnterFullscreen)video.webkitEnterFullscreen()
+        else throw Error()
+      }catch{status.textContent='Fullscreen unavailable'}
     }
+    video.addEventListener('stoppreview',pause)
+    video.onplaying=()=>{
+      clearLoading()
+      if(wanted){box.classList.add('playing');tools.hidden=false}
+    }
+    video.onerror=()=>{
+      if(!trying)return
+      trying=false
+      wanted=false
+      if(++index===formats.length){
+        wanted=true
+        pause()
+        button.hidden=true;tools.hidden=true
+        box.querySelector('[role=status]').textContent='Preview unavailable'
+      }else{
+        video.removeAttribute('src')
+        play()
+      }
+    }
+    new IntersectionObserver(([entry])=>{if(!entry.isIntersecting)pause()}).observe(box)
+    document.addEventListener('visibilitychange',()=>{if(document.hidden)pause()})
+    reduce.addEventListener('change',pause)
   }
-  const auto=()=>{if(!reduce.matches&&!navigator.connection?.saveData)play()}
+  const auto=()=>{if(!reduce.matches&&!navigator.connection?.saveData){ensure();play()}}
   area.onpointerenter=e=>{if(e.pointerType==='mouse' && hover.matches)auto()}
   area.onpointerleave=e=>{if(e.pointerType==='mouse' && hover.matches && !document.fullscreenElement)pause()}
   area.addEventListener('focusin',e=>{
-    if(!keyboard||tools.contains(e.target)||area.contains(e.relatedTarget))return
+    if(!keyboard||tools?.contains(e.target)||area.contains(e.relatedTarget))return
     const bounds=box.getBoundingClientRect()
     if(bounds.bottom<100||bounds.top>innerHeight)box.scrollIntoView({behavior:'instant',block:'center'})
     auto()
   })
   area.addEventListener('focusout',e=>{if(!area.contains(e.relatedTarget))pause()})
-  button.onclick=()=>wanted?pause():play()
-  new IntersectionObserver(([entry])=>{if(!entry.isIntersecting)pause()}).observe(box)
-  document.addEventListener('visibilitychange',()=>{if(document.hidden)pause()})
-  reduce.addEventListener('change',pause)
+  button.onclick=()=>{ensure();wanted?pause():play()}
 }
 
 

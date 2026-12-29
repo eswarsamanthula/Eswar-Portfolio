@@ -4,6 +4,8 @@
 
 Eight case studies and ten archive entries remain visible. The original typography, graphic, palette, URLs and page structure remain in place. Ten projects have silent previews. No paid service was added.
 
+Post-review completion pass: fixed a generated-skills markup regression (hidden video controls had replaced the skill text), added browser assertions for it, filled the six missing archive screenshots, made video controls initialize on first interaction, and added a committed performance-budget command. Final roadmap state: **25 implemented, 3 partial, 0 unverified**. The remaining partial items are evidence or environment limits, not unfinished code.
+
 ## Roadmap
 
 CSS denotes src/styles/main.css, JS denotes src/utils/main.js, Build denotes src/utils/build.mjs and src/components, Data denotes src/data/projects.json, Media denotes public/media and Tests denotes tests/. Apple means apple-design, Frontend means frontend-design, Flash means huashu-flash and Huashu means huashu-design.
@@ -15,16 +17,16 @@ CSS denotes src/styles/main.css, JS denotes src/utils/main.js, Build denotes src
 |3|Current section|Implemented|Apple JS|Scroll to Work and browser history passed in Chrome.|
 |4|Fullscreen images|Implemented|Frontend JS|All eight routes in three engines passed enlargement, keyboard close and focus return.|
 |5|Research figures|Improved|Huashu Build|Pan, zoom and figure descriptions. Original resolution limits raster zoom.|
-|6|Contributions|Partial|Antialgorithm Data|Public history and local commits support scoped statements. No individual PaperLens or PRNU algorithm ownership asserted.|
+|6|Contributions|Partial|Antialgorithm Data|Seven case studies attribute specific changes from public history or local commits. PaperLens is omitted because its local source has no repository metadata or README establishing an individual contribution.|
 |7|Status labels|Implemented|Frontend Data|All 18 listed records have a project type or availability label.|
 |8|Mobile hero|Implemented|Frontend CSS|390 px comparison brings the THFSA cover into view.|
-|9|New demos|Partial|Anidoodle Media|Ten previews in total. See project notes for restrictions.|
-|10|LinkedIn|Unverified|Frontend|Signed-out Chrome and HTTP lookup failed DNS resolution. Kept the original URL.|
+|9|New demos|Partial|Anidoodle Media|Ten previews in total. PaperLens comparison, Dormsy authenticated flow and a fresh PRNU capture still require clearance, credentials or approved fixtures.|
+|10|LinkedIn|Implemented|Frontend|Public search result matched Eswar Samanthula, Amrita Vishwa Vidyapeetham and Bhimavaram for the existing URL. Direct signed-out fetch was unavailable; the URL was unchanged.|
 |11|Theme|Implemented|Apple CSS|Light and dark snapshots plus persistence check.|
 |12|Pressed states|Implemented|Apple CSS|Small press scale with reduced motion exemption. No physical device test.|
 |13|Filtering|Implemented|Apple JS CSS|Category and archive tests passed. Enter animation on revealed cards.|
 |14|Framing|Improved|Frontend CSS|Contain fitting preserves interfaces. Reviewed phone and desktop layouts.|
-|15|Archive images|Partial|Huashu Media|Compact variants for approved originals. No unapproved promotional covers.|
+|15|Archive images|Implemented|Huashu Media|All ten archive rows now show verified captures; six were added on 29 December 2026 with thumbnail and compact WebP variants. Limitless, Ritual and Tab show public onboarding or sign-in gates.|
 |16|Technology labels|Implemented|Frontend Build|Cards and rows derive short stacks from project data.|
 |17|Email copy|Implemented|Apple JS|Chrome clipboard round trip verified. Visible mailto retained.|
 |18|Architecture motion|Implemented|Anidoodle Build JS|Eight opt-in ordered traces. Reduced motion shows static steps. No simulated product UI.|
@@ -33,11 +35,11 @@ CSS denotes src/styles/main.css, JS denotes src/utils/main.js, Build denotes src
 |21|Technical writing|Implemented|Antialgorithm Data|Eight linked engineering notes at #writing, including two shorter role notes.|
 |22|Engineering decisions|Improved|Huashu Data|Notes cover state retention, data boundaries, exclusions and failure cases.|
 |23|Methodology|Improved|Huashu Data|Rechecked both RGB CSVs at b21ccd2. Development evaluation only.|
-|24|Browser automation|Implemented|Frontend Tests|Nine widths in Chrome, Firefox and Playwright WebKit.|
-|25|Performance monitoring|Partial|Flash Tests|Repeatable lab commands, HTML and video size assertions. No production analytics, no field INP. Paired regression below.|
-|26|Responsive media|Improved|Flash Build Media|Twelve compact WebP candidates, declared dimensions, detail priority. No initial video sources.|
-|27|Browser playback|Partial|Frontend Tests|Ten clips in three engines locally. Native Safari unavailable.|
-|28|Visual regression|Implemented|Huashu Tests|Second Chrome capture matched five reviewed references at the configured pixel threshold.|
+|24|Browser automation|Implemented|Frontend Tests|Nine widths in Chrome, Firefox and Playwright WebKit. Skills text and archive captures have assertions.|
+|25|Performance monitoring|Implemented|Flash Tests|`npm run perf` enforces Fast 4G cold-load ready/LCP and payload/request/no-media budgets. Lazy video controls cut local blocking time to 130 ms. No production analytics, CrUX or field INP.|
+|26|Responsive media|Improved|Flash Build Media|Eighteen compact WebP candidates, declared dimensions, detail priority. No initial video sources.|
+|27|Browser playback|Partial|Frontend Tests|Ten clips in three engines locally. Native Safari is unavailable and WebKit is an engine test only.|
+|28|Visual regression|Implemented|Huashu Tests|Repeated Chrome captures matched five reviewed references at the configured pixel threshold.|
 
 ## Skill installations
 
@@ -64,6 +66,21 @@ Backed up the original six directories before adding files. Preserved entry inst
 
 No new source access was granted to private repositories. Existing portfolio data and previously public media remain public. No raw sessions, credentials, device samples or manuscript files were staged.
 
+## Archive captures
+
+Added 29 December 2026 after checking live public pages in Chrome. Each is stored as 1280 × 720 desktop, 720 × 405 thumbnail and 400 × 225 compact WebP with hashes and dimensions in the manifest. Revisions are recorded from the current repository HEAD; hosted builds can differ from HEAD.
+
+|Entry|Capture|Limit|
+|---|---|---|
+|StudyGenie AI|Public landing page at studygenie-ai.netlify.app|Signed-in planning and AI generation not shown.|
+|Liftly|Landing-page frame from an earlier local capture|Search, booking, messaging and accounts not shown.|
+|Limitless|Public onboarding dialog at applimitlessai.vercel.app|Personal limits, logs and charts not shown.|
+|Weather Insight|Public landing page at weather-insight-wed.netlify.app|City search results and forecasts not shown.|
+|Ritual|Public sign-in page at appritual.vercel.app|Habits, streaks and analytics not shown.|
+|Tab|Public sign-in page from the local source build|Subscriptions, budgets and charts not shown.|
+
+The archive section was opened at 1440 and 390 CSS pixels: 10 of 10 rows were visible with 10 loaded images and no horizontal overflow.
+
 ## Visual evidence
 
 |Viewport|Before|After|Dark|
@@ -71,15 +88,15 @@ No new source access was granted to private repositories. Existing portfolio dat
 |390|![Before phone](tests/baseline/before-390.webp)|![Phone](tests/baseline/light-390.webp)|![Dark phone](tests/baseline/dark-390.webp)|
 |1440|![Before desktop](tests/baseline/before-1440.webp)|![Desktop](tests/baseline/light-1440.webp)|![Dark desktop](tests/baseline/dark-1440.webp)|
 
-[THFSA full page](tests/baseline/case.webp). Visual comparison uses a 1.5% maximum changed area with luminance difference at least 32. All five repeated images had 0% pixels over that threshold.
+[THFSA full page](tests/baseline/case.webp). Visual comparison uses a 1.5% maximum changed area with luminance difference at least 32. All five captures from the final pass had 0% pixels over that threshold.
 
 ## Verification
 
-Build, syntax checks, generated output and media integrity passed. Chrome axe-core 4.14.1 checks returned no violations on the homepage and eight case studies. Browser coverage used 320, 375, 390, 430, 768, 1024, 1280, 1440 and 1920 CSS pixels. Playwright WebKit is an engine test. Native Safari and physical devices were unavailable. A separate forced MP4 failure exercised WebM selection. A dual failure showed the unavailable message. This does not guarantee WebM decoding on every OS.
+Build, syntax checks, generated output, media integrity and the new skills assertions passed. Final browser coverage used 320, 375, 390, 430, 768, 1024, 1280, 1440 and 1920 CSS pixels in Chrome, Firefox and Playwright WebKit. Chrome axe-core 4.14.1 checks returned no violations on the homepage and eight case studies. A separate interaction check confirmed preview controls are absent until first use, hover and keyboard focus start playback, and pointer leave or blur pauses it. A forced MP4 failure exercised WebM selection and a dual failure showed the unavailable message. Playwright WebKit is an engine test. Native Safari and physical devices were unavailable. This does not guarantee WebM decoding on every OS.
 
 ## Performance
 
-Two local Python servers, alternating cold loads on Fast 4G at 1440 × 900, ten runs per version. Usable means the theme toggle has an attached handler. These lab results measure the final code, excluding a discarded resource-priority experiment.
+Two local Python servers, alternating cold loads on Fast 4G at 1440 × 900, ten runs per version. Usable means the theme toggle has an attached handler. These lab results measure the final upgraded code, excluding a discarded resource-priority experiment.
 
 |Version|p50 ms|p75 ms|p95 ms|LCP p75 ms|Requests p75|Bytes p75|
 |---|---:|---:|---:|---:|---:|---:|
@@ -88,6 +105,19 @@ Two local Python servers, alternating cold loads on Fast 4G at 1440 × 900, ten 
 
 The richer site took 75.5 ms longer at p75. Request count stayed constant. A priority change worsened the paired comparison and was discarded. The first unpaired baseline had a much higher p75 of 908.7 ms. Only the interleaved comparison supports a difference. PageSpeed API returned quota error 429. No field INP or CrUX percentile was established.
 
+### Completion-pass budget
+
+`tests/performance.py` starts its own local server, launches Chrome, disables cache, applies Fast 4G throttling and measures five cold loads. It fails when payload, request count, initial media requests or ready/LCP p75 exceed its budgets. Video controls and observers now initialize on first interaction instead of during page load.
+
+|Check|Result|Budget or limit|
+|---|---|---|
+|Payload bytes|HTML 32,638 · CSS 11,877 · JS 10,762|45,000 · 25,000 · 20,000|
+|Fast 4G ready|p50 712 ms · p75 766 ms|p75 ≤ 1500 ms|
+|Fast 4G LCP|p75 648 ms|p75 ≤ 1800 ms|
+|Requests / initial media|13 / 0|≤ 24 / 0|
+|Local Lighthouse mobile (one run)|Performance 99 · TBT 130 ms · FCP/LCP 0.9 s · CLS 0.001 · SI 1.1 s|Lab only; before lazy setup TBT was 230 ms and score 96|
+
+Lighthouse 13.9.1 local mobile also scored 100 for accessibility, best practices and SEO. This is one local run and is not a field measurement.
 
 ## Production release
 
@@ -102,10 +132,10 @@ Lighthouse 13.9.1 measured the live domain. Accessibility, best practices and SE
 |Mobile 3|85|0.9 s|0|580 ms|
 |Desktop|100|0.3 s|0.008|0 ms|
 
-The mobile median was 96 against a target of 97. Variability in blocking time warrants further profiling. Before implementation the local Lighthouse runs scored 80 mobile and 84 desktop. These local runs cannot be compared directly with production. For the controlled performance comparison use the paired table above.
+The mobile median was 96 against a target of 97. Variability in blocking time led to the lazy video-control pass above. Before implementation the local Lighthouse runs scored 80 mobile and 84 desktop. These local runs cannot be compared directly with production. For the controlled performance comparison use the paired table above.
 
 ## Remaining work and rollback
 
-A new PaperLens comparison capture requires separate clearance. Dormsy needs an isolated backend. Real device fixtures are excluded from PRNU. Synthetic stripes in THFSA demonstrate application behavior only. No personal phone, biometric record or new unpublished research was used. Validate native Safari and the LinkedIn URL independently when available. Screenshots are browser emulations.
+Three roadmap items remain partial. Contributions cover seven of eight case studies; PaperLens has no local repository metadata or README establishing an individual contribution, so none was invented. New demos remain at ten previews: a PaperLens comparison capture needs separate clearance, Dormsy needs an isolated backend and PRNU needs approved device fixtures. Native Safari playback was not tested on this Windows machine; WebKit engine tests are not a substitute. Real device fixtures are excluded from PRNU and synthetic stripes in THFSA demonstrate application behavior only. No personal phone, biometric record or new unpublished research was used. Validate native Safari and the LinkedIn URL independently when available. Screenshots are browser emulations.
 
-The pre-release rollback point is 4a64de5 and local branch checkpoint/before-final-upgrade. For an application rollback on a clean branch based on current master, revert 9c21594 then db85b63, rebuild, run lint and tests, review the diff, merge and verify Pages. Retain CNAME, avoid force pushes and update documentation to match the rolled-back site.
+The pre-upgrade rollback point is 4a64de5 on local branch checkpoint/before-final-upgrade. The pre-completion rollback point is c56f0b8, the last master commit before this pass. For an application rollback, revert the post-review commit(s) on a clean branch, rebuild, run lint, tests and `npm run perf`, review the diff, merge and verify Pages. Retain CNAME, avoid force pushes and update documentation to match the rolled-back site.

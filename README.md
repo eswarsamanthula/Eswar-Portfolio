@@ -23,9 +23,9 @@ The [homepage](https://eswarsamanthula.dpdns.org/#work) features eight case stud
 | [PRNU Smartphone Authentication](https://eswarsamanthula.dpdns.org/work/prnu/) | Camera sensor matching and experimental figures |
 | [Dormsy](https://eswarsamanthula.dpdns.org/work/dormsy/) | Hostel management workflows for students, wardens and administrators |
 
-The [project archive](https://eswarsamanthula.dpdns.org/#archive) contains ten additional projects. Open the heading to search by name, technology or topic. Copy the resulting URL to share a filter, such as [calculator projects](https://eswarsamanthula.dpdns.org/?q=calc#archive).
+The [project archive](https://eswarsamanthula.dpdns.org/#archive) contains ten additional projects. Every archive row now includes a captured screenshot: six were added on 29 December 2026 (StudyGenie, Liftly, Limitless, Weather Insight, Ritual and Tab). Limitless, Ritual and Tab show their public onboarding or sign-in gates. Open the heading to search by name, technology or topic. Copy the resulting URL to share a filter, such as [calculator projects](https://eswarsamanthula.dpdns.org/?q=calc#archive).
 
-Ten recorded previews are available across the featured projects and archive. Hover or use keyboard focus on desktop, or tap **Play** on a touchscreen. The remaining covers show screenshots or diagrams.
+Ten recorded previews are available across the featured projects and archive. Hover or use keyboard focus on desktop, or tap **Play** on a touchscreen. All other project entries show a screenshot.
 
 ## Screenshots and engineering notes
 
@@ -37,7 +37,7 @@ The [engineering notes](https://eswarsamanthula.dpdns.org/#writing) discuss how 
 
 - Light/dark theme with a persisted preference and system default
 - Featured cards with hover and keyboard video previews, tap-to-play controls, MP4/WebM fallback, off-screen pause and reduced-motion support
-- Archive search, category filters and shareable URL state
+- Archive search, category filters and shareable URL state, with screenshots for all ten archive entries
 - Case-study pages with regular navigation, figures and stated limitations
 - Accessible: skip link, semantic landmarks, visible focus styles, ARIA-labeled controls
 - SEO and social: canonical URLs, Open Graph, Twitter cards and JSON-LD
@@ -100,6 +100,7 @@ Open <http://127.0.0.1:8000/> and try the project search, category filters, vide
 | `npm run build` | Generates the homepage and eight case-study pages, `sitemap.xml` and `robots.txt`; validates the media manifest |
 | `npm run lint` | Runs `node --check` on the three source scripts |
 | `npm test` | Runs the build in `--check` mode to confirm generated output and media are current and intact |
+| `npm run perf` | Runs the local Fast 4G startup and payload budget check in `tests/performance.py` |
 
 ## Editing content
 
@@ -123,6 +124,7 @@ node tests/server.cjs
 In a second terminal, with Chrome installed, run these commands from the repository root. Set AXE to the absolute path of node_modules/axe-core/axe.min.js to include axe checks. Set BASE_URL to test a different deployment with a trailing slash. The controls test copies the public email to the browser clipboard.
 
 ~~~sh
+npm run perf
 python tests/browser.py
 python tests/controls.py
 python tests/visual.py
@@ -130,9 +132,9 @@ npx --yes lighthouse@13.9.1 https://eswarsamanthula.dpdns.org/ --chrome-flags="-
 npx --yes lighthouse@13.9.1 https://eswarsamanthula.dpdns.org/ --preset=desktop --chrome-flags="--headless=new" --output-path=./brag-output/desktop.html
 ~~~
 
-The browser suite checks layout at nine widths and enforces a 40 KB homepage HTML budget, videos below 2 MB and no initial video requests. Compare captures in brag-output against tests/baseline before accepting intentional visual changes. The reference images use Chrome on Windows.
+The browser suite checks layout at nine widths and enforces a 40 KB homepage HTML budget, videos below 2 MB and no initial video requests. Compare captures in brag-output against tests/baseline before accepting intentional visual changes. The reference images use Chrome on Windows. `tests/performance.py` starts its own local server and fails when HTML/CSS/JS bytes, request count, initial media requests or Fast 4G ready/LCP p75 timings exceed the budgets in the script.
 
-Production lab results on 29 December 2026 were 96, 97 and 85 for mobile performance and 100 for desktop. Accessibility, best practices and SEO scored 100. Field INP was unavailable. See the [release report](PORTFOLIO_UPGRADE_FINAL_REPORT.md) for measured timings, caveats and rollback steps.
+Local Lighthouse after lazy video initialization scored 99 for mobile performance and 100 for accessibility, best practices and SEO (130 ms blocking time). Earlier production runs before this pass ranged from 85 to 97 mobile and 100 desktop. Field INP was unavailable. See the [release report](PORTFOLIO_UPGRADE_FINAL_REPORT.md) for measured timings, production results, caveats and rollback steps.
 
 ## Adding a case study
 
@@ -156,14 +158,14 @@ git push origin master
 ## Accessibility and performance notes
 
 - Generated static HTML with no blocking runtime dependencies; fonts are local WOFF2 files.
-- Video previews load lazily and never autoplay when `prefers-reduced-motion` is set; they pause when scrolled out of view.
+- Video previews load lazily: controls attach on first interaction and the video source is requested only when played. Autoplay never runs when `prefers-reduced-motion` is set, and playback pauses when scrolled out of view.
 - Chromium and WebKit browsers try MP4 first. Other browsers try WebM first. Playback retries with the alternate format on error. If neither format can play, the preview hides the play button and shows a clear "Preview unavailable" state.
 - Keyboard users can play previews with the focusable play button; the mobile menu closes on Escape and restores focus to its trigger.
 
 ## Credits
 
 - Typefaces: [Manrope](https://github.com/sharanda/manrope) and [Newsreader](https://github.com/productiontype/Newsreader), under the SIL Open Font License (licence files in `public/fonts/`).
-- All project screenshots, walkthroughs and diagrams were captured or produced for this portfolio. PaperLens media is a clearly labelled synthetic demonstration.
+- All project screenshots, walkthroughs and diagrams were captured or produced for this portfolio. PaperLens media is a clearly labelled synthetic demonstration. Archive screenshots added on 29 December 2026 show each public demo as it appeared; gated apps show only their public sign-in or onboarding screen.
 
 ## Contact
 

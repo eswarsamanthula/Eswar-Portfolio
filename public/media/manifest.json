@@ -1038,6 +1038,240 @@
           "sha256": "46b34d71fcb09d5ebfc9c828eeb7b9c96cb02d570cea802fe24fb6b5a6178c1c"
         }
       ]
+    },
+    {
+      "name": "StudyGenie AI",
+      "slug": "studygenie",
+      "source": "https://github.com/eswarsamanthula/StudyGenie-AI",
+      "revision": "ac3e4f9576ed4461eb58e667211967396f8212bd",
+      "clicks": 0,
+      "features": "Public landing page for the AI study planner",
+      "limitations": "Landing page only; signed-in planning and AI generation are not shown.",
+      "clearance": "public",
+      "assets": [
+        {
+          "path": "projects/studygenie/desktop.webp",
+          "bytes": 45650,
+          "sha256": "379e832e114a18e0480cd9345ec489a0c3caed66cc33c76becb0da0ebb118417",
+          "dimensions": [
+            1280,
+            720
+          ]
+        },
+        {
+          "path": "projects/studygenie/thumbnail.webp",
+          "bytes": 21298,
+          "sha256": "8fecfa16e47cd74b23afcdaabbf77755d4835891e3ce408b6e1933867222952a",
+          "dimensions": [
+            720,
+            405
+          ]
+        },
+        {
+          "path": "projects/studygenie/compact.webp",
+          "bytes": 8768,
+          "sha256": "f64ec604d928100505d3c01d5b1b69e283bef5296b2071698b5f6a71e62e2e0e",
+          "dimensions": [
+            400,
+            225
+          ]
+        }
+      ]
+    },
+    {
+      "name": "Liftly",
+      "slug": "liftly",
+      "source": "https://github.com/eswarsamanthula/Liftly-RideShare-Carpooling-Web-App",
+      "revision": "de2989072bac0203d5c4634b7b4eeee7ee0e66b1",
+      "clicks": 0,
+      "features": "Public landing page from a project capture",
+      "limitations": "Historic landing-page capture; search, booking, messaging and accounts are not shown.",
+      "clearance": "public",
+      "assets": [
+        {
+          "path": "projects/liftly/desktop.webp",
+          "bytes": 41458,
+          "sha256": "c9b5b9102a58529b3a6f9eb4de7628bddbcfdf7037160dcce0d95a8ecdc81eab",
+          "dimensions": [
+            1280,
+            720
+          ]
+        },
+        {
+          "path": "projects/liftly/thumbnail.webp",
+          "bytes": 20160,
+          "sha256": "567942a6c72a9fbc11fba5d4e7244be6bbd4901abc5d50a1e037d68082b8ef72",
+          "dimensions": [
+            720,
+            405
+          ]
+        },
+        {
+          "path": "projects/liftly/compact.webp",
+          "bytes": 9080,
+          "sha256": "d50c05eaf9ca3fff9f7f728c830a933d255d55477836b155f3902414eb6f74b6",
+          "dimensions": [
+            400,
+            225
+          ]
+        }
+      ]
+    },
+    {
+      "name": "Limitless",
+      "slug": "limitless",
+      "source": "https://github.com/eswarsamanthula/Limitless",
+      "revision": "cce040727d4fb99b1c7775a1cc2329b1ee0ef1fe",
+      "clicks": 0,
+      "features": "Onboarding dialog on the public landing page",
+      "limitations": "Onboarding gate only; personal limits, logs and charts are not shown.",
+      "clearance": "public",
+      "assets": [
+        {
+          "path": "projects/limitless/desktop.webp",
+          "bytes": 8566,
+          "sha256": "8d6feba4a5940350be67ada89b2194f54a540845b325d6a19e7c9b8cd8b0ae8e",
+          "dimensions": [
+            1280,
+            720
+          ]
+        },
+        {
+          "path": "projects/limitless/thumbnail.webp",
+          "bytes": 3760,
+          "sha256": "52ad2a080c2e23464f80bd6cee0d6f96c1de3060029f7c8bd9085ba9a1a47243",
+          "dimensions": [
+            720,
+            405
+          ]
+        },
+        {
+          "path": "projects/limitless/compact.webp",
+          "bytes": 1412,
+          "sha256": "36575ed056c72c0b997391217b517ca584c4ce39bba6603f8e5df1afde7247e2",
+          "dimensions": [
+            400,
+            225
+          ]
+        }
+      ]
+    },
+    {
+      "name": "Weather Insight",
+      "slug": "weather",
+      "source": "https://github.com/eswarsamanthula/Weather-Insight-Web",
+      "revision": "de396cf5107f001914559f09473d0baaf715e227",
+      "clicks": 0,
+      "features": "Public city search landing page",
+      "limitations": "Landing page only; city search results and forecast screens are not shown.",
+      "clearance": "public",
+      "assets": [
+        {
+          "path": "projects/weather/desktop.webp",
+          "bytes": 22876,
+          "sha256": "d20f39ed5240b868c2b2e9bf5cdc5b3750bcb86110665174a3b28871c0071a5d",
+          "dimensions": [
+            1280,
+            720
+          ]
+        },
+        {
+          "path": "projects/weather/thumbnail.webp",
+          "bytes": 10802,
+          "sha256": "6d7d37ef4e38563d2a5a0c0a43fc34bc2f663823821347e1583ff11f8d6865ba",
+          "dimensions": [
+            720,
+            405
+          ]
+        },
+        {
+          "path": "projects/weather/compact.webp",
+          "bytes": 4726,
+          "sha256": "a5a22f6c3842d67ad7b7cd93191414c19b0a4692d622fb046f25735046457d78",
+          "dimensions": [
+            400,
+            225
+          ]
+        }
+      ]
+    },
+    {
+      "name": "Ritual",
+      "slug": "ritual",
+      "source": "https://github.com/eswarsamanthula/Ritual",
+      "revision": "9a11d5c6f84b8fa0b5d54b97a63dac2ad2bd6fbc",
+      "clicks": 0,
+      "features": "Public sign-in page",
+      "limitations": "Sign-in gate only; habits, streaks and analytics are not shown.",
+      "clearance": "public",
+      "assets": [
+        {
+          "path": "projects/ritual/desktop.webp",
+          "bytes": 12254,
+          "sha256": "db1ed3c1547c54c3484bf3215c92f185b40824d92c2607b0340c3873df2b45dd",
+          "dimensions": [
+            1280,
+            720
+          ]
+        },
+        {
+          "path": "projects/ritual/thumbnail.webp",
+          "bytes": 4968,
+          "sha256": "9cc96d0d4ea23b8ed06ddfbff3e2c2d7a147958ee2d036299d571bf67805bef3",
+          "dimensions": [
+            720,
+            405
+          ]
+        },
+        {
+          "path": "projects/ritual/compact.webp",
+          "bytes": 1776,
+          "sha256": "79014991425828c75105cd84dff8aab12fe1d5dc1d4f39355f6a65dee8b1e90a",
+          "dimensions": [
+            400,
+            225
+          ]
+        }
+      ]
+    },
+    {
+      "name": "Tab",
+      "slug": "tab",
+      "source": "https://github.com/eswarsamanthula/Tab",
+      "revision": "f1228783c1dc25db6f55af79be9032a665050839",
+      "clicks": 0,
+      "features": "Public sign-in page from the local source build",
+      "limitations": "Sign-in gate only; subscriptions, budgets and charts are not shown.",
+      "clearance": "public",
+      "assets": [
+        {
+          "path": "projects/tab/desktop.webp",
+          "bytes": 13950,
+          "sha256": "3616dd2390bac472c949529c49707e47a4dce4528f21023632014266d33be27e",
+          "dimensions": [
+            1280,
+            720
+          ]
+        },
+        {
+          "path": "projects/tab/thumbnail.webp",
+          "bytes": 5228,
+          "sha256": "9a11b09e1e15569f9ee8e347ba4ac4c001ded503ad6dd165b55dd6b7bf0466c6",
+          "dimensions": [
+            720,
+            405
+          ]
+        },
+        {
+          "path": "projects/tab/compact.webp",
+          "bytes": 2032,
+          "sha256": "69c30d9f53c0f97c12b7c5532bb10b0c745ad91011f08421094fcd02eb5f998d",
+          "dimensions": [
+            400,
+            225
+          ]
+        }
+      ]
     }
   ]
 }

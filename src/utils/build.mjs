@@ -91,7 +91,7 @@ const skills=[
  ['AI and machine learning','PyTorch, EfficientFormer-L1'],['Computer vision','OpenCV, NumPy'],
  ['Security','bcrypt, TOTP, scanner verification'],['Developer tools','Mosquitto, Node-RED'],
  ['Cloud and deployment','GitHub Pages, Git']
-].map(([name,tools])=>'<dt>'+name+'</dt><dd><div class="tools" hidden><button class="restart" aria-label="Replay preview">↺</button><input type="range" aria-label="Preview position" min="0" max="100" value="0"><button class="full" aria-label="Fullscreen video">⛶</button></div></dd>').join('')
+].map(([name,tools])=>'<dt>'+name+'</dt><dd>'+tools+'</dd>').join('')
 const workFilters='<button type="button" data-filter="All" aria-pressed="true">All</button>'+groups.map(g=>'<button type="button" data-filter="'+esc(g)+'" aria-pressed="false">'+esc(g)+'</button>').join('')
 const archiveOptions=archiveCategories.map(c=>'<option>'+esc(c)+'</option>').join('')
 function page(url,title,summary,body){

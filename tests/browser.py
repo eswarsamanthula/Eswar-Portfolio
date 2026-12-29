@@ -25,6 +25,9 @@ def suite(browser,name):
         page.set_viewport_size(dict(width=w,height=900))
         assert page.evaluate('document.documentElement.scrollWidth<=innerWidth'),(w,page.url)
     visit('')
+    assert page.locator('#skills dt').count()==9 and page.locator('#skills dd').count()==9
+    assert 'Python, JavaScript, TypeScript' in page.locator('#skills').inner_text()
+    assert page.locator('#skills .tools, #skills video, #skills button').count()==0
     assert page.evaluate("!performance.getEntriesByType('resource').some(r=>/mp4|webm/.test(r.name))")
     for w in (320,375,390,430,768,1024,1280,1440,1920):
         size(w)

@@ -5,6 +5,7 @@
   "scripts": {
     "build": "node src/utils/build.mjs",
     "lint": "node --check src/utils/build.mjs && node --check src/utils/main.js && node --check sw.js",
-    "test": "node src/utils/build.mjs --check"
+    "test": "node src/utils/build.mjs --check",
+    "perf": "python tests/performance.py"
   }
 }
