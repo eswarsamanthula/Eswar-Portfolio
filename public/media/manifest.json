@@ -1,0 +1,755 @@
+{
+  "base": "/media/",
+  "revisionScope": "Inspected repository HEAD. Historical captures from 2026-12-28 and hosted builds may differ. Figures are source-reported.",
+  "projects": [
+    {
+      "name": "VIDHYA \u2014 OVIT College Helpdesk",
+      "slug": "vidhya",
+      "source": "https://github.com/eswarsamanthula/vidhya-helpdesk",
+      "revision": "9ba3ce3ed9244551afae9af9e6268bc02807acf9",
+      "recordingDate": "2026-12-29",
+      "clicks": 1,
+      "features": "Type an admissions question and inspect the fictional handbook response",
+      "limitations": "Type an admissions question and inspect the fictional handbook response. No live student data.",
+      "clearance": "public",
+      "assets": [
+        {
+          "path": "projects/vidhya/architecture.svg",
+          "bytes": 1265,
+          "sha256": "46054d25636f928280857cc5431dc4bd56c91ab0a9e64b7d2ad623b01a17bcc5",
+          "dimensions": [
+            "1100",
+            "460"
+          ]
+        },
+        {
+          "path": "projects/vidhya/desktop.webp",
+          "bytes": 43588,
+          "sha256": "aaa894ed0662aaf6516f23c310abeb1c1c4cec4d51d10e96fc4be39e7c1c8938",
+          "dimensions": [
+            1280,
+            720
+          ]
+        },
+        {
+          "path": "projects/vidhya/mobile.webp",
+          "bytes": 24538,
+          "sha256": "f43377ed8382d0116be597dcd5423855802a0aa3f69176da268ce86ef73de09f",
+          "dimensions": [
+            390,
+            844
+          ]
+        },
+        {
+          "path": "projects/vidhya/preview.mp4",
+          "bytes": 251020,
+          "sha256": "fdbf7a892d3ad9dd63da8fb5df660993d89a46c89a426ce8a9a156cae1019758",
+          "dimensions": [
+            1280,
+            720
+          ],
+          "seconds": 10.2,
+          "fps": 30,
+          "codec": "h264",
+          "audio": false
+        },
+        {
+          "path": "projects/vidhya/preview.webm",
+          "bytes": 445955,
+          "sha256": "5270aff5d88810e2541c347a854fa46f87fd78c7b5b54f00e81de6924003b813",
+          "dimensions": [
+            1280,
+            720
+          ],
+          "seconds": 10.2,
+          "fps": 30,
+          "codec": "vp9",
+          "audio": false
+        },
+        {
+          "path": "projects/vidhya/screenshots/outcome.webp",
+          "bytes": 47196,
+          "sha256": "e87d7aec7fa3f77d730a6d41505a0f3f194f3b670a600ceb78b173d25c723bc8",
+          "dimensions": [
+            1280,
+            720
+          ]
+        },
+        {
+          "path": "projects/vidhya/thumbnail.webp",
+          "bytes": 17524,
+          "sha256": "6c4fb16ab3c4a460431599f74345c9a89b04d78546c86cb213d0ebf08fdde6f6",
+          "dimensions": [
+            720,
+            405
+          ]
+        }
+      ]
+    },
+    {
+      "name": "Secure Student Portal",
+      "slug": "secure-student-portal",
+      "source": "https://github.com/eswarsamanthula/secure-student-portal",
+      "revision": "67fd39e4d01bafeb390a4aa68fe143a94fa43aee",
+      "recordingDate": "2026-12-29",
+      "clicks": 3,
+      "features": "Create a synthetic announcement in an isolated local organization",
+      "limitations": "Create a synthetic announcement in an isolated local organization. Normal admin registration and login.",
+      "clearance": "public",
+      "assets": [
+        {
+          "path": "projects/secure-student-portal/desktop.webp",
+          "bytes": 27556,
+          "sha256": "d904a3829878436a4533fe0bda48611a1b1c996ddfb7e728e182a920e9fe90a3",
+          "dimensions": [
+            1280,
+            720
+          ]
+        },
+        {
+          "path": "projects/secure-student-portal/mobile.webp",
+          "bytes": 19994,
+          "sha256": "6ee5f3679446d314576678e19773b7c4d42fdbfaf132fa2717964930f80eb707",
+          "dimensions": [
+            390,
+            844
+          ]
+        },
+        {
+          "path": "projects/secure-student-portal/preview.mp4",
+          "bytes": 160518,
+          "sha256": "dcb09e48c2e9701080e1f35c3b9ecbf71a87250862c27035bf1dd1e74c5bef57",
+          "dimensions": [
+            1280,
+            720
+          ],
+          "seconds": 10.0,
+          "fps": 30,
+          "codec": "h264",
+          "audio": false
+        },
+        {
+          "path": "projects/secure-student-portal/preview.webm",
+          "bytes": 248033,
+          "sha256": "eacb5e36f56f9beb253962aa7cc5dad37736529201d22969ae28e4d15285784a",
+          "dimensions": [
+            1280,
+            720
+          ],
+          "seconds": 10.0,
+          "fps": 30,
+          "codec": "vp9",
+          "audio": false
+        },
+        {
+          "path": "projects/secure-student-portal/screenshots/published.webp",
+          "bytes": 30898,
+          "sha256": "2fd8d65830e220995fa8814e185303d8b51b0f44719928f8c3912f19d067afb5",
+          "dimensions": [
+            1280,
+            720
+          ]
+        },
+        {
+          "path": "projects/secure-student-portal/thumbnail.webp",
+          "bytes": 14098,
+          "sha256": "89a5fd9505887fe9044901681786e6390d158b5e3997faa95242c08fe4354dbc",
+          "dimensions": [
+            720,
+            405
+          ]
+        }
+      ]
+    },
+    {
+      "name": "JavaScript Calculator",
+      "slug": "calculator",
+      "source": "https://github.com/eswarsamanthula/js-calculator",
+      "revision": "073b4c1a8cf22295253e1ea51f9752168e033dca",
+      "recordingDate": "2026-12-29",
+      "clicks": 8,
+      "features": "Calculate 84 / 7 and multiply by three with history",
+      "limitations": "Calculate 84 / 7 and multiply by three with history.",
+      "clearance": "public",
+      "assets": [
+        {
+          "path": "projects/calculator/desktop.webp",
+          "bytes": 18498,
+          "sha256": "271ba84edae9ec5045eb1e6a96ee4b4617558caff18c67b0558d0abf83865c03",
+          "dimensions": [
+            1280,
+            720
+          ]
+        },
+        {
+          "path": "projects/calculator/mobile.webp",
+          "bytes": 15014,
+          "sha256": "e710ce0402a93d238340800ebe9a8b77000b0d3039ec09aaf341c49767a2cb15",
+          "dimensions": [
+            390,
+            844
+          ]
+        },
+        {
+          "path": "projects/calculator/preview.mp4",
+          "bytes": 103791,
+          "sha256": "06c070f12224af0f0ab196580acfefd7f99f24586684441476f381afe92a2bda",
+          "dimensions": [
+            1280,
+            720
+          ],
+          "seconds": 10.0,
+          "fps": 30,
+          "codec": "h264",
+          "audio": false
+        },
+        {
+          "path": "projects/calculator/preview.webm",
+          "bytes": 184564,
+          "sha256": "1eec19fac4819fe2cba03f5958bdc44a4aab6fbd3ee6c31febf4ffd52e49b532",
+          "dimensions": [
+            1280,
+            720
+          ],
+          "seconds": 10.0,
+          "fps": 30,
+          "codec": "vp9",
+          "audio": false
+        },
+        {
+          "path": "projects/calculator/screenshots/outcome.webp",
+          "bytes": 21574,
+          "sha256": "a4891aac86dffdeb18a307ca4aa1c5267e0389199fae0e6ac19f7e2aa8894bfe",
+          "dimensions": [
+            1280,
+            720
+          ]
+        },
+        {
+          "path": "projects/calculator/thumbnail.webp",
+          "bytes": 8786,
+          "sha256": "f7d61c2bd5fd89be2a892b706b7af15bc7e229ef321892be2e382dabfcd2f6ec",
+          "dimensions": [
+            720,
+            405
+          ]
+        }
+      ]
+    },
+    {
+      "name": "To-Do List",
+      "slug": "todo",
+      "source": "https://github.com/eswarsamanthula/To-Do-List-App",
+      "revision": "310e4df975a023c85679bb611eab145dd8b88f98",
+      "recordingDate": "2026-12-29",
+      "clicks": 5,
+      "features": "Enter a task, complete it and filter the list",
+      "limitations": "Enter a task, complete it and filter the list.",
+      "clearance": "public",
+      "assets": [
+        {
+          "path": "projects/todo/desktop.webp",
+          "bytes": 20338,
+          "sha256": "223374670af2beb79d8d7061209180a54982f84e82c9e815b6b82b1c1fdd1007",
+          "dimensions": [
+            1280,
+            720
+          ]
+        },
+        {
+          "path": "projects/todo/mobile.webp",
+          "bytes": 17668,
+          "sha256": "9d13787e6f9792da34a633bab2b20855fab7334822ac055f6c9deb3b63252ee2",
+          "dimensions": [
+            390,
+            844
+          ]
+        },
+        {
+          "path": "projects/todo/preview.mp4",
+          "bytes": 196741,
+          "sha256": "48d89879e07207f3a82260a8fc765e77452b652153d78009d1229bade5d75fed",
+          "dimensions": [
+            1280,
+            720
+          ],
+          "seconds": 10.0,
+          "fps": 30,
+          "codec": "h264",
+          "audio": false
+        },
+        {
+          "path": "projects/todo/preview.webm",
+          "bytes": 246858,
+          "sha256": "97e19c118c5534890e2ab0bdc17c2c1c9f698517b16e09b616c29d6e05f0794b",
+          "dimensions": [
+            1280,
+            720
+          ],
+          "seconds": 10.0,
+          "fps": 30,
+          "codec": "vp9",
+          "audio": false
+        },
+        {
+          "path": "projects/todo/screenshots/outcome.webp",
+          "bytes": 22838,
+          "sha256": "a8c0943f17059e69b2a45b67a655cfc3b31831225ebf5d834b756b9936373403",
+          "dimensions": [
+            1280,
+            720
+          ]
+        },
+        {
+          "path": "projects/todo/thumbnail.webp",
+          "bytes": 8418,
+          "sha256": "cf4ac9f0267c88904c294d36d7d22dd7c18f181c1d86fd1c6d0dae6b67e5accb",
+          "dimensions": [
+            720,
+            405
+          ]
+        }
+      ]
+    },
+    {
+      "name": "Pixel Blaster DX",
+      "slug": "pixel-blaster-dx",
+      "source": "https://github.com/eswarsamanthula/pixel-blaster-dx",
+      "revision": "9182a57810a2c37a2ee819f037a515c802b988cb",
+      "recordingDate": "2026-12-29",
+      "clicks": 1,
+      "features": "Start a game and play using keyboard controls",
+      "limitations": "Start a game and play using keyboard controls. Dark scene, review flashing effects.",
+      "clearance": "public",
+      "assets": [
+        {
+          "path": "projects/pixel-blaster-dx/desktop.webp",
+          "bytes": 22150,
+          "sha256": "da67f69f11f13fe49f8c6843ca124a1ecacd1f015e78346e501ef91a1ed7ea56",
+          "dimensions": [
+            1280,
+            720
+          ]
+        },
+        {
+          "path": "projects/pixel-blaster-dx/mobile.webp",
+          "bytes": 15902,
+          "sha256": "1a375d075315bd90117045ad2ddfe6b1fdb503c2ec93a0e5418de3efad50cecb",
+          "dimensions": [
+            390,
+            844
+          ]
+        },
+        {
+          "path": "projects/pixel-blaster-dx/preview.mp4",
+          "bytes": 687098,
+          "sha256": "964c0af8257ab630d9026641b653c2f0b44e45f20cbd7e3c5fe0f3f8639b9a1d",
+          "dimensions": [
+            1280,
+            720
+          ],
+          "seconds": 12.266667,
+          "fps": 30,
+          "codec": "h264",
+          "audio": false
+        },
+        {
+          "path": "projects/pixel-blaster-dx/preview.webm",
+          "bytes": 1043204,
+          "sha256": "e5daf4d14fdcfc713b344b7da096bc0f032972dbdbfad73218eabdc3477bf121",
+          "dimensions": [
+            1280,
+            720
+          ],
+          "seconds": 12.266,
+          "fps": 30,
+          "codec": "vp9",
+          "audio": false
+        },
+        {
+          "path": "projects/pixel-blaster-dx/screenshots/outcome.webp",
+          "bytes": 26264,
+          "sha256": "b59da7d089665aed4c717112bc9419707d0cf30c05b7f96f67d8a3c4738c3880",
+          "dimensions": [
+            1280,
+            720
+          ]
+        },
+        {
+          "path": "projects/pixel-blaster-dx/thumbnail.webp",
+          "bytes": 10014,
+          "sha256": "d5665931aa94ec8917089f9a69715581f1fcd2d7e459494e0075421c4c40caf4",
+          "dimensions": [
+            720,
+            405
+          ]
+        }
+      ]
+    },
+    {
+      "name": "Dormsy",
+      "slug": "dormsy",
+      "source": "https://github.com/eswarsamanthula/Dormsy_Hostel_Management_System",
+      "revision": "24e485db58a5156e4e102089367303a3e12773d1",
+      "recordingDate": "2026-12-29",
+      "clicks": 2,
+      "features": "Navigate Features and Roles on the hosted site",
+      "limitations": "Navigate Features and Roles on the hosted site. No authenticated hostel operations.",
+      "clearance": "public",
+      "assets": [
+        {
+          "path": "projects/dormsy/desktop.webp",
+          "bytes": 36846,
+          "sha256": "efa08c7232ef493dae93cde873ad58e0c5a912354bb55a8d37712030d464c43c",
+          "dimensions": [
+            1280,
+            720
+          ]
+        },
+        {
+          "path": "projects/dormsy/mobile.webp",
+          "bytes": 22680,
+          "sha256": "f9d0cebf20da3f87a5b8bc0e0161b06c7132c2e7c05fc23d797bbe92679bf767",
+          "dimensions": [
+            390,
+            844
+          ]
+        },
+        {
+          "path": "projects/dormsy/preview.mp4",
+          "bytes": 152999,
+          "sha256": "25f222f741b62cf9f840c34b51286640ac38c3dc0e6fe3e8d9e1e5cda6454826",
+          "dimensions": [
+            1280,
+            720
+          ],
+          "seconds": 10.0,
+          "fps": 30,
+          "codec": "h264",
+          "audio": false
+        },
+        {
+          "path": "projects/dormsy/preview.webm",
+          "bytes": 287887,
+          "sha256": "3ae438dfb0c6eadefcee9c01bd39cac566ec6eb908caf8d0b470f2c21dc38613",
+          "dimensions": [
+            1280,
+            720
+          ],
+          "seconds": 10.0,
+          "fps": 30,
+          "codec": "vp9",
+          "audio": false
+        },
+        {
+          "path": "projects/dormsy/screenshots/outcome.webp",
+          "bytes": 37456,
+          "sha256": "9b1b3e8276c5b01003b33b7dea404b91e510686775bb4ba61753105144263351",
+          "dimensions": [
+            1280,
+            720
+          ]
+        },
+        {
+          "path": "projects/dormsy/thumbnail.webp",
+          "bytes": 14818,
+          "sha256": "547b2d1f0057d402f286b99a25dc1792737c858f9ee17f99aade00cc9b95bc1e",
+          "dimensions": [
+            720,
+            405
+          ]
+        }
+      ]
+    },
+    {
+      "name": "Krikbuzz Live",
+      "slug": "krikbuzz-live",
+      "source": "https://github.com/eswarsamanthula/krikbuzz-live",
+      "revision": "6cda1213bf01d8309d83b40e3c0bcf22e41b375f",
+      "recordingDate": null,
+      "clicks": 0,
+      "features": "Simulated T20 scoreboard only",
+      "limitations": "Simulated T20 scoreboard only. Hosted build revision unconfirmed.",
+      "clearance": "public",
+      "assets": [
+        {
+          "path": "projects/krikbuzz-live/architecture.svg",
+          "bytes": 1252,
+          "sha256": "e03b78314fcd996546a29050069ffa7bc218db0edc608c75ddc68b0fdef5475b",
+          "dimensions": [
+            "1100",
+            "460"
+          ]
+        },
+        {
+          "path": "projects/krikbuzz-live/desktop.webp",
+          "bytes": 54586,
+          "sha256": "190b419ba9d24f079c55561ff063c411e11398f636f0642833e814ce11ce4f0b",
+          "dimensions": [
+            1280,
+            720
+          ]
+        },
+        {
+          "path": "projects/krikbuzz-live/mobile.webp",
+          "bytes": 34920,
+          "sha256": "150ba3e0b00b6d2b900de9425e469c3638629c2d3063bb09339ae38c1c2cba10",
+          "dimensions": [
+            390,
+            844
+          ]
+        },
+        {
+          "path": "projects/krikbuzz-live/thumbnail.webp",
+          "bytes": 22248,
+          "sha256": "6ffec08195a7156197a06bb6da899cebcb415275b8af85a6b5503c6e536f00c4",
+          "dimensions": [
+            720,
+            405
+          ]
+        }
+      ]
+    },
+    {
+      "name": "THFSA \u2014 Transformer-Based Hardware Fingerprint Identification",
+      "slug": "thfsa",
+      "source": "https://github.com/eswarsamanthula/Transformer-Based-Hardware-Fingerprint-Identification-for-Secure-Fingerprint-Scanner-Authentication",
+      "revision": "ddd526ba69955725559043aee32bf60c01951fb9",
+      "recordingDate": null,
+      "clicks": 0,
+      "features": "RGB EfficientFormer-L1 identification and verification",
+      "limitations": "RGB EfficientFormer-L1 identification and verification. Stored images only. Theme switch does not demonstrate authentication.",
+      "clearance": "public",
+      "assets": [
+        {
+          "path": "projects/thfsa/architecture.svg",
+          "bytes": 1327,
+          "sha256": "2f433b82512df5a0232107389bfa9e2fe791e744b7a3143b32f1d02383049843",
+          "dimensions": [
+            "1100",
+            "460"
+          ]
+        },
+        {
+          "path": "projects/thfsa/desktop.webp",
+          "bytes": 50942,
+          "sha256": "cf6cf3d4c7caeebba8fba42a60533bcd4172e469a984e15eb904d5cec626f05d",
+          "dimensions": [
+            1280,
+            720
+          ]
+        },
+        {
+          "path": "projects/thfsa/mobile.webp",
+          "bytes": 28778,
+          "sha256": "422d615348d3531f9d9a233b4e4c8a20688958d34ef451f26366a1ec081eeb43",
+          "dimensions": [
+            390,
+            844
+          ]
+        },
+        {
+          "path": "projects/thfsa/screenshots/transformer-results.svg",
+          "bytes": 1323,
+          "sha256": "bece5104171b0b7c175c96f36dc42e6785d26726a07b1449d1f72f56ab55029b",
+          "dimensions": [
+            "1080",
+            "520"
+          ]
+        },
+        {
+          "path": "projects/thfsa/thumbnail.webp",
+          "bytes": 22424,
+          "sha256": "2e26e9d1cd59684149ba45a9335481947d30d33f81a3c463f92855bd8aa39b00",
+          "dimensions": [
+            720,
+            405
+          ]
+        }
+      ]
+    },
+    {
+      "name": "Adaptive Traffic Signal Controller",
+      "slug": "adaptive-traffic-controller",
+      "source": "https://github.com/eswarsamanthula/Adaptive_Traffic_Signal_Controller",
+      "revision": "744cdb827c1bb2147ff7abc9498a5dff251918fc",
+      "recordingDate": null,
+      "clicks": 0,
+      "features": "Simulation dashboard and evaluation figures",
+      "limitations": "Simulation dashboard and evaluation figures. No physical deployment. Docker companion revision 9d5cf9ac96c748a9b6a64cd78d48437cc3cb967d.",
+      "clearance": "public",
+      "assets": [
+        {
+          "path": "projects/adaptive-traffic-controller/architecture.svg",
+          "bytes": 1266,
+          "sha256": "2979cf0a941231538da1c3a2d3f1e8fe9ec662411944874077a2bfdcf83db781",
+          "dimensions": [
+            "1100",
+            "460"
+          ]
+        },
+        {
+          "path": "projects/adaptive-traffic-controller/desktop.webp",
+          "bytes": 104630,
+          "sha256": "290b963f2eb15e46400e77c888d529fa4243c9432b5c8e344b8015f03e93c377",
+          "dimensions": [
+            1585,
+            991
+          ]
+        },
+        {
+          "path": "projects/adaptive-traffic-controller/screenshots/confusion-matrices.webp",
+          "bytes": 49562,
+          "sha256": "dbf0e8af8b85a4428a5f45f591f87e5f2a9fd09338cf4706a34055cd1d98e234",
+          "dimensions": [
+            1350,
+            1200
+          ]
+        },
+        {
+          "path": "projects/adaptive-traffic-controller/screenshots/docker-topology.webp",
+          "bytes": 161160,
+          "sha256": "9078530064281097024c52c1eed782d2d9add7bb2cf79796d714edd6be48678a",
+          "dimensions": [
+            2400,
+            1300
+          ]
+        },
+        {
+          "path": "projects/adaptive-traffic-controller/screenshots/simulation-comparison.webp",
+          "bytes": 15588,
+          "sha256": "7009e4448670dce3f4385a6a064aa3ddca721cb7da2d1d7bee26f460eabcc949",
+          "dimensions": [
+            1260,
+            700
+          ]
+        },
+        {
+          "path": "projects/adaptive-traffic-controller/screenshots/testing-lab.webp",
+          "bytes": 94080,
+          "sha256": "6a05a9f021350ec2212e08eb9a77b9a00cbf1201b2f976bd0d3eda5fa998ccc3",
+          "dimensions": [
+            1585,
+            991
+          ]
+        },
+        {
+          "path": "projects/adaptive-traffic-controller/thumbnail.webp",
+          "bytes": 31894,
+          "sha256": "7746fba2064f1c088d07d1ba03b085da52fbbded4a60dd3220df829a9e5fde76",
+          "dimensions": [
+            720,
+            450
+          ]
+        }
+      ]
+    },
+    {
+      "name": "PRNU Smartphone Authentication",
+      "slug": "prnu",
+      "source": "https://github.com/eswarsamanthula/PRNU-Smartphone-Authentication",
+      "revision": "bba1ff4861fc8250a4674b0030e49b1ef9250689",
+      "recordingDate": null,
+      "clicks": 0,
+      "features": "Aggregate similarity, forgery ROC and timing plots",
+      "limitations": "Aggregate similarity, forgery ROC and timing plots. No device images or new inference.",
+      "clearance": "public",
+      "assets": [
+        {
+          "path": "projects/prnu/architecture.svg",
+          "bytes": 1296,
+          "sha256": "c8ada7f4f54931658106f74f2d999d8f79d1e84030de9b5eda608390a9f2a92a",
+          "dimensions": [
+            "1100",
+            "460"
+          ]
+        },
+        {
+          "path": "projects/prnu/screenshots/forgery-roc.webp",
+          "bytes": 29370,
+          "sha256": "7bb48ef5ec56ae2a152523ddef34f1ecfd64be1092afbd1966257629fde64a32",
+          "dimensions": [
+            1034,
+            887
+          ]
+        },
+        {
+          "path": "projects/prnu/screenshots/similarity.webp",
+          "bytes": 38998,
+          "sha256": "3048b7aecfaaf224b10bfa3156c836e93aadbfd7e4f6300cf764833186c0d322",
+          "dimensions": [
+            1784,
+            593
+          ]
+        },
+        {
+          "path": "projects/prnu/screenshots/timing.webp",
+          "bytes": 49318,
+          "sha256": "976478ac6ddc611a9bdd186713266b63bd4edac706dfb1a368ac961f5d3c1998",
+          "dimensions": [
+            2234,
+            743
+          ]
+        },
+        {
+          "path": "projects/prnu/thumbnail.webp",
+          "bytes": 14276,
+          "sha256": "6382881f8e7d4c9a0b8eaf85afb8752cc4c9396bdf5822186f320b522c195dec",
+          "dimensions": [
+            720,
+            239
+          ]
+        }
+      ]
+    },
+    {
+      "name": "Design Pattern Case Study",
+      "slug": "design-patterns",
+      "source": "https://github.com/eswarsamanthula/23CSE455_DP_CaseStudy",
+      "revision": "287c047e628c507408179cf73724ba3e5a1a62a5",
+      "recordingDate": null,
+      "clicks": 0,
+      "features": "UML sequence, component and class views",
+      "limitations": "UML sequence, component and class views. Documentation only.",
+      "clearance": "public",
+      "assets": [
+        {
+          "path": "projects/design-patterns/desktop.webp",
+          "bytes": 78318,
+          "sha256": "82f6ba21efc1d554f1484e44677b0e035e61774c36eb4fc8f1541e6cbdad5b2d",
+          "dimensions": [
+            1575,
+            1062
+          ]
+        },
+        {
+          "path": "projects/design-patterns/screenshots/class-model.webp",
+          "bytes": 86026,
+          "sha256": "90b83e3748d41020a0e37c2a8e7ea9146c303e99d0c82b1603c519d958db806f",
+          "dimensions": [
+            1256,
+            1092
+          ]
+        },
+        {
+          "path": "projects/design-patterns/screenshots/components.webp",
+          "bytes": 70494,
+          "sha256": "3261562023a0cb09223942adf5d421273cd45e5ac001ecf422c40b18a3edfbb7",
+          "dimensions": [
+            2450,
+            577
+          ]
+        },
+        {
+          "path": "projects/design-patterns/thumbnail.webp",
+          "bytes": 21732,
+          "sha256": "9296a3bd9127cc4f5e7acd0c5c00eb616e3ab0ac7ec1d9617108b137c96c667c",
+          "dimensions": [
+            720,
+            485
+          ]
+        }
+      ]
+    }
+  ]
+}
