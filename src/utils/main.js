@@ -15,16 +15,30 @@ theme.onclick = () => {
 }
 
 const menu = $('.menu')
-const closeMenu = () => menu.setAttribute('aria-expanded','false')
-menu.onclick = () => menu.setAttribute('aria-expanded',menu.getAttribute('aria-expanded')!=='true')
+function dismiss(el){
+  if(el.hidden || matchMedia('(prefers-reduced-motion: reduce)').matches)return
+  el.animate([{opacity:1,transform:'none'},{opacity:0,transform:'translateY(5px)'}],{duration:145,easing:'ease-out'})
+}
+const closeMenu = () => {
+  if(menu.getAttribute('aria-expanded')==='true')dismiss($('#links'))
+  menu.setAttribute('aria-expanded','false')
+}
+menu.onclick = () => menu.getAttribute('aria-expanded')==='true' ? closeMenu() : menu.setAttribute('aria-expanded','true')
 for (const event of ['click','focusin']) document.addEventListener(event,e=>{
   if (!menu.contains(e.target) && (event==='click'||!$('#links').contains(e.target))) closeMenu()
 })
 document.addEventListener('keydown',e=>{
   if(e.key==='Escape' && menu.getAttribute('aria-expanded')==='true'){closeMenu();menu.focus()}
 })
+const sections=[...document.querySelectorAll('main section[id],footer#contact')]
 function current(){
-  const hash = location.pathname==='/' ? location.hash||'#home' : '#work'
+  let hash='#work'
+  if(location.pathname==='/'){
+    const active=sections.filter(el=>el.getBoundingClientRect().top<=125).pop()
+    hash=active ? '#'+active.id : '#home'
+    if(['#archive','#writing'].includes(hash))hash='#work'
+    if(scrollY+innerHeight>=document.documentElement.scrollHeight-2)hash='#contact'
+  }
   for(const link of document.querySelectorAll('nav a')){
     if(link.hash===hash) link.setAttribute('aria-current','location')
     else link.removeAttribute('aria-current')
@@ -32,6 +46,7 @@ function current(){
 }
 current()
 addEventListener('hashchange',current)
+addEventListener('scroll',current,{passive:true})
 
 const workFilter = $('.work-filters')
 if (workFilter) {
@@ -40,6 +55,7 @@ if (workFilter) {
     const button = e.target.closest('button[data-filter]')
     if (!button) return
     for (const option of workFilter.querySelectorAll('button[data-filter]')) option.setAttribute('aria-pressed', option === button)
+    $('.grid').classList.add('filtered')
     for (const card of cards) card.hidden = button.dataset.filter !== 'All' && !card.dataset.categories.split('|').includes(button.dataset.filter)
   })
 }
@@ -49,6 +65,7 @@ if (archiveToggle) {
   const panel = $('#archive-panel')
   const setArchive = open => {
     archiveToggle.setAttribute('aria-expanded', open)
+    if(!open)dismiss(panel)
     panel.hidden = !open
   }
   archiveToggle.onclick = () => setArchive(archiveToggle.getAttribute('aria-expanded') !== 'true')
@@ -94,14 +111,36 @@ document.addEventListener('keydown',e=>{if(e.key==='Tab')keyboard=true},true)
 document.addEventListener('pointerdown',()=>keyboard=false,true)
 const hover = matchMedia('(any-hover: hover)')
 const reduce = matchMedia('(prefers-reduced-motion: reduce)')
-for(const video of document.querySelectorAll('video')){
+const videos=[...document.querySelectorAll('video')]
+for(const video of videos){
   const box=video.parentElement
   const area=box.closest('.grid article')||box
   const button=box.querySelector('button')
-  const label=button.ariaLabel.slice(5)
-  const formats=/Chrome|Chromium|Edg|CriOS/.test(navigator.userAgent) ? ['mp4','webm'] : ['webm','mp4']
+  const label=button.getAttribute('aria-label').slice(5)
+  const tools=$('#media-tools').content.firstElementChild.cloneNode(true)
+  box.append(tools)
+  const progress=tools.querySelector('input')
+  const status=box.querySelector('[role=status]')
+  let loading, stalled
+  const clearLoading=()=>{clearTimeout(loading);clearTimeout(stalled);status.textContent=''}
+  const waiting=()=>{clearTimeout(loading);loading=setTimeout(()=>{if(wanted)status.textContent='Loading preview…'},650)}
+  video.onwaiting=waiting
+  video.ontimeupdate=()=>{if(video.duration)progress.value=100*video.currentTime/video.duration}
+  progress.oninput=()=>{if(video.duration)video.currentTime=progress.value*video.duration/100}
+  tools.querySelector('.restart').onclick=()=>{video.currentTime=0;play()}
+  tools.querySelector('.full').onclick=async()=>{
+    try{
+      if(document.fullscreenElement)await document.exitFullscreen()
+      else if(box.requestFullscreen)await box.requestFullscreen()
+      else if(video.webkitEnterFullscreen)video.webkitEnterFullscreen()
+      else throw Error()
+    }catch{status.textContent='Fullscreen unavailable'}
+  }
+  const formats=/AppleWebKit|Chrome|Chromium|Edg|CriOS/.test(navigator.userAgent) ? ['mp4','webm'] : ['webm','mp4']
   let index=0, wanted=false, trying=false
   const pause=()=>{
+    if(!wanted && !trying && video.paused)return
+    clearLoading()
     wanted=false
     trying=false
     video.pause()
@@ -111,25 +150,33 @@ for(const video of document.querySelectorAll('video')){
   }
   const play=()=>{
     if(button.hidden)return
+    for(const other of videos)if(other!==video)other.dispatchEvent(new Event('stoppreview'))
+    waiting()
     wanted=true
     trying=true
     video.muted=true
     if(!video.getAttribute('src'))video.src=video.dataset.src+'.'+formats[index]
     button.ariaLabel='Pause '+label
     button.textContent='Ⅱ Pause'
+    stalled=setTimeout(()=>{if(trying && video.readyState<2)video.onerror()},6000)
     const started=video.play()
     started?.catch(error=>{
       if(error.name==='NotAllowedError'&&trying)pause()
     })
   }
-  video.onplaying=()=>{if(wanted)box.classList.add('playing')}
+  video.addEventListener('stoppreview',pause)
+  video.onplaying=()=>{
+    clearLoading()
+    if(wanted){box.classList.add('playing');tools.hidden=false}
+  }
   video.onerror=()=>{
     if(!trying)return
     trying=false
     wanted=false
     if(++index===formats.length){
+      wanted=true
       pause()
-      button.hidden=true
+      button.hidden=true;tools.hidden=true
       box.querySelector('[role=status]').textContent='Preview unavailable'
     }else{
       video.removeAttribute('src')
@@ -138,9 +185,9 @@ for(const video of document.querySelectorAll('video')){
   }
   const auto=()=>{if(!reduce.matches&&!navigator.connection?.saveData)play()}
   area.onpointerenter=e=>{if(e.pointerType==='mouse' && hover.matches)auto()}
-  area.onpointerleave=e=>{if(e.pointerType==='mouse' && hover.matches)pause()}
-  area.addEventListener('focusin',()=>{
-    if(!keyboard)return
+  area.onpointerleave=e=>{if(e.pointerType==='mouse' && hover.matches && !document.fullscreenElement)pause()}
+  area.addEventListener('focusin',e=>{
+    if(!keyboard||tools.contains(e.target)||area.contains(e.relatedTarget))return
     const bounds=box.getBoundingClientRect()
     if(bounds.bottom<100||bounds.top>innerHeight)box.scrollIntoView({behavior:'instant',block:'center'})
     auto()
@@ -153,3 +200,58 @@ for(const video of document.querySelectorAll('video')){
 }
 
 
+
+$('#copy').onclick=async()=>{
+  try{
+    await navigator.clipboard.writeText($('.email').href.slice(7))
+    $('#feedback').textContent='Email copied'
+  }catch{
+    $('#feedback').textContent='Select and copy the email address above.'
+  }
+}
+for(const button of document.querySelectorAll('.trace')){
+  const list=button.previousElementSibling
+  let timer
+  button.onclick=()=>{
+    clearTimeout(timer)
+    const steps=[...list.children]
+    function show(i){
+      steps.forEach((el,j)=>el.classList.toggle('lit',j===i))
+      if(i<steps.length)timer=setTimeout(()=>show(i+1),900)
+    }
+    if(reduce.matches)steps.forEach(el=>el.classList.toggle('lit'))
+    else show(0)
+  }
+}
+const images=[...document.querySelectorAll('.case .expand, figure a')]
+if(images.length){
+  const viewer=document.createElement('dialog')
+  viewer.setAttribute('aria-label','Project images')
+  viewer.innerHTML='<div><button>Previous</button><button>Zoom in</button><button>Next</button><button autofocus>Close</button></div><div class="pan"><img alt=""></div><p aria-live="polite"></p>'
+  document.body.append(viewer)
+  const [prev,zoom,next,close]=viewer.querySelectorAll('button')
+  const photo=viewer.querySelector('img')
+  let index=0
+  function show(i){
+    index=(i+images.length)%images.length
+    const link=images[index]
+    photo.src=link.href
+    photo.alt=link.parentElement.querySelector('img').alt
+    viewer.querySelector('p').textContent=(index+1)+' / '+images.length+' · '+photo.alt
+    photo.classList.remove('large')
+    zoom.textContent='Zoom in'
+  }
+  images.forEach((a,i)=>a.onclick=e=>{
+    if(e.metaKey||e.ctrlKey||e.shiftKey)return
+    e.preventDefault();a.focus({preventScroll:true});show(i);viewer.showModal()
+  })
+  zoom.onclick=()=>zoom.textContent=photo.classList.toggle('large')?'Fit':'Zoom in'
+  prev.hidden=next.hidden=images.length===1
+  prev.onclick=()=>show(index-1)
+  next.onclick=()=>show(index+1)
+  close.onclick=()=>viewer.close()
+  viewer.onkeydown=e=>{
+    if(e.key==='ArrowRight')show(index+1)
+    if(e.key==='ArrowLeft')show(index-1)
+  }
+}

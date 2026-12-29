@@ -3,13 +3,13 @@
   "revisionScope": "Inspected repository HEAD. Historical captures from 2026-12-28 and hosted builds may differ. Figures are source-reported.",
   "projects": [
     {
-      "name": "VIDHYA \u2014 OVIT College Helpdesk",
+      "name": "VIDHYA College Helpdesk",
       "slug": "vidhya",
       "source": "https://github.com/eswarsamanthula/vidhya-helpdesk",
       "revision": "9ba3ce3ed9244551afae9af9e6268bc02807acf9",
       "recordingDate": "2026-12-29",
-      "clicks": 1,
-      "features": "Type an admissions question and inspect the fictional handbook response",
+      "clicks": 2,
+      "features": "Ask about admissions and expand the handbook match explanation",
       "limitations": "Type an admissions question and inspect the fictional handbook response. No live student data.",
       "clearance": "public",
       "assets": [
@@ -42,26 +42,26 @@
         },
         {
           "path": "projects/vidhya/preview.mp4",
-          "bytes": 251020,
-          "sha256": "fdbf7a892d3ad9dd63da8fb5df660993d89a46c89a426ce8a9a156cae1019758",
+          "bytes": 225243,
+          "sha256": "e36cf340ef644d6a7f8294da0d16fd3a8ca493b344ee3b792a4821b881277341",
           "dimensions": [
             1280,
             720
           ],
-          "seconds": 10.2,
+          "seconds": 10.6,
           "fps": 30,
           "codec": "h264",
           "audio": false
         },
         {
           "path": "projects/vidhya/preview.webm",
-          "bytes": 445955,
-          "sha256": "5270aff5d88810e2541c347a854fa46f87fd78c7b5b54f00e81de6924003b813",
+          "bytes": 364378,
+          "sha256": "e98d2bec732137a97ed5b1aa746e5c4c6ac571cb0267b5c0e6c9f047a4a9998a",
           "dimensions": [
             1280,
             720
           ],
-          "seconds": 10.2,
+          "seconds": 10.6,
           "fps": 30,
           "codec": "vp9",
           "audio": false
@@ -83,6 +83,15 @@
             720,
             405
           ]
+        },
+        {
+          "path": "projects/vidhya/compact.webp",
+          "dimensions": [
+            400,
+            225
+          ],
+          "bytes": 7576,
+          "sha256": "3fddf97d0dc61fb3b684c0b20938ea75deefbdc358e6295059b9f5a1c2d5295e"
         }
       ]
     },
@@ -158,6 +167,24 @@
             720,
             405
           ]
+        },
+        {
+          "path": "projects/secure-student-portal/compact.webp",
+          "dimensions": [
+            400,
+            225
+          ],
+          "bytes": 5438,
+          "sha256": "74f868b58e68177fbd4f217f8317c03cd86c3492709246af385039c1c81ac55b"
+        },
+        {
+          "path": "projects/secure-student-portal/screenshots/student.webp",
+          "dimensions": [
+            1280,
+            720
+          ],
+          "bytes": 36402,
+          "sha256": "a9e66e58496d6a97f05615d73bed08b9d3619dcb33eff4a365146315b40c969a"
         }
       ]
     },
@@ -233,6 +260,15 @@
             720,
             405
           ]
+        },
+        {
+          "path": "projects/calculator/compact.webp",
+          "dimensions": [
+            400,
+            225
+          ],
+          "bytes": 5178,
+          "sha256": "671e5dc50c951d5fbecae96ff19e477e5cfd67a68f15d88d27a0b92464959630"
         }
       ]
     },
@@ -308,6 +344,15 @@
             720,
             405
           ]
+        },
+        {
+          "path": "projects/todo/compact.webp",
+          "dimensions": [
+            400,
+            225
+          ],
+          "bytes": 4508,
+          "sha256": "cfe041246e264f9d791575c65cfa1325d66cbc19e04f2e5d44ef602dbe625cbf"
         }
       ]
     },
@@ -383,6 +428,15 @@
             720,
             405
           ]
+        },
+        {
+          "path": "projects/pixel-blaster-dx/compact.webp",
+          "dimensions": [
+            400,
+            225
+          ],
+          "bytes": 5404,
+          "sha256": "4e52481babb5c23ed111487fa7b2b3cb19ae764e9343ad0a4ba55e4cda8184d0"
         }
       ]
     },
@@ -458,6 +512,15 @@
             720,
             405
           ]
+        },
+        {
+          "path": "projects/dormsy/compact.webp",
+          "dimensions": [
+            400,
+            225
+          ],
+          "bytes": 9284,
+          "sha256": "e8acd0d9069001f920418b31f0b26f83a5ee23a692464bd6a6b796c8a335a01b"
         }
       ]
     },
@@ -466,10 +529,10 @@
       "slug": "krikbuzz-live",
       "source": "https://github.com/eswarsamanthula/krikbuzz-live",
       "revision": "6cda1213bf01d8309d83b40e3c0bcf22e41b375f",
-      "recordingDate": null,
-      "clicks": 0,
-      "features": "Simulated T20 scoreboard only",
-      "limitations": "Simulated T20 scoreboard only. Hosted build revision unconfirmed.",
+      "recordingDate": "2026-12-29",
+      "clicks": 4,
+      "features": "Local simulated chase with score updates and tab changes",
+      "limitations": "Simulated league. Historical records are separate.",
       "clearance": "public",
       "assets": [
         {
@@ -507,18 +570,80 @@
             720,
             405
           ]
+        },
+        {
+          "path": "projects/krikbuzz-live/compact.webp",
+          "dimensions": [
+            400,
+            225
+          ],
+          "bytes": 10706,
+          "sha256": "6e86408ec7cd93bf9c6dc9f4901ef3f007aa7fceff65e58e1e30b7f4533b62c2"
+        },
+        {
+          "path": "projects/krikbuzz-live/preview.mp4",
+          "dimensions": [
+            1280,
+            720
+          ],
+          "bytes": 216498,
+          "sha256": "8ae437164ad05468dbb70463a964ed6461174a6cbdc3f9747101cb145e8f0089",
+          "seconds": 12.066667,
+          "codec": "h264",
+          "audio": false,
+          "fps": 30
+        },
+        {
+          "path": "projects/krikbuzz-live/preview.webm",
+          "dimensions": [
+            1280,
+            720
+          ],
+          "bytes": 416654,
+          "sha256": "9c826e0903cea01fae36bcc5fa9dab9b118cc1f7c5b59d025ba478372ef2d805",
+          "seconds": 12.066,
+          "codec": "vp9",
+          "audio": false,
+          "fps": 30
+        },
+        {
+          "path": "projects/krikbuzz-live/screenshots/commentary.webp",
+          "dimensions": [
+            1280,
+            720
+          ],
+          "bytes": 46140,
+          "sha256": "77a39b9388d8ed6c70d16c3c4c8bf0b5bb56e0e66b5673adead342a79d6e0cef"
+        },
+        {
+          "path": "projects/krikbuzz-live/screenshots/prediction.webp",
+          "dimensions": [
+            1280,
+            720
+          ],
+          "bytes": 34546,
+          "sha256": "db3acd84389943c3b8aec9b33492db00dd2cca47d5899d9cfb1a059dba968e18"
+        },
+        {
+          "path": "projects/krikbuzz-live/screenshots/scorecard.webp",
+          "dimensions": [
+            1280,
+            720
+          ],
+          "bytes": 42990,
+          "sha256": "4475f88a8ffb482e6225349450d902383b4b4befe190b8e117b7003894e62a19"
         }
       ]
     },
     {
-      "name": "THFSA \u2014 Transformer-Based Hardware Fingerprint Identification",
+      "name": "THFSA",
       "slug": "thfsa",
       "source": "https://github.com/eswarsamanthula/Transformer-Based-Hardware-Fingerprint-Identification-for-Secure-Fingerprint-Scanner-Authentication",
-      "revision": "ddd526ba69955725559043aee32bf60c01951fb9",
-      "recordingDate": null,
+      "revision": "b21ccd2726021ea58f454d0d63ade2ed7670bce5",
+      "recordingDate": "2026-12-29",
       "clicks": 0,
-      "features": "RGB EfficientFormer-L1 identification and verification",
-      "limitations": "RGB EfficientFormer-L1 identification and verification. Stored images only. Theme switch does not demonstrate authentication.",
+      "features": "Local keyboard-triggered RGB inference on synthetic stripes",
+      "limitations": "Out-of-distribution input illustrates ranking only. No biometric sample or authentication outcome.",
       "clearance": "public",
       "assets": [
         {
@@ -565,6 +690,41 @@
             720,
             405
           ]
+        },
+        {
+          "path": "projects/thfsa/compact.webp",
+          "dimensions": [
+            400,
+            225
+          ],
+          "bytes": 11362,
+          "sha256": "ca2a4520178fde090a1824a6370ab687038f99adad8b60feed01920a02857930"
+        },
+        {
+          "path": "projects/thfsa/preview.mp4",
+          "dimensions": [
+            1280,
+            720
+          ],
+          "bytes": 213084,
+          "sha256": "5bb1204e4bf98b1cc1dc73e27f04bc60e10aaff29597da433cd44d68a348ef45",
+          "seconds": 9.0,
+          "codec": "h264",
+          "audio": false,
+          "fps": 30
+        },
+        {
+          "path": "projects/thfsa/preview.webm",
+          "dimensions": [
+            1280,
+            720
+          ],
+          "bytes": 300416,
+          "sha256": "e2999f9dff4015fb0d444b00cc5dd57a4481b900eb0a5837c6a2d57c92a42e7c",
+          "seconds": 9.0,
+          "codec": "vp9",
+          "audio": false,
+          "fps": 30
         }
       ]
     },
@@ -573,9 +733,9 @@
       "slug": "adaptive-traffic-controller",
       "source": "https://github.com/eswarsamanthula/Adaptive_Traffic_Signal_Controller",
       "revision": "744cdb827c1bb2147ff7abc9498a5dff251918fc",
-      "recordingDate": null,
-      "clicks": 0,
-      "features": "Simulation dashboard and evaluation figures",
+      "recordingDate": "2026-12-29",
+      "clicks": 4,
+      "features": "Local MQTT simulator and Node-RED testing lab with heavy and normal demand presets",
       "limitations": "Simulation dashboard and evaluation figures. No physical deployment. Docker companion revision 9d5cf9ac96c748a9b6a64cd78d48437cc3cb967d.",
       "clearance": "public",
       "assets": [
@@ -641,6 +801,41 @@
             720,
             450
           ]
+        },
+        {
+          "path": "projects/adaptive-traffic-controller/compact.webp",
+          "dimensions": [
+            400,
+            250
+          ],
+          "bytes": 16430,
+          "sha256": "c61a091e1077bc4503551132c2ed0698287f8f07241326cf7ddd0771b5a3aa69"
+        },
+        {
+          "path": "projects/adaptive-traffic-controller/preview.mp4",
+          "dimensions": [
+            1280,
+            720
+          ],
+          "bytes": 263704,
+          "sha256": "c6cba925506f105e8c9ac827bbbe103f58090503e6bad4b16b98502a1c709944",
+          "seconds": 11.666667,
+          "codec": "h264",
+          "audio": false,
+          "fps": 30
+        },
+        {
+          "path": "projects/adaptive-traffic-controller/preview.webm",
+          "dimensions": [
+            1280,
+            720
+          ],
+          "bytes": 436396,
+          "sha256": "848196deae704f9746e91f84a2d9b574ef2f09eacd7ba46643efa044893ec167",
+          "seconds": 11.666,
+          "codec": "vp9",
+          "audio": false,
+          "fps": 30
         }
       ]
     },
@@ -708,6 +903,15 @@
             720,
             405
           ]
+        },
+        {
+          "path": "projects/prnu/compact.webp",
+          "dimensions": [
+            400,
+            225
+          ],
+          "bytes": 5782,
+          "sha256": "242be94e22f3058652646572809e55731720dfcb9d4a08354ed36edf322ed588"
         }
       ]
     },
@@ -757,6 +961,15 @@
             720,
             485
           ]
+        },
+        {
+          "path": "projects/design-patterns/compact.webp",
+          "dimensions": [
+            400,
+            269
+          ],
+          "bytes": 8966,
+          "sha256": "9d899e68c421b20034abf03a80edcbdb26c0899fd51ad0c5da04f43ad3a66e3f"
         }
       ]
     },
@@ -814,6 +1027,15 @@
             405
           ],
           "sha256": "b60ae5f227e7d418032df2289e3ae414fe6bf8e4380600b5f092d1aa4f37f856"
+        },
+        {
+          "path": "projects/paperlens/compact.webp",
+          "dimensions": [
+            400,
+            225
+          ],
+          "bytes": 9632,
+          "sha256": "46b34d71fcb09d5ebfc9c828eeb7b9c96cb02d570cea802fe24fb6b5a6178c1c"
         }
       ]
     }

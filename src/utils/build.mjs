@@ -55,6 +55,9 @@ const captions = {
  'secure-student-portal':'Secure Student Portal admin dashboard',
  dormsy:'Dormsy hosted site feature overview'
 }
+function meta(p){
+ return '<p class="meta">'+p.status+' · '+p.tech.split(' · ').slice(0,3).join(' · ')+'</p>'
+}
 function preview(p,detail=false){
   const item=find(p)
   if(!item)return ''
@@ -62,19 +65,24 @@ function preview(p,detail=false){
   const clip=item.recordingDate
   const src=detail?path(p,p.slug==='paperlens'?'screenshots/outcome.webp':'desktop.webp'):img
   const alt=captions[p.slug]||p.title+' interface'
-  return `<div class="preview ${p.slug}"><img loading="lazy" src="${src}" alt="${alt}">
-  ${clip?`<video muted loop playsinline preload="none" data-src="${path(p,'preview')}" aria-label="${esc(p.title)} walkthrough"></video>
+  const sizes=detail?'(max-width: 740px) 88vw, 900px':'(max-width: 740px) 80vw, (max-width: 1024px) 38vw, 490px'
+  const full=path(p,p.slug==='paperlens'?'screenshots/outcome.webp':'desktop.webp')
+  const dimensions=item.assets.find(a=>src.endsWith(a.path)).dimensions
+  const sources=path(p,'compact.webp')+' 400w, '+img+' 720w'+(detail?', '+full+' '+item.assets.find(a=>full.endsWith(a.path)).dimensions[0]+'w':'')
+  return `<div class="preview ${p.slug}"><img width="${dimensions[0]}" height="${dimensions[1]}" fetchpriority="${detail?'high':'low'}" loading="${detail?'eager':'lazy'}" src="${src}" srcset="${sources}" sizes="${sizes}" alt="${alt}">
+  ${detail?'<a class="expand" href="'+full+'">Enlarge</a>':''}
+  ${clip?`<video muted loop playsinline controlslist="nodownload" preload="none" data-src="${path(p,'preview')}" aria-label="${esc(p.title)} walkthrough"></video>
   <button class="play" aria-label="Play ${esc(p.title)} preview">▶ Play</button><span role="status"></span>`:''}</div>`
 }
 function card(p){
-  return `<article data-categories="${esc(p.categories.join('|'))}">${preview(p)}<h3><a href="${route(p)}">${p.title} <span>↗</span></a></h3><p>${p.description}</p></article>`
+  return `<article data-categories="${esc(p.categories.join('|'))}">${preview(p)}<h3><a href="${route(p)}">${p.title} <span>↗</span></a></h3><p>${p.description}</p>${meta(p)}</article>`
 }
 function links(p){
   return (p.repo?'<a href="'+p.repo+'">GitHub ↗</a>':'')+(p.demo?'<a href="'+p.demo+'">Demo ↗</a>':'')
 }
 function row(p){
   return `<article data-category="${p.category}" data-tech="${esc(p.tech)}">${p.problem?'':preview(p)}
-  <div><small>${p.category}</small><h3><a href="${p.problem?route(p):p.repo}">${p.title}${p.problem?' →':' ↗'}</a></h3><p>${p.description}</p></div>
+  <div><small>${p.category}</small><h3><a href="${p.problem?route(p):p.repo}">${p.title}${p.problem?' →':' ↗'}</a></h3><p>${p.description}</p>${meta(p)}</div>
   <div class="links">${p.problem?links(p):p.demo?'<a href="'+p.demo+'">Demo ↗</a>':''}</div></article>`
 }
 const skills=[
@@ -83,34 +91,45 @@ const skills=[
  ['AI and machine learning','PyTorch, EfficientFormer-L1'],['Computer vision','OpenCV, NumPy'],
  ['Security','bcrypt, TOTP, scanner verification'],['Developer tools','Mosquitto, Node-RED'],
  ['Cloud and deployment','GitHub Pages, Git']
-].map(([name,tools])=>'<dt>'+name+'</dt><dd>'+tools+'</dd>').join('')
+].map(([name,tools])=>'<dt>'+name+'</dt><dd><div class="tools" hidden><button class="restart" aria-label="Replay preview">↺</button><input type="range" aria-label="Preview position" min="0" max="100" value="0"><button class="full" aria-label="Fullscreen video">⛶</button></div></dd>').join('')
 const workFilters='<button type="button" data-filter="All" aria-pressed="true">All</button>'+groups.map(g=>'<button type="button" data-filter="'+esc(g)+'" aria-pressed="false">'+esc(g)+'</button>').join('')
 const archiveOptions=archiveCategories.map(c=>'<option>'+esc(c)+'</option>').join('')
 function page(url,title,summary,body){
  const html=template('pages/index',{title:esc(title),description:esc(summary),url:host+url,version,
- nav:read('src/components/nav.html'),footer:template('components/footer',{social}),body})
+ nav:read('src/components/nav.html'),footer:template('components/footer',{social}),body:body+'<template id="media-tools"><div class="tools" hidden><button class="restart" aria-label="Replay preview">↺</button><input type="range" aria-label="Preview position" min="0" max="100" value="0"><button class="full" aria-label="Fullscreen video">⛶</button></div></template>'})
  for(const [,ref] of html.matchAll(/(?:href|src)="(\/[^"#]*)/g)){
   const file=ref.split('?')[0].slice(1)
   if(file&&!file.endsWith('/')&&!existsSync(file)&&!file.endsWith('/preview'))throw Error(file)
  }
- emit(url.slice(1)+'index.html',html)
+ emit(url.slice(1)+'index.html',html.replace(/[ \t]+$/gm,''))
 }
-page('/',home,description,template('components/projects',{art,social,download,skills,workFilters,archiveCount:archive.length,archiveCategories:archiveOptions,cards:featured.map(card).join(''),rows:archive.map(row).join('')}))
-const labels={'transformer-results':'EfficientFormer-L1 test results','mobile':'Mobile interface','testing-lab':'Simulation test controls','docker-topology':'Docker service topology','simulation-comparison':'Fixed and adaptive signal timing','confusion-matrices':'Classification confusion matrices','forgery-roc':'Forgery detection ROC curve','timing':'Processing time by stage','published':'Published announcement in an isolated test organisation','architecture':'System architecture'}
+page('/',home,description,template('components/projects',{art,social,download,skills,writing:featured.map(p=>'<a class="note" href="'+route(p)+'#note">'+p.note+' →</a>').join(''),workFilters,archiveCount:archive.length,archiveCategories:archiveOptions,cards:featured.map(card).join(''),rows:archive.map(row).join('')}))
+const explanations={
+ 'transformer-results':'Read accuracy separately from the error rates. Lower false acceptance and rejection are preferable.',
+ 'forgery-roc':'Each point uses a different threshold. Compare true detection vertically at the same horizontal false alarm rate.',
+ 'similarity':'Compare the overlap of the two score distributions. Overlap makes a clean threshold difficult.',
+ 'timing':'Compare bar heights within a panel. The tallest bar marks the most time spent in that group.',
+ 'confusion-matrices':'Diagonal cells show correct classifications. Off-diagonal cells show which classes were confused.',
+ 'simulation-comparison':'Compare the totals for the same simulated demand. The bars describe this run only.'
+}
+const labels={student:'Student view · fictional account and sample announcement',...{"scorecard": "Simulated match \u00b7 scorecard", "prediction": "Simulated match \u00b7 prediction", "commentary": "Simulated match \u00b7 commentary"},'similarity':'Camera similarity','transformer-results':'EfficientFormer-L1 test results','mobile':'Mobile interface','testing-lab':'Simulation test controls','docker-topology':'Docker service topology','simulation-comparison':'Fixed and adaptive signal timing','confusion-matrices':'Classification confusion matrices','forgery-roc':'Forgery detection ROC curve','timing':'Processing time by stage','published':'Published announcement in an isolated test organisation','architecture':'System architecture'}
 const outcomeLabels={vidhya:'Retrieved admissions answer',dormsy:'Hosted site feature overview'}
 featured.forEach((p,i)=>{
  const next=featured[(i+1)%featured.length]
  const figureLabel=f=>f==='screenshots/outcome.webp'?outcomeLabels[p.slug]:labels[f.split('/').pop().split('.')[0]]
  const figures=find(p).assets.map(a=>a.path).filter(f=>figureLabel(f)).map(f=>{
- const label=figureLabel(f)
- return `<figure><a href="/public/media/${f}"><img loading="lazy" src="/public/media/${f}" alt="${esc(p.title)} — ${label}"></a><figcaption>${label} · Open full size ↗</figcaption></figure>`
+ const label=figureLabel(f);const explanation=explanations[f.split('/').pop().split('.')[0]]||''
+ return `<figure><a href="/public/media/${f}"><img loading="lazy" src="/public/media/${f}" alt="${esc(p.title)} — ${label}"></a><figcaption>${label} · Open full size ↗ ${explanation}</figcaption></figure>`
  }).join('')
  page(route(p),p.title+' — Eswar Samanthula',p.description,`<article class="wrap case"><a href="/#work">← Selected work</a>
- <h1>${p.title}</h1><p>${p.description}</p><div class="links">${links(p)}</div>${preview(p,true)}
+ <p class="meta">${p.status}</p><h1>${p.title}</h1><p>${p.description}</p><div class="links">${links(p)}</div>${preview(p,true)}
  <div class="split"><div><h2>Overview</h2><p>${p.tech}</p></div><div>
- <h3>Problem</h3><p>${p.problem}</p><h3>Technical approach</h3><p>${p.approach}</p>
+ ${p.contribution?'<h3>My contribution</h3><p>'+p.contribution+'</p>':''}<h3>Problem</h3><p>${p.problem}</p><h3>Technical approach</h3><p>${p.approach}</p>
  <h3>Results</h3><p>${p.result}</p><h3>Limitations</h3><p>${p.limit}</p></div></div>
- <div class="figures">${figures}</div><a class="btn" href="${route(next)}">Next · ${next.title} →</a></article>`)
+ <section class="process"><h2>How it works</h2><p>Explanatory sequence · ${p.status}</p>
+ <ol>${p.flow.map(step=>'<li>'+step+'</li>').join('')}</ol><button class="trace">Trace steps</button></section>
+ <div class="figures">${figures}</div>
+ <section id="note"><small>Engineering notes</small><h2>${p.note}</h2>${p.paragraphs.map(t=>'<p>'+t+'</p>').join('')}</section><a class="btn" href="${route(next)}">Next · ${next.title} →</a></article>`)
 })
 emit('sitemap.xml','<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">'+['/',...featured.map(route)].map(r=>'<url><loc>'+host+r+'</loc></url>').join('')+'</urlset>')
 emit('robots.txt','User-agent: *\nAllow: /\nSitemap: '+host+'/sitemap.xml')

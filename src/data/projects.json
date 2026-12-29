@@ -3,17 +3,30 @@
     "slug": "thfsa",
     "title": "THFSA",
     "category": "Security",
-    "description": "Which scanner produced a fingerprint image?",
+    "description": "Identifying fingerprint scanners from stored images with 88% test accuracy.",
     "tech": "Python · PyTorch · TIMM · EfficientFormer-L1 · Computer Vision · Flask · SQLite · bcrypt · TOTP · HMAC-SHA256",
     "repo": "https://github.com/eswarsamanthula/Transformer-Based-Hardware-Fingerprint-Identification-for-Secure-Fingerprint-Scanner-Authentication",
     "problem": "A fingerprint can identify a person. A separate question is whether the image came from the expected scanner.",
     "approach": "EfficientFormer-L1 learns scanner signatures from RGB images. Identification selects a scanner class. Verification scores a pair against a threshold fixed on validation data. The Flask prototype also checks a password, a one-time code and a stored user template.",
-    "result": "On test_dataset2, identification accuracy was 88%. Across 19,900 verification pairs, ROC AUC was 0.98644, false acceptance was 10.26% and false rejection was 3%.",
-    "limit": "Stored images only. This experiment does not establish performance on physical scanners in the field.",
+    "result": "Development evaluation only. On test_dataset2, identification accuracy was 88%. Across 19,900 verification pairs, ROC AUC was 0.98644, false acceptance was 10.26% and false rejection was 3%.",
+    "limit": "The video feeds synthetic stripes to the classifier. A ranked output for this non-fingerprint illustrates why a top class alone cannot establish identity. Evaluation used stored images. No field validation.",
     "categories": [
       "AI / ML",
       "Research"
-    ]
+    ],
+    "status": "Research prototype",
+    "flow": [
+      "Stored RGB image",
+      "EfficientFormer-L1",
+      "Scanner class",
+      "Pair verification"
+    ],
+    "note": "Why scanner accuracy and verification differ",
+    "paragraphs": [
+      "A scanner leaves traces in a fingerprint image. EfficientFormer-L1 processes the RGB image and learns a representation of that sensor. Identification asks which known scanner produced the image. On the second test split the predicted class was correct for 88% of samples.",
+      "Verification instead asks whether two samples belong together. Fixing the threshold on validation data keeps the test pairs out of the threshold choice. Among 18,000 impostor pairs the system accepted 10.26%. Among 1,900 genuine pairs it rejected 3%. These development results describe this split. A new sensor population would need its own evaluation."
+    ],
+    "contribution": "I updated the scanner evaluation and documented the results and error analysis."
   },
   {
     "slug": "krikbuzz-live",
@@ -24,12 +37,27 @@
     "repo": "https://github.com/eswarsamanthula/krikbuzz-live",
     "problem": "A final score hides the deliveries that changed the chase.",
     "approach": "The match centre combines ball-by-ball commentary, over predictions and scorecards. A match engine writes deliveries to PostgreSQL. A WebSocket stream keeps the React scoreboard in step with the innings.",
-    "result": "The captured match centre shows results from a fictional T20 league. Real match records have a separate view.",
-    "limit": "The hosted service was unavailable during verification. The images document an earlier session.",
+    "result": "The local simulation advances from 54/0 to 65/0. The hosted match centre also showed scorecards, commentary and prediction choices.",
+    "limit": "The Real Cricket tab is separate. Its completed-match archive was empty during review. Hosted availability varies.",
     "categories": [
       "Full Stack",
       "Applications"
-    ]
+    ],
+    "status": "Simulation",
+    "flow": [
+      "Simulated ball",
+      "Backend reducer",
+      "WebSocket",
+      "Scoreboard",
+      "Commentary and predictions"
+    ],
+    "note": "Keeping an innings in order",
+    "paragraphs": [
+      "The useful unit of a chase is a delivery. The simulator generates one, the backend advances the innings and PostgreSQL retains the sequence. A WebSocket carries updates to the React client so the browser can follow each change without refreshing the page.",
+      "A stream answers what just happened. A scorecard also needs the deliveries a late arrival missed. Persisting them costs a database write but preserves the innings for review. Prediction prompts concern the simulated league. Historical real match records belong to a separate view."
+    ],
+    "demo": "https://krikbuzz-live-b5gl.onrender.com/",
+    "contribution": "I persisted commentary provenance and updated the database connection checks."
   },
   {
     "slug": "vidhya",
@@ -45,7 +73,20 @@
     "categories": [
       "AI / ML",
       "Applications"
-    ]
+    ],
+    "status": "Academic project",
+    "flow": [
+      "Question",
+      "Normalize",
+      "Rank passages",
+      "Answer with source"
+    ],
+    "note": "Finding a handbook entry without exact wording",
+    "paragraphs": [
+      "A student asks how to apply for admission. The fictional OVIT handbook may call this an admission form. Word TF-IDF emphasizes distinctive terms while character fragments pick up partial matches. Cosine similarity compares the question with indexed entries.",
+      "A high ranking only identifies a close passage. Showing the matched question gives the reader a way to catch a mismatch. Asking for clarification is useful when competing entries are too close to support a single answer."
+    ],
+    "contribution": "I separated public session analytics from local logging and documented the deployment."
   },
   {
     "slug": "paperlens",
@@ -61,6 +102,19 @@
     "categories": [
       "AI / ML",
       "Applications"
+    ],
+    "status": "Local application",
+    "flow": [
+      "Synthetic document",
+      "Extract text",
+      "Select sources",
+      "Align passages",
+      "Review"
+    ],
+    "note": "What an overlap score leaves out",
+    "paragraphs": [
+      "A reference list can resemble another paper even when the arguments differ. PaperLens extracts text locally and compares it with a chosen set of sources. TF-IDF helps identify passages worth reviewing alongside the original.",
+      "Excluding references changes the comparison. It can remove boilerplate while hiding material relevant to a particular review. Keep track of the exclusions and inspect the passages before interpreting coverage. No conclusions about authorship follow from shared wording."
     ]
   },
   {
@@ -78,7 +132,21 @@
       "AI / ML",
       "Research",
       "Applications"
-    ]
+    ],
+    "status": "Simulation",
+    "flow": [
+      "Simulated demand",
+      "MQTT",
+      "Python controller",
+      "Signal command",
+      "Dashboard"
+    ],
+    "note": "Why a signal command needs an acknowledgement",
+    "paragraphs": [
+      "Vehicle counts enter the MQTT broker as observations. The Python controller chooses timings and publishes a command. A simulated actuator acknowledges receipt. That return message distinguishes a proposed change from one the simulator has received.",
+      "Node-RED displays the run and SQLite retains history. Classification errors and control performance answer different questions. Compare fixed and adaptive runs under comparable demand before attributing changes to timing logic."
+    ],
+    "contribution": "For the team project, I documented the Docker deployment and updated the project guide."
   },
   {
     "slug": "secure-student-portal",
@@ -93,8 +161,21 @@
     ],
     "problem": "A shared student portal must keep each organisation’s records separate while resisting common web attacks.",
     "approach": "Flask routes use parameterised queries, bcrypt password hashing, CSRF tokens, Flask-Limiter lockouts and bleach sanitisation. Each admin creates an isolated organisation and students join with that admin’s secret code; role checks guard student and admin views, and response headers block framing and MIME sniffing.",
-    "result": "The captured walkthrough registers a disposable admin, publishes a synthetic announcement in an isolated organisation and shows the notice in the student view.",
-    "limit": "A coursework prototype on SQLite. Email delivery and production deployment need SMTP credentials and configuration; public media contain only synthetic records."
+    "result": "A disposable administrator publishes a synthetic announcement and checks the published notice in the admin dashboard. A separate student account received the Design lab notice in the same test organization.",
+    "limit": "A coursework prototype on SQLite. Email delivery and production deployment need SMTP credentials and configuration; public media contain only synthetic records.",
+    "status": "Academic project",
+    "flow": [
+      "Sign in",
+      "Check role",
+      "Scope organization",
+      "Publish notice"
+    ],
+    "note": "A role alone cannot identify the audience",
+    "paragraphs": [
+      "An administrator can publish an announcement. The organization determines who should receive it. An account check establishes identity, while the role and organization constrain the operation.",
+      "The demonstration uses a fictional academy. A useful additional test would verify that a second organization cannot read its notices."
+    ],
+    "contribution": "I removed the one-time code from on-screen feedback and required an explicit application secret."
   },
   {
     "slug": "prnu",
@@ -110,7 +191,20 @@
     "categories": [
       "Research",
       "Applications"
-    ]
+    ],
+    "status": "Research prototype",
+    "flow": [
+      "QR challenge",
+      "Camera capture",
+      "Noise residual",
+      "PRNU comparison"
+    ],
+    "note": "How much evidence is in camera noise?",
+    "paragraphs": [
+      "An enrolled camera reference estimates a stable sensor pattern from multiple photos. During a challenge the implementation extracts residual noise from captures of two QR patterns and compares it with the reference.",
+      "Peak-to-correlation energy measures how strongly a match peak stands out from background correlation. A distribution is more informative than one peak because scores can overlap. A ROC curve traces the detection trade-off as the threshold moves. It cannot predict performance on every phone."
+    ],
+    "contribution": "I published the research implementation and aggregate evaluation figures."
   },
   {
     "slug": "dormsy",
@@ -127,91 +221,114 @@
     "problem": "Hostel operations span room allocation, attendance, fees, complaints and leave requests, usually across separate registers and spreadsheets.",
     "approach": "A React and TypeScript client uses Supabase for authentication, PostgreSQL data and storage, with TanStack Query and Zod-validated forms. Role-scoped areas serve administrators, wardens and students for rooms, attendance, complaints, leave, fees, mess menus and QR-based mess attendance, with Stripe for fee payments.",
     "result": "The repository implements the three role dashboards and the documented hostel workflows. The captured walkthrough shows the public features and role pages of the hosted site.",
-    "limit": "The hosted demo requires accounts, so public media show the landing and role pages only, not authenticated hostel operations. Local setup needs Supabase and Stripe credentials."
+    "limit": "The hosted demo requires accounts, so public media show the landing and role pages only, not authenticated hostel operations. Local setup needs Supabase and Stripe credentials.",
+    "status": "Hosted application",
+    "flow": [
+      "Choose role",
+      "Authenticate",
+      "Role dashboard",
+      "Hostel services"
+    ],
+    "note": "Separating hostel responsibilities",
+    "paragraphs": [
+      "Residents, wardens and administrators need different views of hostel operations. The React application separates these workflows and uses Supabase for accounts and records.",
+      "A visible role selector explains the interface. It cannot prove access enforcement. A controlled test with separate accounts would be needed to demonstrate role boundaries."
+    ],
+    "contribution": "I corrected duplicate interface IDs and removed a mock system health panel."
   },
   {
     "slug": "studygenie",
     "title": "StudyGenie AI",
     "category": "Web",
-    "description": "AI study planner that creates personalised schedules from subjects, deadlines and learning preferences.",
+    "description": "Plan study sessions around subject deadlines and available time. The planner integrates Gemini and Supabase.",
     "tech": "React · TypeScript · Vite · Gemini AI · Supabase · Tailwind CSS",
     "repo": "https://github.com/eswarsamanthula/StudyGenie-AI",
-    "demo": "https://studygenie-ai.netlify.app/"
+    "demo": "https://studygenie-ai.netlify.app/",
+    "status": "Hosted application"
   },
   {
     "slug": "liftly",
     "title": "Liftly",
     "category": "Web",
-    "description": "Ride-sharing app connecting drivers and passengers on similar routes. The React/TypeScript client uses an Express API and MongoDB. Repository routes include account flows, ride search and booking, profiles, messaging and ratings.",
+    "description": "Find rides on overlapping routes. An Express API handles searches, bookings and messages with MongoDB storage.",
     "tech": "React · Vite · TypeScript · Node.js · Express · MongoDB · JWT",
-    "repo": "https://github.com/eswarsamanthula/Liftly-RideShare-Carpooling-Web-App"
+    "repo": "https://github.com/eswarsamanthula/Liftly-RideShare-Carpooling-Web-App",
+    "status": "Source available"
   },
   {
     "slug": "limitless",
     "title": "Limitless",
     "category": "Web",
-    "description": "Log AI usage limits, track reset times across accounts and sync reminders with Supabase.",
-    "tech": "Web",
+    "description": "Track AI usage limits by account and check when each allowance resets. Supabase synchronizes reminders.",
+    "tech": "JavaScript · Supabase",
     "repo": "https://github.com/eswarsamanthula/Limitless",
-    "demo": "https://applimitlessai.vercel.app"
+    "demo": "https://applimitlessai.vercel.app",
+    "status": "Hosted application"
   },
   {
     "slug": "weather",
     "title": "Weather Insight",
     "category": "Web",
-    "description": "Look up local conditions and forecasts by location.",
-    "tech": "Web",
-    "repo": "https://github.com/eswarsamanthula/Weather-Insight-Web"
+    "description": "Search by city and inspect local conditions. Temperature conversion is under review, so treat the output as a demonstration.",
+    "tech": "JavaScript",
+    "repo": "https://github.com/eswarsamanthula/Weather-Insight-Web",
+    "status": "Source available"
   },
   {
     "slug": "ritual",
     "title": "Ritual",
     "category": "Web",
-    "description": "Keep track of daily routines and mark habits as complete.",
-    "tech": "Web",
+    "description": "Record a daily routine and mark completed habits in a browser tracker.",
+    "tech": "JavaScript",
     "repo": "https://github.com/eswarsamanthula/Ritual",
-    "demo": "https://appritual.vercel.app/"
+    "demo": "https://appritual.vercel.app/",
+    "status": "Hosted application"
   },
   {
     "slug": "pixel-blaster-dx",
     "title": "Pixel Blaster DX",
     "category": "Web",
-    "description": "Fly solo or play with friends in a pixel-art arcade shooter built with JavaScript.",
-    "tech": "Web",
+    "description": "Pilot a ship and defend the play area in a JavaScript arcade game with keyboard controls.",
+    "tech": "JavaScript",
     "repo": "https://github.com/eswarsamanthula/pixel-blaster-dx",
-    "demo": "https://eswarsamanthula.github.io/pixel-blaster-dx"
+    "demo": "https://eswarsamanthula.github.io/pixel-blaster-dx",
+    "status": "Hosted application"
   },
   {
     "slug": "tab",
     "title": "Tab",
     "category": "Web",
-    "description": "Track subscription renewals on a calendar and export spending records as CSV.",
-    "tech": "Web",
-    "repo": "https://github.com/eswarsamanthula/Tab"
+    "description": "Check renewal dates on a calendar and export subscription spending to CSV.",
+    "tech": "JavaScript",
+    "repo": "https://github.com/eswarsamanthula/Tab",
+    "status": "Source available"
   },
   {
     "slug": "todo",
     "title": "To-Do List",
     "category": "Web",
-    "description": "Add tasks and check off completed work in a browser-based list.",
-    "tech": "Web",
-    "repo": "https://github.com/eswarsamanthula/To-Do-List-App"
+    "description": "Add a task, mark it complete and filter the active list without navigating away.",
+    "tech": "JavaScript",
+    "repo": "https://github.com/eswarsamanthula/To-Do-List-App",
+    "status": "Source available"
   },
   {
     "slug": "calculator",
     "title": "JavaScript Calculator",
     "category": "Web",
-    "description": "Perform everyday arithmetic with an on-screen keypad.",
-    "tech": "Web",
-    "repo": "https://github.com/eswarsamanthula/js-calculator"
+    "description": "Use the browser keypad to chain calculations and check the results in history.",
+    "tech": "JavaScript",
+    "repo": "https://github.com/eswarsamanthula/js-calculator",
+    "status": "Source available"
   },
   {
     "slug": "design-patterns",
     "title": "Design Pattern Case Study",
     "category": "Systems",
-    "description": "Academic study of design pattern identification and evolution in a NestJS parking management application.",
+    "description": "Trace design patterns in a NestJS parking system through class, sequence and component diagrams.",
     "tech": "NestJS · Java · Python · JavaScript · C++ · UML · PlantUML",
-    "repo": "https://github.com/eswarsamanthula/23CSE455_DP_CaseStudy"
+    "repo": "https://github.com/eswarsamanthula/23CSE455_DP_CaseStudy",
+    "status": "Academic project"
   },
   {
     "slug": "restaurant",
@@ -220,7 +337,8 @@
     "description": "An HTML and CSS interface for a restaurant management project.",
     "tech": "Web",
     "repo": "https://github.com/eswarsamanthula/restaurant-managment-project",
-    "hidden": true
+    "hidden": true,
+    "status": "Source available"
   },
   {
     "slug": "portfolio",
@@ -229,6 +347,7 @@
     "description": "A static portfolio with project case studies and motion-aware previews.",
     "tech": "HTML · CSS · JavaScript · Node.js",
     "repo": "https://github.com/eswarsamanthula/Eswar-Portfolio",
-    "hidden": true
+    "hidden": true,
+    "status": "Source available"
   }
 ]
