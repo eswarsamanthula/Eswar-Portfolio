@@ -143,13 +143,13 @@ figcaption{font-size:14px}
  .menu{padding:6px 9px}
  .filters{display:grid;grid-template-columns:1fr}
 }
+.archive-toggle[aria-expanded=true] svg{transform:rotate(180deg)}
 @media(prefers-reduced-motion:no-preference){
  html{scroll-behavior:smooth}
  .art{animation:enter .85s ease-out}
  a,button,.preview img{transition:color .18s,background .18s,transform .3s}
  #archive-panel:not([hidden]){animation:enter .28s ease-out}
  .archive-toggle svg{transition:transform .2s}
- .archive-toggle[aria-expanded=true] svg{transform:rotate(180deg)}
  .grid article:hover img{transform:scale(1.035)}
  @keyframes enter{from{opacity:0;transform:translateY(10px)}}
 }

@@ -1,18 +1,31 @@
 # Eswar Samanthula — Portfolio
 
-A personal portfolio for **Eswar Samanthula**, a Computer Science Engineering student at Amrita Amritapuri who learns by building software and research prototypes.
+I’m Eswar Samanthula, a B.Tech Computer Science and Engineering student at Amrita Vishwa Vidyapeetham, graduating in 2027. My projects explore machine learning, computer vision, security and web development.
 
 [![Live site](https://img.shields.io/badge/live-eswarsamanthula.dpdns.org-1B1B1B)](https://eswarsamanthula.dpdns.org/)
 [![Repository](https://img.shields.io/badge/source-GitHub-181717?logo=github&logoColor=white)](https://github.com/eswarsamanthula/Eswar-Portfolio)
 [![No runtime dependencies](https://img.shields.io/badge/runtime%20deps-0-DCE7D4)](package.json)
 
-## Overview
+[![Portfolio homepage](public/cover.png)](https://eswarsamanthula.dpdns.org/)
 
-The site is plain HTML, CSS and JavaScript. A small Node.js build generates the homepage and six case-study pages from `src/`. There is no framework, no bundler and no third-party runtime script; fonts are self-hosted.
+## Selected work
 
-- **Homepage** — featured project cards with live video previews, a searchable and filterable archive of 20 projects, about section and contact links.
-- **Case studies** — six in-depth write-ups (`work/<slug>/`) covering the problem, approach, outcome and limitations for THFSA, Krikbuzz Live, PaperLens, Adaptive Traffic Controller, Vidhya and PRNU.
-- **Design** — warm off-white / near-black editorial canvas, serif display type, high-contrast light and dark themes, responsive from 320 px upward.
+The [homepage](https://eswarsamanthula.dpdns.org/#work) features eight case studies. Filter them by AI / ML, Full Stack, Research or Applications. Each study describes the engineering problem, implementation, results and limitations.
+
+| Project | What the case study shows |
+| --- | --- |
+| [THFSA](https://eswarsamanthula.dpdns.org/work/thfsa/) | EfficientFormer-L1 scanner identification and verification on stored images |
+| [Krikbuzz Live](https://eswarsamanthula.dpdns.org/work/krikbuzz-live/) | A simulated T20 match centre with ball-by-ball updates |
+| [VIDHYA College Helpdesk](https://eswarsamanthula.dpdns.org/work/vidhya/) | Answers grounded in a fictional college handbook |
+| [PaperLens](https://eswarsamanthula.dpdns.org/work/paperlens/) | Local manuscript review using a synthetic document |
+| [Adaptive Traffic Signal Controller](https://eswarsamanthula.dpdns.org/work/adaptive-traffic-controller/) | MQTT signal timing and a simulation dashboard |
+| [Secure Student Portal](https://eswarsamanthula.dpdns.org/work/secure-student-portal/) | Role-based access and a sample organization announcement |
+| [PRNU Smartphone Authentication](https://eswarsamanthula.dpdns.org/work/prnu/) | Camera sensor matching and experimental figures |
+| [Dormsy](https://eswarsamanthula.dpdns.org/work/dormsy/) | Hostel management workflows for students, wardens and administrators |
+
+The [project archive](https://eswarsamanthula.dpdns.org/#archive) contains ten additional projects. Open the heading to search by name, technology or topic. Copy the resulting URL to share a filter, such as [calculator projects](https://eswarsamanthula.dpdns.org/?q=calc#archive).
+
+Seven recorded previews are available across the featured projects and archive. Hover or use keyboard focus on desktop, or tap **Play** on a touchscreen. The remaining covers show screenshots or diagrams.
 
 ## Highlights
 
@@ -30,7 +43,7 @@ The site is plain HTML, CSS and JavaScript. A small Node.js build generates the 
 | Layer | Choice |
 | --- | --- |
 | Markup & styling | HTML5, modern CSS (custom properties, grid, fluid `clamp()` type) |
-| Behaviour | Vanilla JavaScript (ES modules, no dependencies) |
+| Behaviour | Vanilla JavaScript in a deferred browser script |
 | Build | Node.js script (`src/utils/build.mjs`), no npm dependencies |
 | Fonts | Manrope and Newsreader, self-hosted WOFF2 (SIL Open Font License) |
 | Media | WebP screenshots, MP4 + WebM previews, SVG diagrams |
@@ -78,13 +91,13 @@ Open <http://127.0.0.1:8000/> and try the project search, category filters, vide
 
 | Script | What it does |
 | --- | --- |
-| `npm run build` | Generates the homepage and six case-study pages, `sitemap.xml` and `robots.txt`; validates the media manifest |
+| `npm run build` | Generates the homepage and eight case-study pages, `sitemap.xml` and `robots.txt`; validates the media manifest |
 | `npm run lint` | Runs `node --check` on the three source scripts |
 | `npm test` | Runs the build in `--check` mode to confirm generated output and media are current and intact |
 
 ## Editing content
 
-- **Projects** live in `src/data/projects.json`. Projects with a `problem` field become featured cards and get a generated case-study page at `work/<slug>/`.
+- **Projects** live in `src/data/projects.json`. The build expects eight featured records with a `problem` field and valid `categories`. Each generates a page at `work/<slug>/`. Non-featured records appear in the archive unless `hidden` is true. Two of the 20 records are hidden. All committed data is public, including hidden records.
 - **Page sections** live in `src/components/`; the home shell and metadata live in `src/pages/index.html`.
 - **Appearance and behaviour** live in `src/styles/main.css` and `src/utils/main.js`.
 - **Media** lives in `public/media/projects/<slug>/` and must be listed in `public/media/manifest.json`. The build verifies every referenced asset and its SHA-256 hash; update the manifest when media changes.
@@ -96,9 +109,12 @@ GitHub Pages serves the repository root of `master` at **https://eswarsamanthula
 
 ```sh
 git checkout master
-git pull
+git pull --ff-only
 npm run build && npm run lint && npm test
-git add -A && git commit -m "content: update portfolio"
+git status --short
+# Stage only reviewed source and generated changes before committing.
+git diff --cached --check
+git commit -m "content: update portfolio"
 git push origin master
 ```
 
@@ -106,7 +122,7 @@ git push origin master
 
 - Generated static HTML with no blocking runtime dependencies; fonts are local WOFF2 files.
 - Video previews load lazily and never autoplay when `prefers-reduced-motion` is set; they pause when scrolled out of view.
-- Chrome and other browsers receive MP4 first, with WebM as fallback. If neither format can play, the preview hides the play button and shows a clear "Preview unavailable" state.
+- Chromium browsers try MP4 first. Other browsers try WebM first. Playback retries with the alternate format on error. If neither format can play, the preview hides the play button and shows a clear "Preview unavailable" state.
 - Keyboard users can play previews with the focusable play button; the mobile menu closes on Escape and restores focus to its trigger.
 
 ## Credits

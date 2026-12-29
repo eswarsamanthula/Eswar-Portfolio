@@ -53,16 +53,21 @@ if (archiveToggle) {
   }
   archiveToggle.onclick = () => setArchive(archiveToggle.getAttribute('aria-expanded') !== 'true')
   for (const link of document.querySelectorAll('a[href="#archive"]')) link.addEventListener('click', () => setArchive(true))
-  if (location.hash === '#archive') setArchive(true)
-}
+  const revealArchive = () => {
+    if (location.hash === '#archive') setArchive(true)
+  }
+  addEventListener('hashchange', revealArchive)
+  revealArchive()
 
-const search = $('#search')
-if(search){
+  const search = $('#search')
   const category = $('#category')
   const params = new URLSearchParams(location.search)
   search.value=params.get('q')||''
   if([...category.options].some(o=>o.value===params.get('category')))category.value=params.get('category')
-  function filter(){
+  if (search.value.trim() || category.value !== 'All') {
+    setArchive(true)
+  }
+  function filter(event){
     let count=0
     for(const row of document.querySelectorAll('#results article')){
       const text=(row.dataset.tech+' '+row.textContent).toLowerCase()
@@ -76,6 +81,8 @@ if(search){
       if(value)url.searchParams.set(key,value)
       else url.searchParams.delete(key)
     }
+    // Keep a shared filter link pointed at the matching results.
+    if(event.type==='input'||event.type==='change')url.hash='archive'
     if(url.href!==location.href)history.replaceState(null,'',url)
   }
   search.oninput=category.onchange=filter
@@ -85,6 +92,7 @@ if(search){
 let keyboard = false
 document.addEventListener('keydown',e=>{if(e.key==='Tab')keyboard=true},true)
 document.addEventListener('pointerdown',()=>keyboard=false,true)
+const hover = matchMedia('(any-hover: hover)')
 const reduce = matchMedia('(prefers-reduced-motion: reduce)')
 for(const video of document.querySelectorAll('video')){
   const box=video.parentElement
@@ -129,8 +137,8 @@ for(const video of document.querySelectorAll('video')){
     }
   }
   const auto=()=>{if(!reduce.matches&&!navigator.connection?.saveData)play()}
-  area.onpointerenter=e=>{if(e.pointerType==='mouse')auto()}
-  area.onpointerleave=e=>{if(e.pointerType==='mouse')pause()}
+  area.onpointerenter=e=>{if(e.pointerType==='mouse' && hover.matches)auto()}
+  area.onpointerleave=e=>{if(e.pointerType==='mouse' && hover.matches)pause()}
   area.addEventListener('focusin',()=>{
     if(!keyboard)return
     const bounds=box.getBoundingClientRect()
