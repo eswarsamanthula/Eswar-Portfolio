@@ -69,35 +69,40 @@ for(const video of document.querySelectorAll('video')){
   const button=box.querySelector('button')
   const label=button.ariaLabel.slice(5)
   const formats=/Chrome|Chromium|Edg|CriOS/.test(navigator.userAgent) ? ['mp4','webm'] : ['webm','mp4']
-  let index=0, wanted=false
+  let index=0, wanted=false, trying=false
   const pause=()=>{
     wanted=false
+    trying=false
     video.pause()
     box.classList.remove('playing')
     button.textContent='▶ Play'
     button.ariaLabel='Play '+label
   }
   const play=()=>{
-    if(button.hidden||wanted)return
+    if(button.hidden)return
     wanted=true
+    trying=true
     video.muted=true
-    if(!video.src)video.src=video.dataset.src+'.'+formats[index]
+    if(!video.getAttribute('src'))video.src=video.dataset.src+'.'+formats[index]
     button.ariaLabel='Pause '+label
     button.textContent='Ⅱ Pause'
-    video.play().catch(error=>{
-      if(!video.error && error.name!=='AbortError')pause()
+    const started=video.play()
+    started?.catch(error=>{
+      if(error.name==='NotAllowedError'&&trying)pause()
     })
   }
   video.onplaying=()=>{if(wanted)box.classList.add('playing')}
   video.onerror=()=>{
-    const retry=wanted
-    pause()
+    if(!trying)return
+    trying=false
+    wanted=false
     if(++index===formats.length){
+      pause()
       button.hidden=true
       box.querySelector('[role=status]').textContent='Preview unavailable'
     }else{
       video.removeAttribute('src')
-      if(retry)play()
+      play()
     }
   }
   const auto=()=>{if(!reduce.matches&&!navigator.connection?.saveData)play()}

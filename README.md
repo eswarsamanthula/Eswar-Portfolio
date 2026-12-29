@@ -2,38 +2,34 @@
 
 [Live website](https://eswarsamanthula.dpdns.org/) · [Repository](https://github.com/eswarsamanthula/Eswar-Portfolio)
 
-The site uses HTML, CSS and JavaScript with Tailwind CSS, Google Fonts and EmailJS loaded in the browser. The build uses only Node.js built-ins.
+A static portfolio for Eswar Samanthula built with plain HTML, CSS and JavaScript. A small Node.js build generates the homepage and six case-study pages from `src/`. No third-party runtime scripts are loaded.
 
 ## Local preview
 
 Run these commands from the repository root with Node.js and Python 3 installed.
 
-~~~sh
+```sh
 npm run build
 npm run lint
 npm test
 python -m http.server 8000 --bind 127.0.0.1
-~~~
+```
 
-Open http://127.0.0.1:8000/ and check the project filters and detail dialogs.
+Open http://127.0.0.1:8000/ and try the project search, category filter, video previews, case-study navigation and résumé download.
 
 ## Editing and publishing
 
-- Edit the page in `src/pages/` and sections in `src/components/`.
-- Update `src/data/projects.json` to edit project details. Entries with an image use the numbered layout.
+- Edit the page shell in `src/pages/index.html`, sections in `src/components/` and project copy in `src/data/projects.json`. Projects with a `problem` field become featured case studies.
 - Edit `src/styles/main.css` and `src/utils/main.js` for appearance and interactions.
-- Keep artwork in `public/images/` and `public/projects/`, the favicon in `public/icons/` and the resume in `public/resume.pdf`.
-- Run the build after edits. Commit the generated root `index.html` and `resume.pdf` along with the source. The root PDF preserves existing download links.
-- GitHub Pages publishes the root of `master`. Keep `CNAME` and the root service worker in place. Update the cache version in `sw.js` when changing cached assets.
+- Public media lives in `public/media/projects/` and is verified against `public/media/manifest.json` on every build. Fonts are in `public/fonts/`, the favicon in `public/icons/` and the résumé in `resume.pdf` (mirrored at `public/resume.pdf`).
+- Run the build after edits and commit the generated root `index.html`, `work/`, `sitemap.xml` and `robots.txt` along with the source.
+- GitHub Pages publishes the root of `master`. Keep `CNAME` in place. `sw.js` retires the legacy cache-only service worker; the site itself does not register a new worker.
 
 ## Features
 
-
 - Light/dark theme with persisted preference
-- Responsive alternating showcases and working category filters
-- Project details dialog and native detail disclosure
-- Transhumans SVG illustrations
-- Academic timeline, current studies, grouped skills, and contact form
-- EmailJS integration with browser-side validation and feedback
-- Keyboard navigation, reduced-motion support, and reveal fallback without JavaScript
-- Reading progress, command palette, keyboard shortcuts, preloader, and scroll-to-top
+- Featured project cards with hover and keyboard video previews, tap-to-play controls, WebM/MP4 fallback, reduced-motion and off-screen pause
+- Searchable, filterable archive of 20 projects with URL state
+- Six case studies with regular page navigation, figures and limitations
+- Contact links, résumé download, sitemap, robots.txt and social metadata
+- Responsive layouts from 320px upward, skip link, visible focus styles and semantic landmarks

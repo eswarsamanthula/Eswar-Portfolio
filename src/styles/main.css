@@ -53,7 +53,7 @@ h3{font-size:clamp(21px,1.9vw,28px);letter-spacing:-.035em}
 .grid article,#results article{position:relative}
 .grid h3{margin:22px 0 10px}
 .grid h3 a{display:flex;justify-content:space-between;gap:8px}
-.grid h3 a:after{content:"";position:absolute;inset:0;border-radius:14px}
+
 .grid h3 span{color:var(--blue);font-size:.85em}
 .preview{aspect-ratio:16/10;position:relative;background:#dce5fb;border-radius:14px;display:grid;place-items:center;overflow:hidden}
 .krikbuzz-live{background:#d4eae1}
