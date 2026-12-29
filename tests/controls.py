@@ -1,0 +1,28 @@
+from playwright.sync_api import sync_playwright
+import os
+url=os.getenv('BASE_URL','http://127.0.0.1:5693/')
+with sync_playwright() as w:
+ b=w.chromium.launch(channel='chrome')
+ p=b.new_page(permissions=['clipboard-write','clipboard-read'],reduced_motion='reduce')
+ p.set_default_timeout(10000)
+ p.goto(url)
+ p.click('#copy')
+ assert p.evaluate('navigator.clipboard.readText()')==p.locator('.email').get_attribute('href')[7:]
+ p.click('nav a[href="/#work"]')
+ p.wait_for_selector('nav a[href="/#work"][aria-current]')
+ p.click('.grid h3 a')
+ p.go_back();p.wait_for_url('**/#work');p.go_forward();p.wait_for_url('**/work/thfsa/')
+ p.click('.play');p.click('.full');p.wait_for_function('!!document.fullscreenElement')
+ p.evaluate('document.exitFullscreen()')
+ print('clipboard, scroll, history, fullscreen OK')
+ p.goto(url);p.route('**/*.mp4',lambda route:route.abort())
+ p.click('.thfsa .play')
+ p.wait_for_function("document.querySelector('.thfsa video').currentSrc.endsWith('webm')")
+ print('secondary source requested')
+ p.unroute('**/*.mp4')
+ p.route('**/*.mp4',lambda route:route.abort())
+ p.route('**/*.webm',lambda route:route.abort())
+ p.click('.vidhya .play')
+ p.get_by_text('Preview unavailable',exact=True).last.wait_for()
+ print('unavailable feedback OK')
+ b.close()
