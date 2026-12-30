@@ -134,7 +134,7 @@ npx --yes lighthouse@13.9.1 https://eswarsamanthula.dpdns.org/ --preset=desktop 
 
 The browser suite checks layout at nine widths and enforces a 40 KB homepage HTML budget, videos below 2 MB and no initial video requests. Compare captures in brag-output against tests/baseline before accepting intentional visual changes. The reference images use Chrome on Windows. `tests/performance.py` starts its own local server and fails when HTML/CSS/JS bytes, request count, initial media requests or Fast 4G ready/LCP p75 timings exceed the budgets in the script.
 
-Local Lighthouse after lazy video initialization scored 99 for mobile performance and 100 for accessibility, best practices and SEO (130 ms blocking time). Earlier production runs before this pass ranged from 85 to 97 mobile and 100 desktop. Field INP was unavailable. See the [release report](PORTFOLIO_UPGRADE_FINAL_REPORT.md) for measured timings, production results, caveats and rollback steps.
+Local Lighthouse after lazy video initialization scored 99 for mobile performance and 100 for accessibility, best practices and SEO (130 ms blocking time). A later production Lighthouse sample was much more variable: mobile performance scored 73, 100 and 76, and desktop 91; accessibility, best practices and SEO stayed at 100. Field INP was unavailable. See the [release report](PORTFOLIO_UPGRADE_FINAL_REPORT.md) for measured timings, production results, caveats and rollback steps.
 
 ## Adding a case study
 

@@ -111,13 +111,13 @@ The richer site took 75.5 ms longer at p75. Request count stayed constant. A pri
 
 |Check|Result|Budget or limit|
 |---|---|---|
-|Payload bytes|HTML 32,638 · CSS 11,877 · JS 10,762|45,000 · 25,000 · 20,000|
-|Fast 4G ready|p50 712 ms · p75 766 ms|p75 ≤ 1500 ms|
-|Fast 4G LCP|p75 648 ms|p75 ≤ 1800 ms|
+|Payload bytes|HTML 32,638 · CSS 11,877 · JS 10,943|45,000 · 25,000 · 20,000|
+|Fast 4G ready|p50 355 ms · p75 383 ms|p75 ≤ 1500 ms|
+|Fast 4G LCP|p75 348 ms|p75 ≤ 1800 ms|
 |Requests / initial media|13 / 0|≤ 24 / 0|
 |Local Lighthouse mobile (one run)|Performance 99 · TBT 130 ms · FCP/LCP 0.9 s · CLS 0.001 · SI 1.1 s|Lab only; before lazy setup TBT was 230 ms and score 96|
 
-Lighthouse 13.9.1 local mobile also scored 100 for accessibility, best practices and SEO. This is one local run and is not a field measurement.
+The saved final budget run used Fast 4G at 1440 × 900, five cold loads. An earlier run of the same code had a higher p75 of 766 ms ready and 648 ms LCP, still inside the budgets. TBT dropped after video control creation moved to first interaction; local Lighthouse 13.9.1 mobile scored 99 with 100 for accessibility, best practices and SEO. Local runs are not field measurements.
 
 ## Production release
 
@@ -134,8 +134,27 @@ Lighthouse 13.9.1 measured the live domain. Accessibility, best practices and SE
 
 The mobile median was 96 against a target of 97. Variability in blocking time led to the lazy video-control pass above. Before implementation the local Lighthouse runs scored 80 mobile and 84 desktop. These local runs cannot be compared directly with production. For the controlled performance comparison use the paired table above.
 
+## Completion-pass release
+
+Commit [8914247](https://github.com/eswarsamanthula/Eswar-Portfolio/commit/8914247) was pushed to master on 29 December 2026. GitHub Pages published it from the root of master; the live homepage served asset version 2c9c401eeb (HTML 32,638 bytes). Production checks:
+
+- All nine skills render as term/description pairs with tool names; no video tools or buttons appear inside #skills.
+- All 18 new WebP archive assets return HTTP 200. Chrome on production loaded 10 of 10 archive rows with 10 images at both 1440 and 390 pixels, no horizontal overflow and no page or HTTP errors. The THFSA preview played after clicking its Play button.
+- GitHub Pages has no workflow run for this static push; the unauthenticated pages/builds endpoint returned 404, so no build ID is claimed here.
+
+Lighthouse 13.9.1 against the live domain after this release:
+
+|Profile|Performance|LCP|CLS|Blocking time|A11y / BP / SEO|
+|---|---:|---:|---:|---:|---|
+|Mobile 1|73|1.1 s|0|1,390 ms|100 / 100 / 100|
+|Mobile 2|100|1.4 s|0|60 ms|100 / 100 / 100|
+|Mobile 3|76|1.1 s|0|1,120 ms|100 / 100 / 100|
+|Desktop|91|0.3 s|0.008|230 ms|100 / 100 / 100|
+
+The post-release production sample was highly variable: mobile performance was 73, 100 and 76 (median 76), and blocking time ranged from 60 to 1,390 ms. This sample did not reach the 97 mobile target, although the committed local budget check and local Lighthouse run passed. The spread means three production runs are not enough to separate host/network noise from a code effect; a quiet-machine repeated sample is still needed. The earlier release had a 96 mobile median with a similar 85-point low outlier. Accessibility, best practices and SEO remained 100 in every run.
+
 ## Remaining work and rollback
 
 Three roadmap items remain partial. Contributions cover seven of eight case studies; PaperLens has no local repository metadata or README establishing an individual contribution, so none was invented. New demos remain at ten previews: a PaperLens comparison capture needs separate clearance, Dormsy needs an isolated backend and PRNU needs approved device fixtures. Native Safari playback was not tested on this Windows machine; WebKit engine tests are not a substitute. Real device fixtures are excluded from PRNU and synthetic stripes in THFSA demonstrate application behavior only. No personal phone, biometric record or new unpublished research was used. Validate native Safari and the LinkedIn URL independently when available. Screenshots are browser emulations.
 
-The pre-upgrade rollback point is 4a64de5 on local branch checkpoint/before-final-upgrade. The pre-completion rollback point is c56f0b8, the last master commit before this pass. For an application rollback, revert the post-review commit(s) on a clean branch, rebuild, run lint, tests and `npm run perf`, review the diff, merge and verify Pages. Retain CNAME, avoid force pushes and update documentation to match the rolled-back site.
+The pre-upgrade rollback point is 4a64de5 on local branch checkpoint/before-final-upgrade. The pre-completion rollback point is c56f0b8, the last master commit before this pass. The completion pass is commit 8914247; its report-only follow-up does not change the site. For an application rollback, revert 8914247 on a clean branch, rebuild, run lint, tests and `npm run perf`, review the diff, merge and verify Pages. Retain CNAME, avoid force pushes and update documentation to match the rolled-back site.
