@@ -26,8 +26,8 @@
 <link rel="manifest" href="/manifest.json">
 <script>try{document.documentElement.dataset.theme=localStorage.theme||''}catch{}</script>
 <link rel="preload" href="/public/fonts/manrope.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="/src/styles/main.css?v=03a40ce4b4">
-<script defer src="/src/utils/main.js?v=03a40ce4b4"></script>
+<link rel="stylesheet" href="/src/styles/main.css?v=052dbc8031">
+<script defer src="/src/utils/main.js?v=052dbc8031"></script>
 </head>
 <body id="home">
 <a class="skip" href="#main">Skip to content</a>
@@ -40,8 +40,7 @@
 <main id="main"><article class="wrap case"><a href="/#work">← Selected work</a>
  <p class="meta">Local application</p><h1>PaperLens</h1><p>Compare manuscript passages with selected sources on a local machine.</p><div class="links"></div><div class="preview paperlens"><img width="1280" height="720" fetchpriority="high" loading="eager" src="/public/media/projects/paperlens/screenshots/outcome.webp" srcset="/public/media/projects/paperlens/compact.webp 400w, /public/media/projects/paperlens/thumbnail.webp 720w, /public/media/projects/paperlens/screenshots/outcome.webp 1280w" sizes="(max-width: 740px) 88vw, 900px" alt="Comparison settings for a synthetic rain-garden manuscript">
   <a class="expand" href="/public/media/projects/paperlens/screenshots/outcome.webp">Enlarge</a>
-  <video muted loop playsinline controlslist="nodownload" preload="none" data-src="/public/media/projects/paperlens/preview" aria-label="PaperLens walkthrough"></video>
-  <button class="play" aria-label="Play PaperLens preview">▶ Play</button><span role="status"></span></div>
+  <picture class="animated-preview"><source media="(prefers-reduced-motion: no-preference)" srcset="/public/media/projects/paperlens/preview.gif"><img loading="lazy" src="/public/media/projects/paperlens/thumbnail.webp" alt="" aria-hidden="true"></picture></div>
  <div class="split"><div><h2>Overview</h2><p>Python · Flask · SQLite · TF-IDF</p></div><div>
  <h3>Problem</h3><p>An overlap percentage alone cannot explain why two passages match.</p><h3>Technical approach</h3><p>A local Flask app extracts text from PDF or Word files. TF-IDF helps find related passages. Reviewers can exclude references and quotations, inspect alignments and export a report.</p>
  <h3>Results</h3><p>The walkthrough imports a synthetic rain-garden manuscript and opens the comparison settings.</p><h3>Limitations</h3><p>The source is private. Similarity does not establish plagiarism or AI authorship.</p></div></div>

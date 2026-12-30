@@ -26,8 +26,8 @@
 <link rel="manifest" href="/manifest.json">
 <script>try{document.documentElement.dataset.theme=localStorage.theme||''}catch{}</script>
 <link rel="preload" href="/public/fonts/manrope.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="/src/styles/main.css?v=03a40ce4b4">
-<script defer src="/src/utils/main.js?v=03a40ce4b4"></script>
+<link rel="stylesheet" href="/src/styles/main.css?v=052dbc8031">
+<script defer src="/src/utils/main.js?v=052dbc8031"></script>
 </head>
 <body id="home">
 <a class="skip" href="#main">Skip to content</a>
@@ -40,8 +40,7 @@
 <main id="main"><article class="wrap case"><a href="/#work">← Selected work</a>
  <p class="meta">Simulation</p><h1>Adaptive Traffic Signal Controller</h1><p>Adjust signal timing as demand changes at a simulated junction.</p><div class="links"><a href="https://github.com/eswarsamanthula/Adaptive_Traffic_Signal_Controller">GitHub ↗</a></div><div class="preview adaptive-traffic-controller"><img width="1585" height="991" fetchpriority="high" loading="eager" src="/public/media/projects/adaptive-traffic-controller/desktop.webp" srcset="/public/media/projects/adaptive-traffic-controller/compact.webp 400w, /public/media/projects/adaptive-traffic-controller/thumbnail.webp 720w, /public/media/projects/adaptive-traffic-controller/desktop.webp 1585w" sizes="(max-width: 740px) 88vw, 900px" alt="Traffic simulator control dashboard">
   <a class="expand" href="/public/media/projects/adaptive-traffic-controller/desktop.webp">Enlarge</a>
-  <video muted loop playsinline controlslist="nodownload" preload="none" data-src="/public/media/projects/adaptive-traffic-controller/preview" aria-label="Adaptive Traffic Signal Controller walkthrough"></video>
-  <button class="play" aria-label="Play Adaptive Traffic Signal Controller preview">▶ Play</button><span role="status"></span></div>
+  <picture class="animated-preview"><source media="(prefers-reduced-motion: no-preference)" srcset="/public/media/projects/adaptive-traffic-controller/preview.gif"><img loading="lazy" src="/public/media/projects/adaptive-traffic-controller/thumbnail.webp" alt="" aria-hidden="true"></picture></div>
  <div class="split"><div><h2>Overview</h2><p>Python · MQTT · Mosquitto · Node-RED · SQLite · JavaScript · Machine Learning · IoT</p></div><div>
  <h3>My contribution</h3><p>For the team project, I documented the Docker deployment and updated the project guide.</p><h3>Problem</h3><p>Fixed phases leave some lanes waiting while other approaches are empty.</p><h3>Technical approach</h3><p>A simulator publishes demand over MQTT. Python calculates the next phase. A simulated actuator acknowledges the command, while Node-RED shows the run and SQLite stores its history.</p>
  <h3>Results</h3><p>The dashboard records simulated traffic. The comparison plot contrasts fixed and adaptive runs. The confusion matrices evaluate classification separately.</p><h3>Limitations</h3><p>Software simulation only. No roadside hardware or on-road performance is claimed.</p></div></div>

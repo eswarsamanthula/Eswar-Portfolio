@@ -71,8 +71,7 @@ function preview(p,detail=false){
   const sources=path(p,'compact.webp')+' 400w, '+img+' 720w'+(detail?', '+full+' '+item.assets.find(a=>full.endsWith(a.path)).dimensions[0]+'w':'')
   return `<div class="preview ${p.slug}"><img width="${dimensions[0]}" height="${dimensions[1]}" fetchpriority="${detail?'high':'low'}" loading="${detail?'eager':'lazy'}" src="${src}" srcset="${sources}" sizes="${sizes}" alt="${alt}">
   ${detail?'<a class="expand" href="'+full+'">Enlarge</a>':''}
-  ${clip?`<video muted loop playsinline controlslist="nodownload" preload="none" data-src="${path(p,'preview')}" aria-label="${esc(p.title)} walkthrough"></video>
-  <button class="play" aria-label="Play ${esc(p.title)} preview">▶ Play</button><span role="status"></span>`:''}</div>`
+  ${clip?`<picture class="animated-preview"><source media="(prefers-reduced-motion: no-preference)" srcset="${path(p,'preview.gif')}"><img loading="lazy" src="${img}" alt="" aria-hidden="true"></picture>`:''}</div>`
 }
 function card(p){
   return `<article data-categories="${esc(p.categories.join('|'))}">${preview(p)}<h3><a href="${route(p)}">${p.title} <span>↗</span></a></h3><p>${p.description}</p>${meta(p)}</article>`

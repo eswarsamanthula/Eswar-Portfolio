@@ -26,8 +26,8 @@
 <link rel="manifest" href="/manifest.json">
 <script>try{document.documentElement.dataset.theme=localStorage.theme||''}catch{}</script>
 <link rel="preload" href="/public/fonts/manrope.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="/src/styles/main.css?v=03a40ce4b4">
-<script defer src="/src/utils/main.js?v=03a40ce4b4"></script>
+<link rel="stylesheet" href="/src/styles/main.css?v=052dbc8031">
+<script defer src="/src/utils/main.js?v=052dbc8031"></script>
 </head>
 <body id="home">
 <a class="skip" href="#main">Skip to content</a>
@@ -40,8 +40,7 @@
 <main id="main"><article class="wrap case"><a href="/#work">← Selected work</a>
  <p class="meta">Simulation</p><h1>Krikbuzz Live</h1><p>Follow a simulated T20 chase from the first delivery to the scorecard.</p><div class="links"><a href="https://github.com/eswarsamanthula/krikbuzz-live">GitHub ↗</a><a href="https://krikbuzz-live-b5gl.onrender.com/">Demo ↗</a></div><div class="preview krikbuzz-live"><img width="1280" height="720" fetchpriority="high" loading="eager" src="/public/media/projects/krikbuzz-live/desktop.webp" srcset="/public/media/projects/krikbuzz-live/compact.webp 400w, /public/media/projects/krikbuzz-live/thumbnail.webp 720w, /public/media/projects/krikbuzz-live/desktop.webp 1280w" sizes="(max-width: 740px) 88vw, 900px" alt="Simulated T20 match centre and scorecards">
   <a class="expand" href="/public/media/projects/krikbuzz-live/desktop.webp">Enlarge</a>
-  <video muted loop playsinline controlslist="nodownload" preload="none" data-src="/public/media/projects/krikbuzz-live/preview" aria-label="Krikbuzz Live walkthrough"></video>
-  <button class="play" aria-label="Play Krikbuzz Live preview">▶ Play</button><span role="status"></span></div>
+  <picture class="animated-preview"><source media="(prefers-reduced-motion: no-preference)" srcset="/public/media/projects/krikbuzz-live/preview.gif"><img loading="lazy" src="/public/media/projects/krikbuzz-live/thumbnail.webp" alt="" aria-hidden="true"></picture></div>
  <div class="split"><div><h2>Overview</h2><p>TypeScript · React · Node.js · WebSockets · PostgreSQL · Qwen2.5</p></div><div>
  <h3>My contribution</h3><p>I persisted commentary provenance and updated the database connection checks.</p><h3>Problem</h3><p>A final score hides the deliveries that changed the chase.</p><h3>Technical approach</h3><p>The match centre combines ball-by-ball commentary, over predictions and scorecards. A match engine writes deliveries to PostgreSQL. A WebSocket stream keeps the React scoreboard in step with the innings.</p>
  <h3>Results</h3><p>The local simulation advances from 54/0 to 65/0. The hosted match centre also showed scorecards, commentary and prediction choices.</p><h3>Limitations</h3><p>The Real Cricket tab is separate. Its completed-match archive was empty during review. Hosted availability varies.</p></div></div>

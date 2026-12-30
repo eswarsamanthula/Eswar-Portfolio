@@ -26,8 +26,8 @@
 <link rel="manifest" href="/manifest.json">
 <script>try{document.documentElement.dataset.theme=localStorage.theme||''}catch{}</script>
 <link rel="preload" href="/public/fonts/manrope.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="/src/styles/main.css?v=03a40ce4b4">
-<script defer src="/src/utils/main.js?v=03a40ce4b4"></script>
+<link rel="stylesheet" href="/src/styles/main.css?v=052dbc8031">
+<script defer src="/src/utils/main.js?v=052dbc8031"></script>
 </head>
 <body id="home">
 <a class="skip" href="#main">Skip to content</a>
@@ -40,8 +40,7 @@
 <main id="main"><article class="wrap case"><a href="/#work">← Selected work</a>
  <p class="meta">Hosted application</p><h1>Dormsy</h1><p>Hostel management platform with separate administrator, warden and student portals.</p><div class="links"><a href="https://github.com/eswarsamanthula/Dormsy_Hostel_Management_System">GitHub ↗</a><a href="https://dormsy.vercel.app/">Demo ↗</a></div><div class="preview dormsy"><img width="1280" height="720" fetchpriority="high" loading="eager" src="/public/media/projects/dormsy/desktop.webp" srcset="/public/media/projects/dormsy/compact.webp 400w, /public/media/projects/dormsy/thumbnail.webp 720w, /public/media/projects/dormsy/desktop.webp 1280w" sizes="(max-width: 740px) 88vw, 900px" alt="Dormsy hosted site feature overview">
   <a class="expand" href="/public/media/projects/dormsy/desktop.webp">Enlarge</a>
-  <video muted loop playsinline controlslist="nodownload" preload="none" data-src="/public/media/projects/dormsy/preview" aria-label="Dormsy walkthrough"></video>
-  <button class="play" aria-label="Play Dormsy preview">▶ Play</button><span role="status"></span></div>
+  <picture class="animated-preview"><source media="(prefers-reduced-motion: no-preference)" srcset="/public/media/projects/dormsy/preview.gif"><img loading="lazy" src="/public/media/projects/dormsy/thumbnail.webp" alt="" aria-hidden="true"></picture></div>
  <div class="split"><div><h2>Overview</h2><p>React · TypeScript · Vite · Supabase · PostgreSQL · Tailwind CSS · Stripe</p></div><div>
  <h3>My contribution</h3><p>I corrected duplicate interface IDs and removed a mock system health panel.</p><h3>Problem</h3><p>Hostel operations span room allocation, attendance, fees, complaints and leave requests, usually across separate registers and spreadsheets.</p><h3>Technical approach</h3><p>A React and TypeScript client uses Supabase for authentication, PostgreSQL data and storage, with TanStack Query and Zod-validated forms. Role-scoped areas serve administrators, wardens and students for rooms, attendance, complaints, leave, fees, mess menus and QR-based mess attendance, with Stripe for fee payments.</p>
  <h3>Results</h3><p>The repository implements the three role dashboards and the documented hostel workflows. The captured walkthrough shows the public features and role pages of the hosted site.</p><h3>Limitations</h3><p>The hosted demo requires accounts, so public media show the landing and role pages only, not authenticated hostel operations. Local setup needs Supabase and Stripe credentials.</p></div></div>

@@ -106,103 +106,6 @@ if (archiveToggle) {
   addEventListener('pageshow',filter)
 }
 
-let keyboard = false
-document.addEventListener('keydown',e=>{if(e.key==='Tab')keyboard=true},true)
-document.addEventListener('pointerdown',()=>keyboard=false,true)
-const hover = matchMedia('(any-hover: hover)')
-const reduce = matchMedia('(prefers-reduced-motion: reduce)')
-const videos=[...document.querySelectorAll('video')]
-for(const video of videos){
-  const box=video.parentElement
-  const area=box.closest('.grid article')||box
-  const button=box.querySelector('button')
-  const label=button.getAttribute('aria-label').slice(5)
-  let tools,progress,status,loading,stalled
-  let index=0,wanted=false,trying=false
-  const formats=/AppleWebKit|Chrome|Chromium|Edg|CriOS/.test(navigator.userAgent) ? ['mp4','webm'] : ['webm','mp4']
-  const clearLoading=()=>{if(!status)return;clearTimeout(loading);clearTimeout(stalled);status.textContent=''}
-  const waiting=()=>{if(!status)return;clearTimeout(loading);loading=setTimeout(()=>{if(wanted)status.textContent='Loading preview…'},650)}
-  const pause=()=>{
-    if(!wanted && !trying && video.paused)return
-    clearLoading()
-    wanted=false
-    trying=false
-    video.pause()
-    box.classList.remove('playing')
-    button.textContent='▶ Play'
-    button.ariaLabel='Play '+label
-  }
-  const play=()=>{
-    if(button.hidden)return
-    waiting()
-    wanted=true
-    trying=true
-    video.muted=true
-    if(!video.getAttribute('src'))video.src=video.dataset.src+'.'+formats[index]
-    button.ariaLabel='Pause '+label
-    button.textContent='Ⅱ Pause'
-    stalled=setTimeout(()=>{if(trying && video.readyState<2)video.onerror()},6000)
-    const started=video.play()
-    started?.catch(error=>{
-      if(error.name==='NotAllowedError'&&trying)pause()
-    })
-  }
-  const ensure=()=>{
-    if(tools)return
-    tools=$('#media-tools').content.firstElementChild.cloneNode(true)
-    box.append(tools)
-    progress=tools.querySelector('input')
-    status=box.querySelector('[role=status]')
-    video.onwaiting=waiting
-    video.ontimeupdate=()=>{if(video.duration)progress.value=100*video.currentTime/video.duration}
-    progress.oninput=()=>{if(video.duration)video.currentTime=progress.value*video.duration/100}
-    tools.querySelector('.restart').onclick=()=>{video.currentTime=0;play()}
-    tools.querySelector('.full').onclick=async()=>{
-      try{
-        if(document.fullscreenElement)await document.exitFullscreen()
-        else if(box.requestFullscreen)await box.requestFullscreen()
-        else if(video.webkitEnterFullscreen)video.webkitEnterFullscreen()
-        else throw Error()
-      }catch{status.textContent='Fullscreen unavailable'}
-    }
-    video.addEventListener('stoppreview',pause)
-    video.onplaying=()=>{
-      clearLoading()
-      if(wanted){box.classList.add('playing');tools.hidden=false}
-    }
-    video.onerror=()=>{
-      if(!trying)return
-      trying=false
-      wanted=false
-      if(++index===formats.length){
-        wanted=true
-        pause()
-        button.hidden=true;tools.hidden=true
-        box.querySelector('[role=status]').textContent='Preview unavailable'
-      }else{
-        video.removeAttribute('src')
-        play()
-      }
-    }
-    document.addEventListener('visibilitychange',()=>{if(document.hidden)pause()})
-    reduce.addEventListener('change',pause)
-  }
-  const auto=()=>{if(!reduce.matches&&!navigator.connection?.saveData){ensure();play()}}
-  let userPaused=false
-  const observer=new IntersectionObserver(([entry])=>{
-    if(entry.isIntersecting){if(!userPaused)auto()}
-    else pause()
-  },{threshold:0.15})
-  observer.observe(box)
-  document.addEventListener('visibilitychange',()=>{
-    if(document.hidden)pause()
-    else if(!userPaused){const r=box.getBoundingClientRect();if(r.bottom>0&&r.top<innerHeight)auto()}
-  })
-  button.onclick=()=>{ensure();userPaused=wanted;wanted?pause():play()}
-}
-
-
-
 $('#copy').onclick=async()=>{
   try{
     await navigator.clipboard.writeText($('.email').href.slice(7))
@@ -221,7 +124,7 @@ for(const button of document.querySelectorAll('.trace')){
       steps.forEach((el,j)=>el.classList.toggle('lit',j===i))
       if(i<steps.length)timer=setTimeout(()=>show(i+1),900)
     }
-    if(reduce.matches)steps.forEach(el=>el.classList.toggle('lit'))
+    if(matchMedia('(prefers-reduced-motion: reduce)').matches)steps.forEach(el=>el.classList.toggle('lit'))
     else show(0)
   }
 }

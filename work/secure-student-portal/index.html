@@ -26,8 +26,8 @@
 <link rel="manifest" href="/manifest.json">
 <script>try{document.documentElement.dataset.theme=localStorage.theme||''}catch{}</script>
 <link rel="preload" href="/public/fonts/manrope.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="/src/styles/main.css?v=03a40ce4b4">
-<script defer src="/src/utils/main.js?v=03a40ce4b4"></script>
+<link rel="stylesheet" href="/src/styles/main.css?v=052dbc8031">
+<script defer src="/src/utils/main.js?v=052dbc8031"></script>
 </head>
 <body id="home">
 <a class="skip" href="#main">Skip to content</a>
@@ -40,8 +40,7 @@
 <main id="main"><article class="wrap case"><a href="/#work">← Selected work</a>
  <p class="meta">Academic project</p><h1>Secure Student Portal</h1><p>A multi-organisation Flask student portal with isolated organisations and defences against common web attacks.</p><div class="links"><a href="https://github.com/eswarsamanthula/secure-student-portal">GitHub ↗</a></div><div class="preview secure-student-portal"><img width="1280" height="720" fetchpriority="high" loading="eager" src="/public/media/projects/secure-student-portal/desktop.webp" srcset="/public/media/projects/secure-student-portal/compact.webp 400w, /public/media/projects/secure-student-portal/thumbnail.webp 720w, /public/media/projects/secure-student-portal/desktop.webp 1280w" sizes="(max-width: 740px) 88vw, 900px" alt="Secure Student Portal admin dashboard">
   <a class="expand" href="/public/media/projects/secure-student-portal/desktop.webp">Enlarge</a>
-  <video muted loop playsinline controlslist="nodownload" preload="none" data-src="/public/media/projects/secure-student-portal/preview" aria-label="Secure Student Portal walkthrough"></video>
-  <button class="play" aria-label="Play Secure Student Portal preview">▶ Play</button><span role="status"></span></div>
+  <picture class="animated-preview"><source media="(prefers-reduced-motion: no-preference)" srcset="/public/media/projects/secure-student-portal/preview.gif"><img loading="lazy" src="/public/media/projects/secure-student-portal/thumbnail.webp" alt="" aria-hidden="true"></picture></div>
  <div class="split"><div><h2>Overview</h2><p>Flask · Python · SQLite · bcrypt · Flask-WTF · Flask-Limiter · Bootstrap · Chart.js</p></div><div>
  <h3>My contribution</h3><p>I removed the one-time code from on-screen feedback and required an explicit application secret.</p><h3>Problem</h3><p>A shared student portal must keep each organisation’s records separate while resisting common web attacks.</p><h3>Technical approach</h3><p>Flask routes use parameterised queries, bcrypt password hashing, CSRF tokens, Flask-Limiter lockouts and bleach sanitisation. Each admin creates an isolated organisation and students join with that admin’s secret code; role checks guard student and admin views, and response headers block framing and MIME sniffing.</p>
  <h3>Results</h3><p>A disposable administrator publishes a synthetic announcement and checks the published notice in the admin dashboard. A separate student account received the Design lab notice in the same test organization.</p><h3>Limitations</h3><p>A coursework prototype on SQLite. Email delivery and production deployment need SMTP credentials and configuration; public media contain only synthetic records.</p></div></div>

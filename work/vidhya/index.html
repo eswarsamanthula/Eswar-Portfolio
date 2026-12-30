@@ -26,8 +26,8 @@
 <link rel="manifest" href="/manifest.json">
 <script>try{document.documentElement.dataset.theme=localStorage.theme||''}catch{}</script>
 <link rel="preload" href="/public/fonts/manrope.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="/src/styles/main.css?v=03a40ce4b4">
-<script defer src="/src/utils/main.js?v=03a40ce4b4"></script>
+<link rel="stylesheet" href="/src/styles/main.css?v=052dbc8031">
+<script defer src="/src/utils/main.js?v=052dbc8031"></script>
 </head>
 <body id="home">
 <a class="skip" href="#main">Skip to content</a>
@@ -40,8 +40,7 @@
 <main id="main"><article class="wrap case"><a href="/#work">← Selected work</a>
  <p class="meta">Academic project</p><h1>VIDHYA College Helpdesk</h1><p>Answer campus questions with a traceable handbook passage.</p><div class="links"><a href="https://github.com/eswarsamanthula/vidhya-helpdesk">GitHub ↗</a></div><div class="preview vidhya"><img width="1280" height="720" fetchpriority="high" loading="eager" src="/public/media/projects/vidhya/desktop.webp" srcset="/public/media/projects/vidhya/compact.webp 400w, /public/media/projects/vidhya/thumbnail.webp 720w, /public/media/projects/vidhya/desktop.webp 1280w" sizes="(max-width: 740px) 88vw, 900px" alt="OVIT handbook assistant and answer sources">
   <a class="expand" href="/public/media/projects/vidhya/desktop.webp">Enlarge</a>
-  <video muted loop playsinline controlslist="nodownload" preload="none" data-src="/public/media/projects/vidhya/preview" aria-label="VIDHYA College Helpdesk walkthrough"></video>
-  <button class="play" aria-label="Play VIDHYA College Helpdesk preview">▶ Play</button><span role="status"></span></div>
+  <picture class="animated-preview"><source media="(prefers-reduced-motion: no-preference)" srcset="/public/media/projects/vidhya/preview.gif"><img loading="lazy" src="/public/media/projects/vidhya/thumbnail.webp" alt="" aria-hidden="true"></picture></div>
  <div class="split"><div><h2>Overview</h2><p>Python · Streamlit · TF-IDF</p></div><div>
  <h3>My contribution</h3><p>I separated public session analytics from local logging and documented the deployment.</p><h3>Problem</h3><p>Students often phrase questions differently from the handbook. They need a way to check each answer.</p><h3>Technical approach</h3><p>The router normalizes questions and combines word and character TF-IDF with cosine similarity. It returns a ranked passage or requests clarification.</p>
  <h3>Results</h3><p>In the walkthrough, a question about applying for admission retrieves the relevant handbook entry and shows the matching question.</p><h3>Limitations</h3><p>OVIT is fictional. Its handbook is a test corpus and cannot provide official admissions advice.</p></div></div>

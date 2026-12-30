@@ -26,8 +26,8 @@
 <link rel="manifest" href="/manifest.json">
 <script>try{document.documentElement.dataset.theme=localStorage.theme||''}catch{}</script>
 <link rel="preload" href="/public/fonts/manrope.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="/src/styles/main.css?v=03a40ce4b4">
-<script defer src="/src/utils/main.js?v=03a40ce4b4"></script>
+<link rel="stylesheet" href="/src/styles/main.css?v=052dbc8031">
+<script defer src="/src/utils/main.js?v=052dbc8031"></script>
 </head>
 <body id="home">
 <a class="skip" href="#main">Skip to content</a>
@@ -40,8 +40,7 @@
 <main id="main"><article class="wrap case"><a href="/#work">← Selected work</a>
  <p class="meta">Research prototype</p><h1>THFSA</h1><p>Identifying fingerprint scanners from stored images with 88% test accuracy.</p><div class="links"><a href="https://github.com/eswarsamanthula/Transformer-Based-Hardware-Fingerprint-Identification-for-Secure-Fingerprint-Scanner-Authentication">GitHub ↗</a></div><div class="preview thfsa"><img width="1280" height="720" fetchpriority="high" loading="eager" src="/public/media/projects/thfsa/desktop.webp" srcset="/public/media/projects/thfsa/compact.webp 400w, /public/media/projects/thfsa/thumbnail.webp 720w, /public/media/projects/thfsa/desktop.webp 1280w" sizes="(max-width: 740px) 88vw, 900px" alt="THFSA stored-image authentication interface">
   <a class="expand" href="/public/media/projects/thfsa/desktop.webp">Enlarge</a>
-  <video muted loop playsinline controlslist="nodownload" preload="none" data-src="/public/media/projects/thfsa/preview" aria-label="THFSA walkthrough"></video>
-  <button class="play" aria-label="Play THFSA preview">▶ Play</button><span role="status"></span></div>
+  <picture class="animated-preview"><source media="(prefers-reduced-motion: no-preference)" srcset="/public/media/projects/thfsa/preview.gif"><img loading="lazy" src="/public/media/projects/thfsa/thumbnail.webp" alt="" aria-hidden="true"></picture></div>
  <div class="split"><div><h2>Overview</h2><p>Python · PyTorch · TIMM · EfficientFormer-L1 · Computer Vision · Flask · SQLite · bcrypt · TOTP · HMAC-SHA256</p></div><div>
  <h3>My contribution</h3><p>I updated the scanner evaluation and documented the results and error analysis.</p><h3>Problem</h3><p>A fingerprint can identify a person. A separate question is whether the image came from the expected scanner.</p><h3>Technical approach</h3><p>EfficientFormer-L1 learns scanner signatures from RGB images. Identification selects a scanner class. Verification scores a pair against a threshold fixed on validation data. The Flask prototype also checks a password, a one-time code and a stored user template.</p>
  <h3>Results</h3><p>Development evaluation only. On test_dataset2, identification accuracy was 88%. Across 19,900 verification pairs, ROC AUC was 0.98644, false acceptance was 10.26% and false rejection was 3%.</p><h3>Limitations</h3><p>The video feeds synthetic stripes to the classifier. A ranked output for this non-fingerprint illustrates why a top class alone cannot establish identity. Evaluation used stored images. No field validation.</p></div></div>

@@ -222,3 +222,8 @@ html:has(dialog[open]){overflow:hidden}
  }
 }
 @media(min-width:991px){.menu[aria-expanded=false]+nav{pointer-events:auto}}
+
+.animated-preview{position:absolute;inset:0;pointer-events:none}
+.animated-preview img{width:87%;height:80%;object-fit:contain}
+@media(prefers-reduced-motion:reduce){.animated-preview{display:none}}
+.animated-preview img{top:50%;left:50%;transform:translate(-50%,-50%)}
