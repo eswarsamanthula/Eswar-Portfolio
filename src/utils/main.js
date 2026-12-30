@@ -134,7 +134,6 @@ for(const video of videos){
   }
   const play=()=>{
     if(button.hidden)return
-    for(const other of videos)if(other!==video)other.dispatchEvent(new Event('stoppreview'))
     waiting()
     wanted=true
     trying=true
@@ -185,21 +184,21 @@ for(const video of videos){
         play()
       }
     }
-    new IntersectionObserver(([entry])=>{if(!entry.isIntersecting)pause()}).observe(box)
     document.addEventListener('visibilitychange',()=>{if(document.hidden)pause()})
     reduce.addEventListener('change',pause)
   }
   const auto=()=>{if(!reduce.matches&&!navigator.connection?.saveData){ensure();play()}}
-  area.onpointerenter=e=>{if(e.pointerType==='mouse' && hover.matches)auto()}
-  area.onpointerleave=e=>{if(e.pointerType==='mouse' && hover.matches && !document.fullscreenElement)pause()}
-  area.addEventListener('focusin',e=>{
-    if(!keyboard||tools?.contains(e.target)||area.contains(e.relatedTarget))return
-    const bounds=box.getBoundingClientRect()
-    if(bounds.bottom<100||bounds.top>innerHeight)box.scrollIntoView({behavior:'instant',block:'center'})
-    auto()
+  let userPaused=false
+  const observer=new IntersectionObserver(([entry])=>{
+    if(entry.isIntersecting){if(!userPaused)auto()}
+    else pause()
+  },{threshold:0.15})
+  observer.observe(box)
+  document.addEventListener('visibilitychange',()=>{
+    if(document.hidden)pause()
+    else if(!userPaused){const r=box.getBoundingClientRect();if(r.bottom>0&&r.top<innerHeight)auto()}
   })
-  area.addEventListener('focusout',e=>{if(!area.contains(e.relatedTarget))pause()})
-  button.onclick=()=>{ensure();wanted?pause():play()}
+  button.onclick=()=>{ensure();userPaused=wanted;wanted?pause():play()}
 }
 
 
