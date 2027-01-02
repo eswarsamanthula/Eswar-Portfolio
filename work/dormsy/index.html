@@ -26,8 +26,8 @@
 <link rel="manifest" href="/manifest.json">
 <script>try{document.documentElement.dataset.theme=localStorage.theme||''}catch{}</script>
 <link rel="preload" href="/public/fonts/manrope.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="/src/styles/main.css?v=052dbc8031">
-<script defer src="/src/utils/main.js?v=052dbc8031"></script>
+<link rel="stylesheet" href="/src/styles/main.css?v=7eef9870a4">
+<script defer src="/src/utils/main.js?v=7eef9870a4"></script>
 </head>
 <body id="home">
 <a class="skip" href="#main">Skip to content</a>
@@ -38,7 +38,7 @@
 <button class="theme" aria-label="Toggle dark theme" aria-pressed="false"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M21 14a9 9 0 1 1-11-11 9 9 0 0 0 11 11Z"/></svg></button>
 </div></header>
 <main id="main"><article class="wrap case"><a href="/#work">← Selected work</a>
- <p class="meta">Hosted application</p><h1>Dormsy</h1><p>Hostel management platform with separate administrator, warden and student portals.</p><div class="links"><a href="https://github.com/eswarsamanthula/Dormsy_Hostel_Management_System">GitHub ↗</a><a href="https://dormsy.vercel.app/">Demo ↗</a></div><div class="preview dormsy"><img width="1280" height="720" fetchpriority="high" loading="eager" src="/public/media/projects/dormsy/desktop.webp" srcset="/public/media/projects/dormsy/compact.webp 400w, /public/media/projects/dormsy/thumbnail.webp 720w, /public/media/projects/dormsy/desktop.webp 1280w" sizes="(max-width: 740px) 88vw, 900px" alt="Dormsy hosted site feature overview">
+ <p class="meta">Hosted application</p><h1>Dormsy</h1><p class="blur-highlight">Hostel management platform with <mark class="hl">separate administrator, warden and student portals</mark>.</p><div class="links"><a href="https://github.com/eswarsamanthula/Dormsy_Hostel_Management_System">GitHub ↗</a><a href="https://dormsy.vercel.app/">Demo ↗</a></div><div class="preview dormsy"><img width="1280" height="720" fetchpriority="high" loading="eager" src="/public/media/projects/dormsy/desktop.webp" srcset="/public/media/projects/dormsy/compact.webp 400w, /public/media/projects/dormsy/thumbnail.webp 720w, /public/media/projects/dormsy/desktop.webp 1280w" sizes="(max-width: 740px) 88vw, 900px" alt="Dormsy hosted site feature overview">
   <a class="expand" href="/public/media/projects/dormsy/desktop.webp">Enlarge</a>
   <picture class="animated-preview"><source media="(prefers-reduced-motion: no-preference)" srcset="/public/media/projects/dormsy/preview.gif"><img loading="lazy" src="/public/media/projects/dormsy/thumbnail.webp" alt="" aria-hidden="true"></picture></div>
  <div class="split"><div><h2>Overview</h2><p>React · TypeScript · Vite · Supabase · PostgreSQL · Tailwind CSS · Stripe</p></div><div>
@@ -49,7 +49,7 @@
  <div class="figures"><figure><a href="/public/media/projects/dormsy/mobile.webp"><img loading="lazy" src="/public/media/projects/dormsy/mobile.webp" alt="Dormsy — Mobile interface"></a><figcaption>Mobile interface · Open full size ↗ </figcaption></figure></div>
  <section id="note"><small>Engineering notes</small><h2>Separating hostel responsibilities</h2><p>Residents, wardens and administrators need different views of hostel operations. The React application separates these workflows and uses Supabase for accounts and records.</p><p>A visible role selector explains the interface. It cannot prove access enforcement. A controlled test with separate accounts would be needed to demonstrate role boundaries.</p></section><a class="btn" href="/work/thfsa/">Next · THFSA →</a></article><template id="media-tools"><div class="tools" hidden><button class="restart" aria-label="Replay preview">↺</button><input type="range" aria-label="Preview position" min="0" max="100" value="0"><button class="full" aria-label="Fullscreen video">⛶</button></div></template></main>
 <footer id="contact"><div class="wrap">
-<span class="eyebrow">Contact</span><h2>Get in <em>touch.</em></h2>
+<span class="eyebrow">Contact</span><h2 class="cipher"><span class="cipher-text">Get in <em>touch.</em></span><span class="sym" aria-hidden="true">π</span></h2>
 <a class="email" href="mailto:eswarsamanthulas@gmail.com">eswarsamanthulas@gmail.com ↗</a>
 <button id="copy">Copy email</button> <span id="feedback" role="status"></span><div class="end"><a href="https://github.com/eswarsamanthula"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M9 21v-3c-4 1-4-2-6-2m12 5v-4c0-1-.3-1.5-1-2 3-.4 6-1.5 6-6 0-1.3-.5-2.5-1.4-3.4.2-.9.3-2-.2-3.1-1.7 0-3.2.9-4 1.4a12 12 0 0 0-5 0C8 3 6.5 2.5 5.4 2.5 5 4 5 5 5.3 6A5 5 0 0 0 4 9c0 4.5 3 5.6 6 6-.7.5-1 1.3-1 2"/></svg> GitHub ↗</a><a href="https://www.linkedin.com/in/eswar-samanthula-4bb50a1a6/"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M3 3h18v18H3zM7 10v7m0-10v.1M11 17v-7m0 3c0-4 6-4 6 0v4"/></svg> LinkedIn ↗</a><a href="https://hub.docker.com/u/eswarsamanthula">Docker Hub ↗</a><a href="#home">Back to top ↑</a></div>
 </div></footer>

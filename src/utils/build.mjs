@@ -37,8 +37,9 @@ for(const g of groups) if(!featured.some(p=>p.categories.includes(g))) throw Err
 const icon = path=>'<svg aria-hidden="true" viewBox="0 0 24 24"><path d="'+path+'"/></svg>'
 const download = icon('M12 3v12m-5-5 5 5 5-5M4 16v5h16v-5')
 const social = '<a href="https://github.com/eswarsamanthula">'+icon('M9 21v-3c-4 1-4-2-6-2m12 5v-4c0-1-.3-1.5-1-2 3-.4 6-1.5 6-6 0-1.3-.5-2.5-1.4-3.4.2-.9.3-2-.2-3.1-1.7 0-3.2.9-4 1.4a12 12 0 0 0-5 0C8 3 6.5 2.5 5.4 2.5 5 4 5 5 5.3 6A5 5 0 0 0 4 9c0 4.5 3 5.6 6 6-.7.5-1 1.3-1 2')+' GitHub ↗</a><a href="https://www.linkedin.com/in/eswar-samanthula-4bb50a1a6/">'+icon('M3 3h18v18H3zM7 10v7m0-10v.1M11 17v-7m0 3c0-4 6-4 6 0v4')+' LinkedIn ↗</a>'
-// A family of offset ellipses, independent of the project imagery.
-const art = '<svg viewBox="0 0 480 420" fill="none" stroke="currentColor" stroke-width="1.15">'+
+const roman = n => { let out=''; for(const [v,s] of [[10,'X'],[9,'IX'],[5,'V'],[4,'IV'],[1,'I']]) while(n>=v){out+=s;n-=v} return out }
+const romanLower = n => roman(n).toLowerCase()
+const art = '<svg class="curve-svg" viewBox="0 0 480 420" fill="none" stroke="currentColor" stroke-width="1.15" aria-hidden="true">'+
  Array.from({length:86},(_,i)=>{
   const t=i/85, x=145+190*t, y=266-112*t+22*Math.sin(2*Math.PI*t)
   return '<ellipse cx="'+x.toFixed(1)+'" cy="'+y.toFixed(1)+'" rx="89" ry="144" transform="rotate('+(-48+192*t).toFixed(1)+' '+x.toFixed(1)+' '+y.toFixed(1)+')"/>'
@@ -54,6 +55,22 @@ const captions = {
  prnu:'PRNU dataset upload interface',
  'secure-student-portal':'Secure Student Portal admin dashboard',
  dormsy:'Dormsy hosted site feature overview'
+}
+const highlights = {
+ thfsa:'88% test accuracy',
+ 'krikbuzz-live':'first delivery to the scorecard',
+ vidhya:'traceable handbook passage',
+ paperlens:'selected sources',
+ 'adaptive-traffic-controller':'as demand changes',
+ 'secure-student-portal':'isolated organisations',
+ prnu:'matches an enrolled sensor',
+ dormsy:'separate administrator, warden and student portals'
+}
+function highlight(p,text){
+ const phrase=highlights[p.slug]
+ if(!phrase)throw Error('Highlight '+p.slug)
+ if(!text.includes(phrase))throw Error('Highlight phrase '+p.slug)
+ return text.replace(phrase,'<mark class="hl">'+phrase+'</mark>')
 }
 function meta(p){
  return '<p class="meta">'+p.status+' · '+p.tech.split(' · ').slice(0,3).join(' · ')+'</p>'
@@ -74,7 +91,7 @@ function preview(p,detail=false){
   ${clip?`<picture class="animated-preview"><source media="(prefers-reduced-motion: no-preference)" srcset="${path(p,'preview.gif')}"><img loading="lazy" src="${img}" alt="" aria-hidden="true"></picture>`:''}</div>`
 }
 function card(p){
-  return `<article data-categories="${esc(p.categories.join('|'))}">${preview(p)}<h3><a href="${route(p)}">${p.title} <span>↗</span></a></h3><p>${p.description}</p>${meta(p)}</article>`
+  return `<article data-categories="${esc(p.categories.join('|'))}">${preview(p)}<h3><a href="${route(p)}">${p.title} <span>↗</span></a></h3><p>${p.description}</p>${meta(p)}${p.demo?'<div class="links"><a href="'+esc(p.demo)+'">Demo ↗</a></div>':''}</article>`
 }
 function links(p){
   return (p.repo?'<a href="'+p.repo+'">GitHub ↗</a>':'')+(p.demo?'<a href="'+p.demo+'">Demo ↗</a>':'')
@@ -90,7 +107,7 @@ const skills=[
  ['AI and machine learning','PyTorch, EfficientFormer-L1'],['Computer vision','OpenCV, NumPy'],
  ['Security','bcrypt, TOTP, scanner verification'],['Developer tools','Mosquitto, Node-RED'],
  ['Cloud and deployment','GitHub Pages, Git']
-].map(([name,tools])=>'<dt>'+name+'</dt><dd>'+tools+'</dd>').join('')
+].map(([name,tools])=>'<dt>'+name+'</dt><dd>{'+tools+'}</dd>').join('')
 const workFilters='<button type="button" data-filter="All" aria-pressed="true">All</button>'+groups.map(g=>'<button type="button" data-filter="'+esc(g)+'" aria-pressed="false">'+esc(g)+'</button>').join('')
 const archiveOptions=archiveCategories.map(c=>'<option>'+esc(c)+'</option>').join('')
 function page(url,title,summary,body){
@@ -102,7 +119,7 @@ function page(url,title,summary,body){
  }
  emit(url.slice(1)+'index.html',html.replace(/[ \t]+$/gm,''))
 }
-page('/',home,description,template('components/projects',{art,social,download,skills,writing:featured.map(p=>'<a class="note" href="'+route(p)+'#note">'+p.note+' →</a>').join(''),workFilters,archiveCount:archive.length,archiveCategories:archiveOptions,cards:featured.map(card).join(''),rows:archive.map(row).join('')}))
+page('/',home,description,template('components/projects',{art,social,download,skills,writing:featured.map((p,i)=>'<a class="note" href="'+route(p)+'#note"><span class="note-num">'+romanLower(i+1)+'</span> '+p.note+' →</a>').join(''),workFilters,archiveCount:archive.length,archiveCategories:archiveOptions,cards:featured.map(card).join(''),rows:archive.map(row).join('')}))
 const explanations={
  'transformer-results':'Read accuracy separately from the error rates. Lower false acceptance and rejection are preferable.',
  'forgery-roc':'Each point uses a different threshold. Compare true detection vertically at the same horizontal false alarm rate.',
@@ -121,7 +138,7 @@ featured.forEach((p,i)=>{
  return `<figure><a href="/public/media/${f}"><img loading="lazy" src="/public/media/${f}" alt="${esc(p.title)} — ${label}"></a><figcaption>${label} · Open full size ↗ ${explanation}</figcaption></figure>`
  }).join('')
  page(route(p),p.title+' — Eswar Samanthula',p.description,`<article class="wrap case"><a href="/#work">← Selected work</a>
- <p class="meta">${p.status}</p><h1>${p.title}</h1><p>${p.description}</p><div class="links">${links(p)}</div>${preview(p,true)}
+ <p class="meta">${p.status}</p><h1>${p.title}</h1><p class="blur-highlight">${highlight(p,p.description)}</p><div class="links">${links(p)}</div>${preview(p,true)}
  <div class="split"><div><h2>Overview</h2><p>${p.tech}</p></div><div>
  ${p.contribution?'<h3>My contribution</h3><p>'+p.contribution+'</p>':''}<h3>Problem</h3><p>${p.problem}</p><h3>Technical approach</h3><p>${p.approach}</p>
  <h3>Results</h3><p>${p.result}</p><h3>Limitations</h3><p>${p.limit}</p></div></div>
