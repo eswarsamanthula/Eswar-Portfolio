@@ -58,6 +58,7 @@ if (workFilter && workGallery) {
   const next = $('.work-next')
   const progress = $('.work-progress')
   const bar = progress?.querySelector('span')
+  const position = $('.work-position')
   const visibleCards = () => cards.filter(card => !card.hidden)
   const cardPos = card => card.getBoundingClientRect().left - workGallery.getBoundingClientRect().left + workGallery.scrollLeft
   let queued = false
@@ -67,6 +68,11 @@ if (workFilter && workGallery) {
     const x = Math.max(0, Math.min(max, workGallery.scrollLeft))
     if (prev) prev.disabled = max < 1 || x < 1
     if (next) next.disabled = max < 1 || x >= max - 1
+    if (position) {
+      const list = visibleCards()
+      const index = Math.max(0, list.findIndex(card => cardPos(card) + card.getBoundingClientRect().width > x + 1))
+      position.textContent = list.length ? (index + 1) + ' / ' + list.length : '0 / 0'
+    }
     if (progress && bar) {
       const track = progress.clientWidth
       const width = Math.max(18, Math.round(track * (max > 0 ? workGallery.clientWidth / workGallery.scrollWidth : 1)))

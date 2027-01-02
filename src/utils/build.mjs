@@ -91,7 +91,7 @@ function preview(p,detail=false){
   ${clip?`<picture class="animated-preview"><source media="(prefers-reduced-motion: no-preference)" srcset="${path(p,'preview.gif')}"><img loading="lazy" src="${img}" alt="" aria-hidden="true"></picture>`:''}</div>`
 }
 function card(p){
-  return `<article data-categories="${esc(p.categories.join('|'))}">${preview(p)}<h3><a href="${route(p)}">${p.title} <span>↗</span></a></h3><p>${p.description}</p>${meta(p)}${p.demo?'<div class="links"><a href="'+esc(p.demo)+'">Demo ↗</a></div>':''}</article>`
+  return `<article data-categories="${esc(p.categories.join('|'))}">${preview(p)}<h3><a href="${route(p)}">${p.title} <span>↗</span></a></h3><p>${p.description}</p>${meta(p)}<div class="links card-actions"><a href="${route(p)}">Case study →</a>${p.demo?'<a href="'+esc(p.demo)+'">Demo ↗</a>':''}</div></article>`
 }
 function links(p){
   return (p.repo?'<a href="'+p.repo+'">GitHub ↗</a>':'')+(p.demo?'<a href="'+p.demo+'">Demo ↗</a>':'')
